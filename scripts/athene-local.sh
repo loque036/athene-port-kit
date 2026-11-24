@@ -313,3 +313,5 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "console=ttyHSL0,115200" device/motorola/athene/BoardConfig.mk && echo "!!! PATCH FAILED: (68)"
   true
 fi
+# 21.0 (71): HIDL ABI shim (gBnConstructorMap) for the old interface blobs, see overlay/hidl-shim.py
+if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/hidl-shim.py; fi
