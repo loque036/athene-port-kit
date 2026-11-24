@@ -218,3 +218,9 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "^type bt_device" device/qcom/sepolicy-legacy/common/device.te && echo "!!! PATCH FAILED: (49)"
   true
 fi
+# 21.0 (50): libhardware headers are no longer re-exported -> add libhardware_headers to the moto sensors HAL modules
+if [[ ${PV%%.*} -ge 21 ]]; then
+  F=device/motorola/athene/hardware-moto-sensors/Android.mk
+  grep -q "local (50)" $F || sed -i 's/^\(\s*\)include \$(BUILD_\(SHARED_LIBRARY\|EXECUTABLE\))/\1LOCAL_HEADER_LIBRARIES += libhardware_headers # local (50)\n&/' $F
+  grep -q "local (50)" $F || echo "!!! PATCH FAILED: (50)"
+fi
