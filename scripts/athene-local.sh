@@ -503,4 +503,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix138.py; fi
 # local (139): system libhidltransport for Motorola camera libs (overlay/fix139.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix139.py; fi
+# local (140): camera HAL: drop dead libcamerabgproc-jni NEEDED (overlay/fix140.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix140.py; fi
 echo "local patches applied"
