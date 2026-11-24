@@ -88,3 +88,7 @@ grep -q "local: msm8952 HW_2D" $QC || sed -i "/^TARGET_ADDITIONAL_GRALLOC_10_USA
 if [[ $PV != 19.1 ]]; then
   python3 /jobs/overlay/drop-packages.py /jobs/overlay/missing-20.txt device/motorola/athene/*.mk vendor/motorola/athene/athene-vendor.mk
 fi
+# 20.0 (28): device/lineage/sepolicy/qcom renames hal_perf_default etc. to vendor_* unless the platform is in its legacy
+# list; msm8952 legacy sepolicy uses the old names -> add msm8952 to that list
+LQ=device/lineage/sepolicy/qcom/sepolicy.mk
+grep -q "filter msm8952 msm8937" $LQ || sed -i "s/filter msm8937 msm8953 msm8996/filter msm8952 msm8937 msm8953 msm8996/" $LQ
