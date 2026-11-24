@@ -342,3 +342,7 @@ if [[ ${PV%%.*} -ge 22 ]]; then
     sed -i 's|    cmd: "$(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) |    cmd: "mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir) \&\& $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) |' $F
   [[ ${PV%%.*} -ge 23 ]] || grep -q 'cmd: "mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir) && ' $F || echo "!!! PATCH FAILED: (77)"
 fi
+# local (78): C++20 libc++ removed shared_ptr::unique()
+F=device/motorola/athene/gps/utils/LocIpc.h
+sed -i "s/mSocket\.unique()/(mSocket.use_count() == 1)/" $F
+grep -q "mSocket.use_count() == 1" $F || echo "!!! PATCH FAILED: (78)"
