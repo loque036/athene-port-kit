@@ -406,3 +406,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix91.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix92.py; fi
 # local (93): sepolicy M4DEFS skip for msm8952, display_defs.h restore, audio gnu17, drop HIDL memtrack (overlay/fix93.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix93.py; fi
+# local (94): sepolicy_test report-only on legacy qcom policy (94b compressed APEX withdrawn, see 95) (overlay/fix94.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix94.py; fi
