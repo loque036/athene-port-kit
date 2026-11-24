@@ -42,18 +42,19 @@ From the LineageOS 24 on-device test report (build 2026-11-23) and the runtime t
 |---|---|
 | **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; baseband version empty (modem firmware not loaded) |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Camera**: no cameras detected; the camera HAL does not load yet (139 done, 140 in the next build) |
-| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Widevine DRM** (streaming apps): the Widevine service now starts (138), not tested with a streaming app yet |
+| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Display color daemon** (mm-pp-daemon): crash loop, missing symbol |
 | **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **Deep sleep**: 0 % deep sleep, battery drains |
 | **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID) start at boot, file transfer to a PC, "Bluetooth" in the share menu (130, 133, 134, 136, 137) | **FM radio**: tester reported a problem |
 | **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume | **Headset button**: not detected (headphone playback and headset mic work) |
 | **Headphone jack**: playback and headset mic | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) | **SELinux**: permissive |
 | **Video**: hardware H.264, VP8, MPEG-4, H.263, MPEG-2; software HEVC, VP9, AV1; screen capture | **USB**: switching USB mode drops adb until reboot |
-| **Storage**: internal storage, SD card (read, write, eject, remount) | **Display color daemon** (mm-pp-daemon): crash loop, missing symbol |
-| **Battery**: charging, charging while off, battery saver, CPU scaling, thermal sensors | **GPU stress test**: 5.5 FPS average (warning) |
+| **Storage**: internal storage, SD card (read, write, eject, remount) | **GPU stress test**: 5.5 FPS average (warning) |
+| **Battery**: charging, charging while off, battery saver, CPU scaling, thermal sensors | |
 | **Buttons**: power, volume, navigation gestures | |
 | **Vibration** and **notification LED** | |
 | **Alarms** (also when powered off), notifications, WebView | |
+| **Widevine DRM**: L3, standard definition streaming (138) | |
 | **USB**: MTP and PTP file transfer, adb | |
 
 Not tested on 24 yet: GPS, Wi-Fi hotspot, Bluetooth audio and calls, USB tethering, Doze.
