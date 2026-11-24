@@ -389,3 +389,10 @@ TARGET_RECOVERY_DENSITY := xhdpi
   python3 /jobs/overlay/fix85.py
   grep -q "^BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16879616" $F && grep -q "^TARGET_RECOVERY_DENSITY := xhdpi" $F || echo "!!! PATCH FAILED: (85)"
 fi
+# local (86): A15 fsck.f2fs "repairs" (= corrupts) the 3.10-kernel f2fs /data (rewrites nat_bits, unlinks /data/system).
+# No boot-time fsck on /data, and never auto-format it.
+if [[ ${PV%%.*} -ge 22 ]]; then
+  F=device/motorola/athene/rootdir/etc/fstab.qcom
+  sed -i -E "/by-name\/userdata/s/latemount,wait,check,formattable,/latemount,wait,/" $F
+  grep "by-name/userdata" $F | grep -qE "check|formattable" && echo "!!! PATCH FAILED: (86)"
+fi
