@@ -445,3 +445,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix110.py; fi
 if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix111.py; fi
 # local (112): restore FCM level 5 matrix (A17 dropped it; vendor manifest is level 5)
 if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix112.py; fi
+# local (113): GCC-built 3.10 kernel + dt.img as prebuilts (LOS 24 kernel build is clang-only); clang host tools for headers
+if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix113.py; fi
