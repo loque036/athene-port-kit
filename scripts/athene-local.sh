@@ -82,3 +82,9 @@ QC=vendor/lineage/config/BoardConfigQcom.mk
 [[ -f $QC ]] || QC=hardware/qcom-caf/common/BoardConfigQcom.mk
 grep -q "^TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS ?= 0$" $QC || echo "!!! PATCH FAILED: gralloc marker in $QC"
 grep -q "local: msm8952 HW_2D" $QC || sed -i "/^TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS ?= 0$/r /jobs/overlay/qcom-msm8952-gralloc.mk" $QC
+# 20.0 (27): LineageOS 20 enforces that every PRODUCT_PACKAGES entry exists. 35 entries in the 2016-era trees
+# never existed (blobs copied via PRODUCT_COPY_FILES, dead QC packages, GNSS service disabled by design...)
+# -> drop those names from the device/vendor makefile package lists (list: /jobs/overlay/missing-20.txt)
+if [[ $PV != 19.1 ]]; then
+  python3 /jobs/overlay/drop-packages.py /jobs/overlay/missing-20.txt device/motorola/athene/*.mk vendor/motorola/athene/athene-vendor.mk
+fi
