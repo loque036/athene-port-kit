@@ -427,3 +427,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix101.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix102.py; fi
 # local (103): netbpfload kernel version gates non-fatal on 3.10 (overlay/fix103.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix103.py; fi
+# local (104): /metadata tmpfs for A16 aconfig storage (no metadata partition) (overlay/fix104.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix104.py; fi
