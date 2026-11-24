@@ -425,3 +425,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix99.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix101.py; fi
 # local (102): libdisplayconfig as vendor module (isolated vendor namespace) (overlay/fix102.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix102.py; fi
+# local (103): netbpfload kernel version gates non-fatal on 3.10 (overlay/fix103.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix103.py; fi
