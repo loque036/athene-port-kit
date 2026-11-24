@@ -198,3 +198,4 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "cutils/threads.h" device/motorola/athene/gps/pla/android/loc_pla.h && echo "!!! PATCH FAILED: (46)"
   true
 fi
+# 21.0 (47): superseded by (58) (it changed the apex allowed_deps list)
