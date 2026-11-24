@@ -230,3 +230,11 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "local (51)" $F || sed -i '0,/^include \$(BUILD_SHARED_LIBRARY)/s//LOCAL_CFLAGS += -Wno-deprecated-non-prototype # local (51)\n&/' $F
   grep -q "local (51)" $F || echo "!!! PATCH FAILED: (51)"
 fi
+# 21.0 (52): A14 String8 dropped .string() -> .c_str() in the msm8952 hwcomposer
+if [[ ${PV%%.*} -ge 21 ]]; then
+  for f in hwc_dump_layers.cpp hwc.cpp hwc_mdpcomp.cpp; do
+    sed -i -E 's/\b(hwcModuleCompTypeLog|hwcVisRegsScrLog|aBuf|sDump)\.string\(\)/\1.c_str()/g' hardware/qcom-caf/msm8952/display/libhwcomposer/$f
+  done
+  grep -rq "\.string()" hardware/qcom-caf/msm8952/display/libhwcomposer && echo "!!! PATCH FAILED: (52)"
+  true
+fi
