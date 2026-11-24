@@ -19,3 +19,6 @@ grep -q "^PRODUCT_BROKEN_VERIFY_USES_LIBRARIES" $D || printf '\n# local: prebuil
 # 19.1 (9): duplicate sysprops (ro.secure, ro.adb.secure, persist.radio.videopause.mode) -> legacy behaviour
 B=device/motorola/athene/BoardConfig.mk
 grep -q "^BUILD_BROKEN_DUP_SYSPROP" $B || printf '\n# local: dup sysprops in tree\nBUILD_BROKEN_DUP_SYSPROP := true\n' >> $B
+# 19.1 (10): Doze uses R.string.switch_bar_on/off, removed from SettingsLib in 12 -> define locally
+DZ=device/motorola/athene/doze/res/values/strings_local.xml
+[ -f $DZ ] || printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="switch_bar_on">On</string>\n    <string name="switch_bar_off">Off</string>\n</resources>\n' > $DZ
