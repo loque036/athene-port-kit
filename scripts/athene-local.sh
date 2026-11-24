@@ -364,3 +364,8 @@ if [[ ${PV%%.*} -ge 22 ]]; then python3 /jobs/overlay/fix81.py; fi
 F=vendor/motorola/athene/proprietary/etc/init/perfservice.rc
 sed -i -E "1,6{s|^/\*|#|;s|^ \*/?|#|}" $F
 head -1 $F | grep -q "^#" || echo "!!! PATCH FAILED: (82)"
+# local (83): new clang -Werror on "using namespace std" before any std header in the msm8952 OMX audio encoders
+for F in hardware/qcom-caf/msm8952/audio/mm-audio/aenc-{aac,amrnb,evrc,qcelp13}/qdsp6/Android.mk; do
+  grep -q "local (83)" $F || sed -i "/^LOCAL_CFLAGS *:= /a LOCAL_CFLAGS += -Wno-error  # local (83)" $F
+  grep -q "local (83)" $F || echo "!!! PATCH FAILED: (83) $F"
+done
