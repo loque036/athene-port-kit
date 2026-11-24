@@ -44,3 +44,6 @@ sed -i -e 's/android.hardware.audio@2.0-impl/android.hardware.audio@6.0-impl/' \
 MF=device/motorola/athene/configs/hidl/manifest.xml
 sed -i -e '/<name>android.hardware.audio<\/name>/,/<\/hal>/ s#<version>2.0</version>#<version>6.0</version>#' \
        -e '/<name>android.hardware.audio.effect<\/name>/,/<\/hal>/ s#<version>2.0</version>#<version>6.0</version>#' $MF
+# 19.1 (16): SurfaceFlinger SkiaGL RenderEngine aborts on old Adreno 405 blobs ("Unable to generate SkImage") -> GLES
+D=device/motorola/athene/device.mk
+grep -q "debug.renderengine.backend" $D || printf '\n# local: A12 skiagl RenderEngine broken on legacy Adreno blobs\nPRODUCT_SYSTEM_PROPERTIES += debug.renderengine.backend=threaded\n' >> $D
