@@ -491,3 +491,5 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix132.py; fi
 # local (133): ro.zygote.disable_gl_preload (Adreno blob clobbers x18 -> SCS crash in BT) (overlay/fix133.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix133.py; fi
+# local (134): RT budget for cpu cgroups (RT_GROUP_SCHED kernel, BT needs SCHED_FIFO) (overlay/fix134.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix134.py; fi
