@@ -238,3 +238,9 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -rq "\.string()" hardware/qcom-caf/msm8952/display/libhwcomposer && echo "!!! PATCH FAILED: (52)"
   true
 fi
+# 21.0 (53): utils/Log.h is no longer reachable through liblog for vendor modules -> libutils_headers for mm-core
+if [[ ${PV%%.*} -ge 21 ]]; then
+  F=hardware/qcom-caf/msm8952/media/mm-core/Android.mk
+  grep -q "local (53)" $F || sed -i 's/^include \$(BUILD_SHARED_LIBRARY)/LOCAL_HEADER_LIBRARIES += libutils_headers # local (53)\n&/' $F
+  grep -q "local (53)" $F || echo "!!! PATCH FAILED: (53)"
+fi
