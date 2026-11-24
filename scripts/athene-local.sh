@@ -283,3 +283,9 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "athene_framework_matrix.xml" device/motorola/athene/BoardConfig.mk || printf '\n# local (57)\nDEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/configs/hidl/athene_framework_matrix.xml\n' >> device/motorola/athene/BoardConfig.mk
   grep -q 'target-level="5"' $M || echo "!!! PATCH FAILED: (57)"
 fi
+# 21.0 (59): no system-as-root any more -> recovery.fstab must mount system at /system (ota_from_target_files KeyError '/system')
+if [[ ${PV%%.*} -ge 21 ]]; then
+  F=device/motorola/athene/rootdir/etc/recovery.fstab
+  sed -i -E 's#^(/dev/block/bootdevice/by-name/system\s+)/(\s+)#\1/system\2#' $F
+  grep -qE "^/dev/block/bootdevice/by-name/system\s+/system\s" $F || echo "!!! PATCH FAILED: (59)"
+fi
