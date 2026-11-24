@@ -334,3 +334,11 @@ fi
 # 22.2 (76): device.mk copies libprotobuf-cpp-{lite,full}-v29 from prebuilts/vndk/v29 (gone in 22.2); hardware/lineage/compat
 # now has cc_prebuilt modules with the same install paths -> "overriding commands". Use the modules instead.
 if [[ ${PV%%.*} -ge 22 ]]; then python3 /jobs/overlay/fix76.py; fi
+# 22.2 (77): lineage_generator generated_kernel_includes runs in sbox, which clears $(genDir); kernel 3.10's Makefile
+# refuses O=<dir> that does not exist (newer kernels mkdir it) -> create it first
+if [[ ${PV%%.*} -ge 22 ]]; then
+  F=vendor/lineage/build/soong/Android.bp
+  grep -q 'cmd: "mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir) && $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD)' $F || \
+    sed -i 's|    cmd: "$(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) |    cmd: "mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir) \&\& $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) |' $F
+  [[ ${PV%%.*} -ge 23 ]] || grep -q 'cmd: "mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir) && ' $F || echo "!!! PATCH FAILED: (77)"
+fi
