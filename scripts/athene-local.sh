@@ -360,3 +360,7 @@ if [[ ${PV%%.*} -ge 22 ]]; then
 fi
 # local (81): build prop override keys
 if [[ ${PV%%.*} -ge 22 ]]; then python3 /jobs/overlay/fix81.py; fi
+# local (82): host_init_verifier rejects the C-style comment header in perfservice.rc
+F=vendor/motorola/athene/proprietary/etc/init/perfservice.rc
+sed -i -E "1,6{s|^/\*|#|;s|^ \*/?|#|}" $F
+head -1 $F | grep -q "^#" || echo "!!! PATCH FAILED: (82)"
