@@ -70,3 +70,5 @@ for pr in system/core:system_core-cgroupv1; do
 done
 # 20.0 (24): BOARD_PLAT_{PUBLIC,PRIVATE}_SEPOLICY_DIR are obsolete in 13 -> SYSTEM_EXT_*_SEPOLICY_DIRS
 sed -i -e "s/^BOARD_PLAT_PUBLIC_SEPOLICY_DIR +=/SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS +=/" -e "s/^BOARD_PLAT_PRIVATE_SEPOLICY_DIR +=/SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS +=/" device/qcom/sepolicy-legacy/sepolicy.mk
+# 20.0 (25): hardware/lineage/compat now ships android.hidl.base@1.0 / manager@1.0 stubs -> drop the device copies
+[[ $PV != 19.1 ]] && rm -f device/motorola/athene/libhidl/Android.mk
