@@ -114,3 +114,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 134 | real-time budget for the cpu cgroups |
 | 135 | netlink address messages without IFA_FLAGS (kernel < 3.14) |
 | 136 | Bluetooth profile sysprops (A13+ bluetooth.profile.*.enabled) |
+| 137 | Bluetooth OPP share/enable activities shipped enabled |
