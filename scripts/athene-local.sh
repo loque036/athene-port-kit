@@ -423,3 +423,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix99.py; fi
 # if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix100.py; fi
 # local (101): hwcomposer.msm8952 without libmedia (isolated vendor namespace) (overlay/fix101.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix101.py; fi
+# local (102): libdisplayconfig as vendor module (isolated vendor namespace) (overlay/fix102.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix102.py; fi
