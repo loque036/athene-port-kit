@@ -485,3 +485,5 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix129.py; fi
 # local (130): install BT HIDL 1.0 interface lib for the prebuilt BT HAL (overlay/fix130.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix130.py; fi
+# local (131): legacy HIDL constructor maps shared with libhidlbase (overlay/fix131.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix131.py; fi
