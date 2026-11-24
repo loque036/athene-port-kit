@@ -13,6 +13,51 @@ TARGET_KERNEL_ADDITIONAL_CONFIG := athene_local.config
 M
 KC=kernel/motorola/athene/arch/arm64/configs
 { printf 'CONFIG_RD_XZ=y\nCONFIG_XZ_DEC=y\n'; cat /jobs/overlay/athene_bpf.config; [[ -f /jobs/overlay/athene_debug.config ]] && cat /jobs/overlay/athene_debug.config; true; } > $KC/athene_local.config
+# 20.0 (29): LineageOS 20 kernel.mk dropped TARGET_KERNEL_ADDITIONAL_CONFIG and the 3.10 kernel has no
+# "make foo.config" fragment target -> append the fragment to athene_defconfig itself (later lines win)
+if [[ $PV != 19.1 ]]; then
+  sed -i '/^# local: athene_local.config/,$d' $KC/athene_defconfig
+  { echo "# local: athene_local.config"; cat $KC/athene_local.config; } >> $KC/athene_defconfig
+fi
+
+# 19.1+: guard file for the msm8952 HALs (18.1 manifest had it as a linkfile of hardware/qcom-caf/common)
+if [[ -d hardware/qcom-caf/msm8952 ]]; then ln -sfn ../common/os_pickup.mk hardware/qcom-caf/msm8952/Android.mk; fi
+
+# 19.1+: libbfqio (needed by msm8952 hwcomposer) was removed from vendor/lineage; copy of the 18.1 one
+mkdir -p vendor/athene-local && cp -a /jobs/overlay/vendor/athene-local/. vendor/athene-local/
+
+# 19.1+: 18.1 legacy sepolicy uses types removed in Android 12 (see system/sepolicy compat 30.0)
+SL=device/qcom/sepolicy-legacy
+if [[ -d $SL ]]; then
+  sed -i 's/\bsystem_radio_prop\b/usb_control_prop/g' $SL/common/init_shell.te
+  sed -i 's/\bffs_prop\b/ffs_control_prop/g' $SL/common/recovery.te
+fi
+
+if [[ -d $SL ]]; then
+  # A12 removed sysfs_disk_stat -> plain sysfs
+  sed -i 's/u:object_r:sysfs_disk_stat:s0/u:object_r:sysfs:s0/' $SL/legacy-common/file_contexts
+  # A12: types used in seapp_contexts type= need app_data_file_type
+  sed -i -E '/app_data_file_type/! s/^(type [a-z0-9_]+_app_data_file, file_type, data_file_type);/\1, app_data_file_type;/' $SL/common/file.te
+fi
+
+if [[ -d $SL ]]; then
+  # A12 platform labels /data/misc/radio itself (radio_core_data_file) -> drop the legacy duplicate
+  sed -i '\#^/data/misc/radio(/\.\*)?[[:space:]]#d' $SL/common/file_contexts
+fi
+
+# 19.1+: kernel.mk defaults to clang; the 3.10 kernel only builds with GCC 4.9 (as in 18.1)
+B=device/motorola/athene/BoardConfig.mk
+grep -q "^TARGET_KERNEL_CLANG_COMPILE := false" $B || printf '\n# local: 3.10 kernel needs GCC\nTARGET_KERNEL_CLANG_COMPILE := false\n' >> $B
+
+# 19.1+: generated_kernel_includes runs `make O=<genDir> headers_install`; the 3.10 kernel Makefile
+# refuses a non-existent O= dir (newer kernels mkdir it) -> create it first
+LB=vendor/lineage/build/soong/Android.bp
+grep -q 'mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir) &&' $LB || \
+  sed -i 's#cmd: "$(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir)#cmd: "mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir) \&\& $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir)#' $LB
+
+# 19.1+: moto sensors HAL includes <android-base/macros.h> without depending on libbase headers
+SM=device/motorola/athene/hardware-moto-sensors/Android.mk
+grep -q "libbase_headers" $SM || sed -i 's/^\(\s*\)LOCAL_SHARED_LIBRARIES += liblog libcutils libz libdl libutils$/&\n\1LOCAL_HEADER_LIBRARIES += libbase_headers/' $SM
 # 19.1 (8): prebuilt vendor apks/jars fail manifest_check uses-library verification -> relax it
 D=device/motorola/athene/device.mk
 grep -q "^PRODUCT_BROKEN_VERIFY_USES_LIBRARIES" $D || printf '\n# local: prebuilt blobs lack uses-library info\nPRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true\n' >> $D

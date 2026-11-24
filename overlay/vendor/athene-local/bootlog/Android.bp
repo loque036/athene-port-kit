@@ -1,0 +1,6 @@
+prebuilt_etc {
+    name: "athene_bootlog",
+    src: "bootlog.rc",
+    filename: "athene_bootlog.rc",
+    sub_dir: "init",
+}

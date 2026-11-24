@@ -1,0 +1,6 @@
+cc_binary {
+    name: "athene_rebootf",
+    srcs: ["rebootf.c"],
+    static_executable: true,
+    installable: false,
+}

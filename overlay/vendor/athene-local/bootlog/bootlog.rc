@@ -1,0 +1,10 @@
+# local debug: dump full logcat to /data during boot (remove after debugging)
+service bootlog /system/bin/logcat -b all -v threadtime -f /data/bootlog.txt -r 8192 -n 3
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on post-fs-data
+    start bootlog
