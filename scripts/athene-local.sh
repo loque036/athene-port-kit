@@ -493,3 +493,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix133.py; fi
 # local (134): RT budget for cpu cgroups (RT_GROUP_SCHED kernel, BT needs SCHED_FIFO) (overlay/fix134.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix134.py; fi
+# local (135): netlink IFA_FLAGS optional (3.10 kernel), Wi-Fi/USB get IP provisioning (overlay/fix135.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix135.py; fi
+echo "local patches applied"
