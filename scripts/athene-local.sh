@@ -511,4 +511,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix142.py; fi
 # local (143): do not start mm-pp-daemon (cannot link on A17, crash loop) (overlay/fix143.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix143.py; fi
+# local (144): hwui bitmap parcel blob: retry seal with F_SEAL_WRITE on pre-5.1 kernels (overlay/fix144.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix144.py; fi
 echo "local patches applied"

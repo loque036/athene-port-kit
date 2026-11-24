@@ -24,6 +24,9 @@ no device tree and does not boot.
   screen could not be opened (142).
 - Display color daemon (mm-pp-daemon) is no longer started: it cannot run on Android 17 and
   restarted about once a minute, waking the CPU (143).
+- Apps no longer crash when they send large images to widgets or notifications (the music app
+  crashed with Bluetooth headphones connected): the 3.10 kernel lacks a memory seal Android 17
+  asks for, so an equivalent older one is used (144).
 
 ## LineageOS 24 (Android 17)
 
