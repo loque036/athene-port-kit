@@ -153,3 +153,12 @@ fi
 if [[ $PV != 19.1 ]]; then
   python3 /jobs/overlay/add-exported.py device/motorola/athene/MotoActions/AndroidManifest.xml device/motorola/athene/MotoSettings/AndroidManifest.xml
 fi
+# 20.0 (33): Android 13 removed FDE; libfs_mgr rejects "encryptable=<path>" (only "encryptable=userdata" for
+# adoptable storage is allowed) -> whole fstab fails to parse -> first stage init aborts -> reboot to bootloader.
+# /data on athene is unencrypted anyway, so drop the flag from the /data lines.
+if [[ $PV != 19.1 ]]; then
+  for F in device/motorola/athene/rootdir/etc/fstab.qcom device/motorola/athene/rootdir/etc/recovery.fstab; do
+    sed -i 's#,encryptable=/dev/block/bootdevice/by-name/metadata##' $F
+    grep -q "encryptable=/dev/" $F && echo "!!! PATCH FAILED: FDE flag in $F"
+  done
+fi
