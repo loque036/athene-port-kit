@@ -169,3 +169,6 @@ for pr in frameworks/native:frameworks_native-gpuwork-nobpf hardware/interfaces:
 done
 # 21.0 (39): A14 removed BOARD_BUILD_SYSTEM_ROOT_IMAGE -> boot via first-stage ramdisk (see overlay/no-sar.py)
 if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/no-sar.py; fi
+# 21.0 (40): A14 forces LOCAL_SDK_VERSION=system_current on vendor apps -> clashes with LOCAL_PRIVATE_PLATFORM_APIS.
+# athene has no vendor partition anyway -> install MotoActions as a system app
+if [[ ${PV%%.*} -ge 21 ]]; then sed -i "/^LOCAL_VENDOR_MODULE := true$/d" device/motorola/athene/MotoActions/Android.mk device/motorola/athene/MotoSettings/Android.mk; fi
