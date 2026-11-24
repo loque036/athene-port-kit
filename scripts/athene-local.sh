@@ -244,3 +244,11 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "local (53)" $F || sed -i 's/^include \$(BUILD_SHARED_LIBRARY)/LOCAL_HEADER_LIBRARIES += libutils_headers # local (53)\n&/' $F
   grep -q "local (53)" $F || echo "!!! PATCH FAILED: (53)"
 fi
+# 21.0 (55): ims-ext-common_system is a boot jar; A14's check_boot_jars wants every sub-package allow-listed
+if [[ ${PV%%.*} -ge 21 ]]; then
+  F=build/soong/scripts/check_boot_jars/package_allowed_list.txt
+  for p in 'org\.codeaurora\.ims\.internal' 'org\.codeaurora\.ims\.utils'; do
+    grep -qxF "$p" $F || printf '%s\n' "$p" >> $F
+  done
+  grep -qxF 'org\.codeaurora\.ims\.internal' $F || echo "!!! PATCH FAILED: (55)"
+fi
