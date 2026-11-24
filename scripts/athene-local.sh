@@ -421,3 +421,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix99.py; fi
 # local (100): linkerconfig legacy (single namespace) config restored from A15 (overlay/fix100.py)
 # WITHDRAWN 2026-11-19: legacy config hangs boot (keystore2/keymaster-3-0 exit 1 loop, no adbd)
 # if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix100.py; fi
+# local (101): hwcomposer.msm8952 without libmedia (isolated vendor namespace) (overlay/fix101.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix101.py; fi
