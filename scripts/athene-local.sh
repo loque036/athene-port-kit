@@ -149,3 +149,7 @@ if [[ $PV != 19.1 ]]; then
     grep -q "SettingsLib/common.mk" device/motorola/athene/$A/Android.mk && echo "!!! PATCH FAILED: $A SettingsLib"
   done
 fi
+# 20.0 (32): Android 12+ manifest merger requires explicit android:exported on components with intent-filters
+if [[ $PV != 19.1 ]]; then
+  python3 /jobs/overlay/add-exported.py device/motorola/athene/MotoActions/AndroidManifest.xml device/motorola/athene/MotoSettings/AndroidManifest.xml
+fi
