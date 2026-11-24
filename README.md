@@ -33,14 +33,31 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 | 23.2 | 16 | yes | |
 | 24.0 | 17 | yes | bug-fix phase, see below |
 
-LineageOS 24, build 2026-11-24 run 13 (fixes up to 135):
+### What works on LineageOS 24
 
-- works: display, touch, sensors, audio (speaker, earpiece, mics), video codecs, SD card,
-  charging, MTP/PTP, vibration, notification LED, blur, no tearing (127),
-  Wi-Fi with IP, DNS and internet (128, 129, 132, 135), Bluetooth on + discovery (130, 133, 134)
-- open: modem / "No service", camera (mm-qcamera-daemon link error), Widevine DRM
-  (libprotobuf-cpp-lite missing), deep sleep, FM radio, headset button, hotspot untested,
-  switching USB mode drops adb until reboot
+Combined from the on-device test reports of every version (18.1 to 24.0, same test app each time)
+and the runtime tests of build 2026-11-24 run 13 (fixes up to 135). Numbers in brackets are fixes.
+
+| ✅ Working | ❌ Not working |
+|---|---|
+| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; modem firmware not loaded (never worked on any version) |
+| **Touch**: 10 points, ~170 Hz, whole screen | **Camera**: no cameras detected; first fix (139) in the next build |
+| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Widevine DRM** (streaming apps): service did not start; fixed in the next build (138) |
+| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **Deep sleep**: 0 % deep sleep, battery drains (worked on 18.1, 19.1 and 22.2) |
+| **Bluetooth**: on/off, discovery, pairing, file transfer to a PC (130, 133, 134; 136, 137 in the next build) | **FM radio**: app opens but no audio and no tuning (all versions) |
+| **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume | **Headset button**: not detected (headphone playback and headset mic work) |
+| **Headphone jack**: playback and headset mic | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
+| **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) | **SELinux**: permissive |
+| **Video**: hardware H.264, VP8, MPEG-4, H.263, MPEG-2; software HEVC, VP9, AV1; screen capture | **USB**: switching USB mode drops adb until reboot |
+| **Storage**: internal storage, SD card (read, write, eject, remount) | **Display color daemon** (mm-pp-daemon): crash loop, missing symbol |
+| **Battery**: charging, charging while off, battery saver, CPU scaling, thermal sensors | |
+| **Buttons**: power, volume, navigation gestures | |
+| **Vibration** and **notification LED** | |
+| **Alarms** (also when powered off), notifications, WebView | |
+| **USB**: MTP and PTP file transfer, adb | |
+
+Not tested on 24 yet: GPS (no fix on 19.1, not run since), Wi-Fi hotspot (worked on 19.1),
+Bluetooth audio and calls, USB tethering, Doze. The XT1622 has no fingerprint sensor, NFC or compass.
 
 ## Layout
 
