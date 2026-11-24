@@ -181,3 +181,5 @@ fi
 if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/aidl-hals.py; fi
 # 21.0 (43): blob interface libs that LOS 21 also builds from source -> duplicate install rules; keep the built ones
 if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/drop-blobs.py /jobs/overlay/dup-blobs-21.txt vendor/motorola/athene/athene-vendor.mk; fi
+# 21.0 (44): legacy vndk-sp copy list: libbacktrace no longer has a device shared-lib output in A14
+if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/drop-packages.py /jobs/overlay/missing-vndksp-21.txt device/motorola/athene/vndk/vndk-sp-libs.mk; fi
