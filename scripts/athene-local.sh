@@ -358,3 +358,5 @@ if [[ ${PV%%.*} -ge 22 ]]; then
   sed -i "s/^hal_client_domain(platform_app[_0-9]*, vendor_hal_soter)/# local (80) &/" $F
   grep -q "^hal_client_domain(platform_app[_0-9]*, vendor_hal_soter)" $F && echo "!!! PATCH FAILED: (80)"
 fi
+# local (81): build prop override keys
+if [[ ${PV%%.*} -ge 22 ]]; then python3 /jobs/overlay/fix81.py; fi

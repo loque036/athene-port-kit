@@ -1,0 +1,21 @@
+# local (81): A15 gen_build_prop only accepts product-config keys as overrides (line-based, idempotent)
+import re
+p = "device/motorola/athene/lineage_athene.mk"
+out = []
+for l in open(p).read().split("\n"):
+    t = l.strip()
+    if t.startswith("PRIVATE_BUILD_DESC="): l = l.replace("PRIVATE_BUILD_DESC=", "BuildDesc=")
+    elif t.startswith("PRODUCT_NAME=\"athene\""): l = l.replace("PRODUCT_NAME=", "DeviceProduct=")
+    elif t.startswith("TARGET_DEVICE=\"athene\""): l = "\tDeviceName=\"athene\""
+    elif t.startswith("DEVICE_MAINTAINERS="): continue
+    out.append(l)
+s = "\n".join(out)
+open(p).read() == s or open(p, "w").write(s)
+ok = all(k in s for k in ("BuildDesc=", "DeviceProduct=", "DeviceName=\"athene\"\n")) and "PRIVATE_BUILD_DESC" not in s and "DEVICE_MAINTAINERS" not in s
+print("buildprop (81):", "ok" if ok else "!!! PATCH FAILED: (81)")
+# (81b) device.mk BUILD_UTC_DATE=0 override is not a product-config key either
+p = "device/motorola/athene/device.mk"
+s = open(p).read()
+s = s.replace("PRODUCT_BUILD_PROP_OVERRIDES += BUILD_UTC_DATE=0\n", "# local (81b) dropped: PRODUCT_BUILD_PROP_OVERRIDES += BUILD_UTC_DATE=0\n")
+open(p).read() == s or open(p, "w").write(s)
+print("buildprop (81b):", "!!! PATCH FAILED: (81b)" if "\nPRODUCT_BUILD_PROP_OVERRIDES += BUILD_UTC_DATE" in s else "ok")
