@@ -16,3 +16,6 @@ KC=kernel/motorola/athene/arch/arm64/configs
 # 19.1 (8): prebuilt vendor apks/jars fail manifest_check uses-library verification -> relax it
 D=device/motorola/athene/device.mk
 grep -q "^PRODUCT_BROKEN_VERIFY_USES_LIBRARIES" $D || printf '\n# local: prebuilt blobs lack uses-library info\nPRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true\n' >> $D
+# 19.1 (9): duplicate sysprops (ro.secure, ro.adb.secure, persist.radio.videopause.mode) -> legacy behaviour
+B=device/motorola/athene/BoardConfig.mk
+grep -q "^BUILD_BROKEN_DUP_SYSPROP" $B || printf '\n# local: dup sysprops in tree\nBUILD_BROKEN_DUP_SYSPROP := true\n' >> $B
