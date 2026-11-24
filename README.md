@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-running_(run_13)-yellow)
+![Build](https://img.shields.io/badge/build-passing_(run_13)-brightgreen)
 ![Last good build](https://img.shields.io/badge/last_good_build-2026--11--24-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
@@ -33,11 +33,11 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 | 23.2 | 16 | yes | |
 | 24.0 | 17 | yes | bug-fix phase, see below |
 
-LineageOS 24, build 2026-11-24 (fixes up to 131) plus runtime tests of 132-134:
+LineageOS 24, build 2026-11-24 run 13 (fixes up to 135):
 
 - works: display, touch, sensors, audio (speaker, earpiece, mics), video codecs, SD card,
   charging, MTP/PTP, vibration, notification LED, blur, no tearing (127),
-  Wi-Fi scan (128, 129, 132), Bluetooth on + discovery (130, 133, 134)
+  Wi-Fi with IP, DNS and internet (128, 129, 132, 135), Bluetooth on + discovery (130, 133, 134)
 - open: modem / "No service", camera (mm-qcamera-daemon link error), Widevine DRM
   (libprotobuf-cpp-lite missing), deep sleep, FM radio, headset button, hotspot untested,
   switching USB mode drops adb until reboot
