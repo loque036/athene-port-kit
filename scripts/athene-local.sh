@@ -53,3 +53,12 @@ grep -q "athene_bootlog" $D || printf '\n# local: debug boot logger\nPRODUCT_PAC
 grep -q "^PRODUCT_ADB_KEYS" device/motorola/athene/device.mk || printf "\n# local: PC adb key (debug)\nPRODUCT_ADB_KEYS := vendor/athene-local/bootlog/pc_adbkey.pub\n" >> device/motorola/athene/device.mk
 # 19.1 (19): adbd "offline" forever on 3.10: A12 adbd uses non-blocking FunctionFS I/O -> force legacy blocking mode
 grep -q "nonblocking_ffs" device/motorola/athene/device.mk || printf "\n# local: legacy kernel ffs\nPRODUCT_SYSTEM_PROPERTIES += persist.adb.nonblocking_ffs=0 ro.adb.nonblocking_ffs=0\n" >> device/motorola/athene/device.mk
+# 19.1 (20)+(22) / 20.0 (23): kernel = athene main + acroreiser backports (f_fs AIO, binder secctx + deps,
+# and the whole 2023-08 eBPF/cgroup2/kernfs/cpuset/memcg series), built in /build/kwork branch bpf-port and
+# shipped as a git bundle. Older per-series patch dirs kernel-ffs-aio/ and kernel-binder/ are contained in it.
+K=kernel/motorola/athene
+KB=/jobs/patches/kernel-bpf.bundle
+KT=$(git -C $K bundle list-heads $KB | awk '/bpf-port/{print $1}')
+if [[ $(git -C $K rev-parse HEAD) != "$KT" ]]; then
+  git -C $K fetch -q $KB bpf-port && git -C $K checkout -q --detach "$KT"
+fi
