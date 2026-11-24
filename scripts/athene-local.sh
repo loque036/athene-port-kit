@@ -51,3 +51,5 @@ grep -q "debug.renderengine.backend" $D || printf '\n# local: A12 skiagl RenderE
 grep -q "athene_bootlog" $D || printf '\n# local: debug boot logger\nPRODUCT_PACKAGES_DEBUG += athene_bootlog\n' >> $D
 # 19.1 (18): bake the PC adb public key in (debuggable builds only) so adb works while the ROM boot-loops
 grep -q "^PRODUCT_ADB_KEYS" device/motorola/athene/device.mk || printf "\n# local: PC adb key (debug)\nPRODUCT_ADB_KEYS := vendor/athene-local/bootlog/pc_adbkey.pub\n" >> device/motorola/athene/device.mk
+# 19.1 (19): adbd "offline" forever on 3.10: A12 adbd uses non-blocking FunctionFS I/O -> force legacy blocking mode
+grep -q "nonblocking_ffs" device/motorola/athene/device.mk || printf "\n# local: legacy kernel ffs\nPRODUCT_SYSTEM_PROPERTIES += persist.adb.nonblocking_ffs=0 ro.adb.nonblocking_ffs=0\n" >> device/motorola/athene/device.mk
