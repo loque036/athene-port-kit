@@ -505,4 +505,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix139.py; fi
 # local (140): camera HAL: drop dead libcamerabgproc-jni NEEDED (overlay/fix140.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix140.py; fi
+# local (141): drop drm@1.0-service (aborts, unused) (overlay/fix141.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix141.py; fi
 echo "local patches applied"

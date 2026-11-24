@@ -118,3 +118,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 138 | Widevine HAL: protobuf-lite v29 and @1.2 manifest entry |
 | 139 | system libhidltransport for Motorola camera libs |
 | 140 | camera HAL: drop dead libcamerabgproc-jni NEEDED (needs system-only JNI libs) |
+| 141 | drop drm@1.0-service (default instance not declared, crash loop) |
