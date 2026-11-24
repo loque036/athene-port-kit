@@ -15,6 +15,14 @@ no device tree and does not boot.
 - DRM: the unused drm@1.0 service, which crashed and restarted every few seconds after 138, is no
   longer shipped (141).
 
+## Unreleased: LineageOS 24, run 17 (after run 16)
+
+- Moto Actions: Ambient display and gesture screens in the current Settings style; the first row
+  is no longer hidden under the title bar (142).
+- Moto Actions gestures (camera twist, chop-chop torch, hand wave silencer, flip to mute, lift to
+  silence) are back in Settings → System → Gestures. LineageOS 24 removed the old link, so the
+  screen could not be opened (142).
+
 ## LineageOS 24 (Android 17)
 
 ### 2026-11-24, run 15 (fixes up to 139)
