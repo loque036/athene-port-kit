@@ -34,3 +34,13 @@ for pr in system/bpf:system_bpf-nobpf system/netd:system_netd-nobpf packages/mod
   R=${pr%%:*}; F=/jobs/patches/$PV/${pr##*:}.patch
   if [[ -f $F ]] && ! git -C $R apply --check -R $F 2>/dev/null; then git -C $R apply $F || echo "!!! PATCH FAILED: $F"; fi
 done
+# 19.1 (15): A12 audio.service only tries audio HAL 4.0-7.0; tree ships 2.0 -> "Could not register Audio Core API",
+# audioserver/AudioService hang -> system_server watchdog loop. Move audio + effect HAL to 6.0.
+H=device/motorola/athene/hidl.mk
+sed -i -e 's/android.hardware.audio@2.0-impl/android.hardware.audio@6.0-impl/' \
+       -e 's/android.hardware.audio@2.0-service/android.hardware.audio.service/' \
+       -e 's/android.hardware.audio.effect@2.0-impl/android.hardware.audio.effect@6.0-impl/' \
+       -e '/android.hardware.audio.effect@2.0-service/d' $H
+MF=device/motorola/athene/configs/hidl/manifest.xml
+sed -i -e '/<name>android.hardware.audio<\/name>/,/<\/hal>/ s#<version>2.0</version>#<version>6.0</version>#' \
+       -e '/<name>android.hardware.audio.effect<\/name>/,/<\/hal>/ s#<version>2.0</version>#<version>6.0</version>#' $MF
