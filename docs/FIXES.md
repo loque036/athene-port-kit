@@ -119,3 +119,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 139 | system libhidltransport for Motorola camera libs |
 | 140 | camera HAL: drop dead libcamerabgproc-jni NEEDED (needs system-only JNI libs) |
 | 141 | drop drm@1.0-service (default instance not declared, crash loop) |
+| 142 | MotoActions ported to SettingsLib; gestures screen back in Settings > System > Gestures |

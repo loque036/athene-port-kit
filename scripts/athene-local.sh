@@ -507,4 +507,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix140.py; fi
 # local (141): drop drm@1.0-service (aborts, unused) (overlay/fix141.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix141.py; fi
+# local (142): MotoActions ported to SettingsLib, gestures tile in Settings > System > Gestures (overlay/fix142.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix142.py; fi
 echo "local patches applied"
