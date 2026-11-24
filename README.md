@@ -69,7 +69,7 @@ overlay/     fixNNN.py patch scripts and the files they install
 patches/     per-version patches for AOSP / LineageOS projects
 kernel/      our own kernel commits (local-patches/) and the list of backports used
 tools/       phone-side debugging (pc/) and build-server helpers (server/)
-docs/        FIXES.md (index), LESSONS.md (things that cost hours)
+docs/        FIXES.md (index), CHANGELOG.md (every working build), LESSONS.md (things that cost hours)
 ```
 
 Fix numbers are global and in the order they were found. A fix is tagged with the first version

@@ -1,0 +1,128 @@
+# Changelog
+
+Every build that booted on the phone (Moto G4 XT1622), newest first. Builds that failed to
+compile or did not boot are left out, except where they explain a gap. Numbers in brackets are
+fixes: see [FIXES.md](FIXES.md) or `git log --grep='^fix N:'`. "Run N" is the build server's
+counter for that LineageOS version.
+
+Flash **boot and system only** on every LineageOS 23.2 and 24 build: their recovery image has
+no device tree and does not boot.
+
+## Unreleased: LineageOS 24, run 16 (building)
+
+- Camera: the camera HAL no longer depends on a Motorola JNI library that needs system-only
+  libraries (140). Whether cameras show up after this is not known yet.
+- DRM: the unused drm@1.0 service, which crashed and restarted every few seconds after 138, is no
+  longer shipped (141).
+
+## LineageOS 24 (Android 17)
+
+### 2026-11-24, run 15 (fixes up to 139)
+
+- Bluetooth: all classic profiles start at boot: audio (A2DP), calls (HFP), media controls
+  (AVRCP), file transfer (OPP), tethering (PAN), contacts (PBAP), messages (MAP), input devices
+  (HID) (136).
+- Bluetooth: "Bluetooth" is in the share menu again and sending with Bluetooth off no longer
+  crashes the Bluetooth app (137).
+- Widevine DRM works at L3 (standard definition streaming); the test app result went from
+  "HAL not responding" to L3 (138).
+- Camera: first fix, a missing system library for the Motorola camera libs (139). Cameras still
+  not detected.
+- Known issue: drm@1.0 service crash loop (fixed in run 16).
+- Run 14 did not compile (137 patched only one of two Bluetooth manifests).
+
+### 2026-11-24, run 13 (fixes up to 135)
+
+- Wi-Fi gets an IP address, DNS and internet, and reconnects after boot (132, 135).
+- Bluetooth turns on at boot without manual steps (133, 134).
+- Faster, smoother boot: no GL driver preload in zygote (133); real-time budget for audio and
+  display threads (134).
+
+### 2026-11-24, run 12 (fixes up to 131)
+
+- Moto Settings works again (ported to SettingsLib), with a burn-in protection toggle (126).
+- No more screen tearing: three framebuffer slots; window blur enabled (127).
+- Wi-Fi and Bluetooth HALs start (128, 129, 130).
+- Vendor HIDL services no longer crash loop (131).
+
+### 2026-11-23, run 11: first LineageOS 24 build that boots (fixes up to 125)
+
+- Boots to the lock screen in about 135 s; upgrade from 23.2 keeps user data.
+- Getting here took the Android 17 BPF and ueventd changes on the 3.10 kernel (119, 120, 125),
+  legacy gralloc (121), the zygote ion allowlist (122), the power HAL display lib (123) and the
+  real 2560 MiB system partition, which brought back the apps removed in 117 (124).
+- Test report (2026-11-23): display, touch, GPU, audio, sensors, video, storage, battery,
+  buttons and USB file transfer work. Not working: mobile network, camera, Widevine, deep sleep,
+  FM radio, headset button, encryption.
+- Run 10 booted only as far as system_server, which aborted at the Wi-Fi service (fixed by 125).
+- Run 8 was the first complete LineageOS 24 build, carrying 96-118: kernel built with GCC (113),
+  model name "Moto G4" (109), USB modes no longer greyed out (110), AIDL lights (111), and a
+  slimmer app set so the system image fits (117, 118).
+
+## LineageOS 23.2 (Android 16)
+
+### 2026-11-19, run 15 (fixes 96-99, 101-107)
+
+- First 23.2 build with every fix built in. The device testing was done on run 13 with fixes
+  101-107 copied on by hand, which is functionally the same.
+- Boots to the setup wizard. The phone needed: the separate device tree image back in boot.img
+  (96), arc4random without MADV_WIPEONFORK (97), SELinux policy the 3.10 kernel can load (98),
+  cgroup setup that tolerates the old kernel (99), the hardware composer without libmedia (101),
+  and vendor libraries for Android 16's isolated vendor namespace (102-107).
+- Test report (2026-11-19): 79 PASS. Cameras do not work; the chop-chop flashlight gesture does.
+- Fix 100 (legacy linker config) was withdrawn: it hung the boot.
+
+## LineageOS 22.2 (Android 15)
+
+### 2026-11-14, build2 (fixes up to 86)
+
+- Deep sleep works: 99.1 % over 73 minutes (0 % on 21.0).
+- No more hard-lockup kernel panics; 6.9 h uptime in testing.
+- /data is no longer checked with fsck.f2fs at boot. On the 3.10 kernel the check corrupts the
+  file system (86). **Do not flash build1**, which still has the check.
+- Test report: 81 PASS / 9 FAIL / 11 WARN (RIL, Wi-Fi, Bluetooth, location, camera and USB
+  skipped).
+- Known issue: Settings → Factory reset leaves the phone in a recovery loop. Do not use it.
+
+## LineageOS 21.0 (Android 14)
+
+### 2026-11-13, build12 (fixes up to 72)
+
+- Boots to the setup wizard. Dalvik heap settings built in (72).
+- Tested as build11 with the heap settings added by hand: 82 PASS / 13 FAIL / 14 WARN, no
+  regressions from 20.0.
+- Better than 20.0: hardware video encode and decode for every codec, screen wake, hardware keys,
+  notification LED, charging, CPU scaling, emergency numbers.
+- Compressed APEX disabled (67).
+
+## LineageOS 20.0 (Android 13)
+
+### 2026-11-11, build4
+
+- First Android 13 boot: lock screen and Settings usable, system_server stable.
+- Kernel with the bpf() syscall and eBPF/cgroup backports.
+- Test report: 72 PASS / 22 FAIL / 16 WARN.
+
+## LineageOS 19.1 (Android 12)
+
+### 2026-11-11, build4
+
+- First Android 12 boot (the first milestone of the project).
+- Kernel with f_fs AIO (adb works) and the newer binder driver (keystore works) (19, 20), and
+  cgroup v1 fallbacks (21).
+- Test report: 97 PASS / 15 FAIL. Wi-Fi (including hotspot and P2P), audio, display, all
+  hardware codecs, Vulkan, storage and USB tethering work. Tester note: works, but laggy.
+
+## LineageOS 18.1 (Android 11)
+
+### 2026-11-10, build1
+
+- Boots and works. Wi-Fi works.
+- Known issues: no mobile network (empty IMEI), camera app crashes when taking a photo or video,
+  GNSS, falsely declared NFC and compass.
+
+## LineageOS 17.1 (Android 10)
+
+### 2026-11-09, build1
+
+- First build, from the Moto-G4-Plus-CAF device tree. Boots and works.
