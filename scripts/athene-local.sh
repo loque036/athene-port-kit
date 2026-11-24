@@ -331,3 +331,6 @@ if [[ ${PV%%.*} -ge 22 ]]; then
   B=device/motorola/athene/BoardConfig.mk
   grep -q "local (75)" $B || printf '\n# local (75): build the msm8952 OMX video HAL\nMSM_VIDC_TARGET_LIST := msm8952\n' >> $B
 fi
+# 22.2 (76): device.mk copies libprotobuf-cpp-{lite,full}-v29 from prebuilts/vndk/v29 (gone in 22.2); hardware/lineage/compat
+# now has cc_prebuilt modules with the same install paths -> "overriding commands". Use the modules instead.
+if [[ ${PV%%.*} -ge 22 ]]; then python3 /jobs/overlay/fix76.py; fi
