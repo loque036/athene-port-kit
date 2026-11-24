@@ -441,3 +441,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix108.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix109.py; fi
 # local (110): USB HAL reports a fixed micro-USB port (else no data role -> USB modes greyed out)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix110.py; fi
+# local (111): A17 dropped HIDL light@2.0 -> LineageOS AIDL sysfs light HAL
+if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix111.py; fi
