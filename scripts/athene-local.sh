@@ -199,3 +199,16 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   true
 fi
 # 21.0 (47): superseded by (58) (it changed the apex allowed_deps list)
+# 21.0 (48): config.fs defines [AID_VENDOR_MOT_ESDFS] 3x; A14's fs_config_generator uses a strict configparser
+if [[ ${PV%%.*} -ge 21 ]]; then
+  python3 - device/motorola/athene/configs/config.fs <<'PYEOF'
+import sys
+p = sys.argv[1]; s = open(p).read()
+b = "[AID_VENDOR_MOT_ESDFS]\nvalue: 5016\n\n"
+i = s.find(b)
+if i >= 0:
+    s = s[:i + len(b)] + s[i + len(b):].replace(b, "")
+    open(p, "w").write(s)
+PYEOF
+  [[ $(grep -c "^\[AID_VENDOR_MOT_ESDFS\]" device/motorola/athene/configs/config.fs) == 1 ]] || echo "!!! PATCH FAILED: (48)"
+fi
