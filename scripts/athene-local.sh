@@ -465,3 +465,5 @@ if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix118.py; fi
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix119.py; fi
 # local (120): ueventd path (overlay/fix120.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix120.py; fi
+# local (121): legacy gralloc (overlay/fix121.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix121.py; fi
