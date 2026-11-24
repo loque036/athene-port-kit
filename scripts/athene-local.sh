@@ -398,3 +398,5 @@ if [[ ${PV%%.*} -ge 22 ]]; then
 fi
 # local (89): A16 dropped HIDL vibrator 1.0 -> AIDL legacy wrapper (overlay/fix89.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix89.py; fi
+# local (90): Lineage 23 mkdir modules for firmware_mnt/dsp clash with device Android.mk rules (overlay/fix90.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix90.py; fi
