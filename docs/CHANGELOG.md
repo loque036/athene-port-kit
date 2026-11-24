@@ -29,6 +29,8 @@ no device tree and does not boot.
   asks for, so an equivalent older one is used (144).
 - Darker notification shade in dark mode, like recent Pixels: a dark top behind the quick
   settings and a lighter notification card, both following the wallpaper colors (145).
+- Deep sleep works: a kernel bug left one wakelock held forever after boot, so the phone never
+  suspended (0 % deep sleep, about 8 % battery per hour with the screen off). New kernel (146).
 
 ## LineageOS 24 (Android 17)
 

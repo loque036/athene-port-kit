@@ -1,0 +1,37 @@
+From 690c0a2f8f09f0f43b7357ff5d62bab59c3bb6a7 Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 20:41:35 +0100
+Subject: [PATCH] local: kernfs: keep write errors out of the file position
+
+kernfs_fop_write() stored the ->write() result in a size_t. A negative
+error (e.g. -EINVAL from /sys/power/wake_unlock for an unknown wakelock)
+became a huge positive value, passed the len > 0 check and was added to
+*ppos, leaving the file at offset -22. Every later write on that fd then
+fails in rw_verify_area().
+
+Android 17 keeps /sys/power/wake_unlock open for the life of the suspend
+service and first unlocks userspace-abort before it ever existed (EINVAL).
+From then on no unlock worked, userspace-abort stayed held and the phone
+never entered deep sleep. Upstream uses ssize_t here; do the same.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ fs/kernfs/file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/kernfs/file.c b/fs/kernfs/file.c
+index 4ed58df0153..42fb663f705 100644
+--- a/fs/kernfs/file.c
++++ b/fs/kernfs/file.c
+@@ -271,7 +271,7 @@ static ssize_t kernfs_fop_write(struct file *file, const char __user *user_buf,
+ {
+ 	struct kernfs_open_file *of = kernfs_of(file);
+ 	const struct kernfs_ops *ops;
+-	size_t len;
++	ssize_t len;
+ 	char *buf;
+ 
+ 	if (of->atomic_write_len) {
+-- 
+2.43.0
+
