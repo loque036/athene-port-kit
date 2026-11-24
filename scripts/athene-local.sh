@@ -179,3 +179,5 @@ if [[ ${PV%%.*} -ge 21 ]]; then
 fi
 # 21.0 (42): A14 dropped HIDL health/usb/wifi/clearkey defaults + soft flac -> AIDL replacements (overlay/aidl-hals.py)
 if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/aidl-hals.py; fi
+# 21.0 (43): blob interface libs that LOS 21 also builds from source -> duplicate install rules; keep the built ones
+if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/drop-blobs.py /jobs/overlay/dup-blobs-21.txt vendor/motorola/athene/athene-vendor.mk; fi
