@@ -459,3 +459,5 @@ if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix114.py; fi
 if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix116.py; fi
 # local (117): LOS 24 system.img overflow -> drop optional apps (overlay/fix117.py)
 # (117 retired 2026-11-22: real partition is bigger, see 124)
+# local (118): skip full recovery.img copy in /system (overlay/fix118.py)
+if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix118.py; fi
