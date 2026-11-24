@@ -396,3 +396,5 @@ if [[ ${PV%%.*} -ge 22 ]]; then
   sed -i -E "/by-name\/userdata/s/latemount,wait,check,formattable,/latemount,wait,/" $F
   grep "by-name/userdata" $F | grep -qE "check|formattable" && echo "!!! PATCH FAILED: (86)"
 fi
+# local (89): A16 dropped HIDL vibrator 1.0 -> AIDL legacy wrapper (overlay/fix89.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix89.py; fi
