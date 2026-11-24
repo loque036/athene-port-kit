@@ -252,3 +252,25 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   done
   grep -qxF 'org\.codeaurora\.ims\.internal' $F || echo "!!! PATCH FAILED: (55)"
 fi
+# 21.0 (56): A14 libvintf rejects HIDL <hal> entries without <fqname>/<interface>; drop the unused broadcastradio@1.0 passthrough entry
+if [[ ${PV%%.*} -ge 21 ]]; then
+  python3 - device/motorola/athene/configs/hidl/manifest.xml <<'PYEOF'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+n = re.sub(r'[ \t]*<hal format="hidl">\s*<name>android\.hardware\.broadcastradio</name>.*?</hal>\n', '', s, flags=re.S)
+if n != s: open(p, "w").write(n)
+PYEOF
+  # (56b) renderscript@1.0 passthrough has no instance either -> give it IDevice/default
+  python3 - device/motorola/athene/configs/hidl/manifest.xml <<'PYEOF'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+def fix(m):
+    h = m.group(0)
+    if "<interface>" in h: return h
+    return h.replace("</hal>", "    <interface>\n            <name>IDevice</name>\n            <instance>default</instance>\n        </interface>\n    </hal>")
+n = re.sub(r'<hal format="hidl">\s*<name>android\.hardware\.renderscript</name>.*?</hal>', fix, s, flags=re.S)
+if n != s: open(p, "w").write(n)
+PYEOF
+  grep -q "android.hardware.broadcastradio" device/motorola/athene/configs/hidl/manifest.xml && echo "!!! PATCH FAILED: (56)"
+  true
+fi
