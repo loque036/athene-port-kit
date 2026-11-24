@@ -457,3 +457,5 @@ if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix113.py; fi
 if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix114.py; fi
 # local (116): QTI power HAL display-config AIDL namespace
 if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix116.py; fi
+# local (117): LOS 24 system.img overflow -> drop optional apps (overlay/fix117.py)
+# (117 retired 2026-11-22: real partition is bigger, see 124)
