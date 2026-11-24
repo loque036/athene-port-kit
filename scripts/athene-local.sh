@@ -352,3 +352,9 @@ if [[ ${PV%%.*} -ge 22 ]]; then
   cp /jobs/overlay/doze-22.bp device/motorola/athene/doze/Android.bp
   [[ -f device/motorola/athene/doze/Android.bp && ! -f device/motorola/athene/doze/Android.mk ]] || echo "!!! PATCH FAILED: (79)"
 fi
+# local (80): legacy vendor sepolicy has no vendor_hal_soter attribute (no soter HAL on athene)
+if [[ ${PV%%.*} -ge 22 ]]; then
+  F=device/lineage/sepolicy/qcom/private/platform_app.te
+  sed -i "s/^hal_client_domain(platform_app[_0-9]*, vendor_hal_soter)/# local (80) &/" $F
+  grep -q "^hal_client_domain(platform_app[_0-9]*, vendor_hal_soter)" $F && echo "!!! PATCH FAILED: (80)"
+fi
