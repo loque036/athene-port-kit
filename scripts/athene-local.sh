@@ -402,3 +402,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix89.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix90.py; fi
 # local (91): restore binary.mk KERNEL_OBJ/usr -> generated_kernel_headers hack dropped in Lineage 23 (overlay/fix91.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix91.py; fi
+# local (92): Lineage 23 kernel headers genrule lost mkdir -p of O= dir, 3.10 Makefile needs it (overlay/fix92.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix92.py; fi
