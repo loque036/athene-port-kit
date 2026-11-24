@@ -27,6 +27,8 @@ no device tree and does not boot.
 - Apps no longer crash when they send large images to widgets or notifications (the music app
   crashed with Bluetooth headphones connected): the 3.10 kernel lacks a memory seal Android 17
   asks for, so an equivalent older one is used (144).
+- Darker notification shade in dark mode, like recent Pixels: a dark top behind the quick
+  settings and a lighter notification card, both following the wallpaper colors (145).
 
 ## LineageOS 24 (Android 17)
 

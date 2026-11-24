@@ -122,3 +122,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 142 | MotoActions ported to SettingsLib; gestures screen back in Settings > System > Gestures |
 | 143 | do not start mm-pp-daemon (cannot link on A17, crash loop) |
 | 144 | hwui bitmap parcel blob: F_SEAL_WRITE fallback on pre-5.1 kernels (widget/notification image crashes) |
+| 145 | darker Pixel-like notification shade in dark mode (palette colors, lighter notification card) |
