@@ -297,6 +297,10 @@ if [[ ${PV%%.*} -ge 21 ]]; then
 # local (60): A14 graphics
 PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=adreno
 PRODUCT_SYSTEM_PROPERTIES += service.sf.prime_shader_cache=0
+# local (64): fs_mgr formats /data as plain f2fs (3.10 driver)
+PRODUCT_VENDOR_PROPERTIES += ro.fs_mgr.f2fs_legacy=true
+MK
+fi
 # 21.0 (63): imsrcsd (IMS RCS blob) needs a HIDL symbol A14 removed -> crash loop; RCS isn't needed
 if [[ ${PV%%.*} -ge 21 ]]; then
   F=device/motorola/athene/rootdir/etc/init.qcom.rc
