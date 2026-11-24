@@ -433,3 +433,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix104.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix105.py; fi
 # local (106): libmeminfo GPU mem map access() check before BpfMapRO (overlay/fix106.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix106.py; fi
+# local (107): libsqlite/libnetutils vendor variants (GNSS HAL, CNE) (overlay/fix107.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix107.py; fi
