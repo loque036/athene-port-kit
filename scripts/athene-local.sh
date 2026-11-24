@@ -431,3 +431,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix103.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix104.py; fi
 # local (105): no virtual fingerprint/face HAL wait when its APEX is absent (overlay/fix105.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix105.py; fi
+# local (106): libmeminfo GPU mem map access() check before BpfMapRO (overlay/fix106.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix106.py; fi
