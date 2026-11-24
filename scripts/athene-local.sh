@@ -68,3 +68,5 @@ for pr in system/core:system_core-cgroupv1; do
   R=${pr%%:*}; F=/jobs/patches/$PV/${pr##*:}.patch
   if [[ -f $F ]] && ! git -C $R apply --check -R $F 2>/dev/null; then git -C $R apply $F || echo "!!! PATCH FAILED: $F"; fi
 done
+# 20.0 (24): BOARD_PLAT_{PUBLIC,PRIVATE}_SEPOLICY_DIR are obsolete in 13 -> SYSTEM_EXT_*_SEPOLICY_DIRS
+sed -i -e "s/^BOARD_PLAT_PUBLIC_SEPOLICY_DIR +=/SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS +=/" -e "s/^BOARD_PLAT_PRIVATE_SEPOLICY_DIR +=/SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS +=/" device/qcom/sepolicy-legacy/sepolicy.mk
