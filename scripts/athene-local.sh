@@ -346,3 +346,9 @@ fi
 F=device/motorola/athene/gps/utils/LocIpc.h
 sed -i "s/mSocket\.unique()/(mSocket.use_count() == 1)/" $F
 grep -q "mSocket.use_count() == 1" $F || echo "!!! PATCH FAILED: (78)"
+# local (79): Doze -> Android.bp using org.lineageos.settings.resources
+if [[ ${PV%%.*} -ge 22 ]]; then
+  rm -f device/motorola/athene/doze/Android.mk
+  cp /jobs/overlay/doze-22.bp device/motorola/athene/doze/Android.bp
+  [[ -f device/motorola/athene/doze/Android.bp && ! -f device/motorola/athene/doze/Android.mk ]] || echo "!!! PATCH FAILED: (79)"
+fi

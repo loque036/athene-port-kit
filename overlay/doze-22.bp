@@ -1,0 +1,17 @@
+// local (79): 22.2 devicesettings resources need SettingsLib/Material3; link the Soong library instead of raw res dirs
+android_app {
+    name: "Doze",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    static_libs: [
+        "androidx.core_core",
+        "androidx.preference_preference",
+        "org.lineageos.settings.resources",
+    ],
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+}
