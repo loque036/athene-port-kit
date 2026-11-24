@@ -435,3 +435,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix105.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix106.py; fi
 # local (107): libsqlite/libnetutils vendor variants (GNSS HAL, CNE) (overlay/fix107.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix107.py; fi
+# local (108): A16 vendor ns libs (.vendor variants, system linker provides + vendor linker.config.pb), tombstoned no-O_TMPFILE, drop NFC/compass
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix108.py; fi
