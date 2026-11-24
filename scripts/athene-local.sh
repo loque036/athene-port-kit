@@ -137,3 +137,7 @@ fi
 # list; msm8952 legacy sepolicy uses the old names -> add msm8952 to that list
 LQ=device/lineage/sepolicy/qcom/sepolicy.mk
 grep -q "filter msm8952 msm8937" $LQ || sed -i "s/filter msm8937 msm8953 msm8996/filter msm8952 msm8937 msm8953 msm8996/" $LQ
+# 20.0 (30): clang-r450784d -Wenum-enum-conversion is an error in the 2016 msm8952 copybit HAL -> silence it
+CB=hardware/qcom-caf/msm8952/display/libcopybit/Android.mk
+grep -q "Wno-enum-enum-conversion" $CB || sed -i 's/^\(LOCAL_CFLAGS *:= $(common_flags) -DLOG_TAG=\\"qdcopybit\\"\)$/\1 -Wno-enum-enum-conversion/' $CB
+grep -q "Wno-enum-enum-conversion" $CB || echo "!!! PATCH FAILED: copybit cflags"
