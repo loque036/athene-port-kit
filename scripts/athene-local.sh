@@ -183,3 +183,12 @@ if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/aidl-hals.py; fi
 if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/drop-blobs.py /jobs/overlay/dup-blobs-21.txt vendor/motorola/athene/athene-vendor.mk; fi
 # 21.0 (44): legacy vndk-sp copy list: libbacktrace no longer has a device shared-lib output in A14
 if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/drop-packages.py /jobs/overlay/missing-vndksp-21.txt device/motorola/athene/vndk/vndk-sp-libs.mk; fi
+# 21.0 (45): A14 libui/libhardware no longer re-export EGL/libhardware headers -> add gl_headers to the msm8952 display HAL modules
+if [[ ${PV%%.*} -ge 21 ]]; then
+  for f in $(grep -rl "display_headers" hardware/qcom-caf/msm8952/display --include=Android.mk); do
+    grep -q gl_headers "$f" || sed -i 's/\(LOCAL_HEADER_LIBRARIES *:= *display_headers\)/\1 gl_headers/' "$f"
+    grep -q libhardware_headers "$f" || sed -i 's/\(LOCAL_HEADER_LIBRARIES *:= *display_headers\)/\1 libhardware_headers/' "$f"   # (45b) hardware/gralloc.h
+    grep -q libbinder_headers "$f" || sed -i 's/\(LOCAL_HEADER_LIBRARIES *:= *display_headers\)/\1 libutils_headers libbinder_headers/' "$f"   # (45c) utils/threads.h, binder/*.h
+  done
+  grep -q gl_headers hardware/qcom-caf/msm8952/display/libqdutils/Android.mk || echo "!!! PATCH FAILED: (45) gl_headers"
+fi
