@@ -7,6 +7,13 @@ This repository is the kit that produces them: per-version build scripts, every 
 fix as its own commit, the kernel patch series, and the tools used to debug the phone.
 It does **not** contain Motorola's proprietary blobs or any built images.
 
+> **Made by an AI.** The build scripts, fixes, kernel patches, tools and docs in this repository
+> were written by **Claude** (Anthropic's AI model, working through Claude Code): the debugging
+> and root-cause analysis too, on a build server and over adb. [@loque036](https://github.com/loque036)
+> owns the project and the phone. They decided what to work on, tested every build on the real
+> device and reported what was broken. Commit messages explain the reasoning behind each fix.
+> Review the code before you rely on it, as you would any other unofficial ROM.
+
 ## Status
 
 | Version | Android | Boots | Notes |
