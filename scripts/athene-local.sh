@@ -324,3 +324,10 @@ if [[ ${PV%%.*} -ge 22 ]]; then
   grep -q "local (73)" $F || sed -i 's|^    $(call soong_config_set,qtidisplay,headers_namespace,$(QCOM_SOONG_NAMESPACE)/display)$|    # local (73): legacy msm8952 display HAL has no display_intf_headers\n    ifneq ($(TARGET_BOARD_PLATFORM),msm8952)\n&\n    endif|' $F
   grep -q "local (73)" $F || echo "!!! PATCH FAILED: (73)"
 fi
+# 22.2 (75): hardware/qcom-caf/common no longer sets MSM_VIDC_TARGET_LIST (in 20/21 msm8952 was never in it either,
+# so its OMX/c2d libs were never built - same-named modules from other SoC HALs satisfied PRODUCT_PACKAGES).
+# 22.2 namespaces those -> missing libOmxVdec/Venc/VidcCommon/libc2dcolorconvert. Build the msm8952 media HAL.
+if [[ ${PV%%.*} -ge 22 ]]; then
+  B=device/motorola/athene/BoardConfig.mk
+  grep -q "local (75)" $B || printf '\n# local (75): build the msm8952 OMX video HAL\nMSM_VIDC_TARGET_LIST := msm8952\n' >> $B
+fi
