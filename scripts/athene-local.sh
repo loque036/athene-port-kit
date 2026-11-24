@@ -177,3 +177,5 @@ if [[ ${PV%%.*} -ge 21 ]]; then sed -i "/^LOCAL_VENDOR_MODULE := true$/d" device
 if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "^BOARD_LOCAL_RELAXED_LINK_TYPES" device/motorola/athene/BoardConfig.mk || printf '\n# local (41)\nBOARD_LOCAL_RELAXED_LINK_TYPES := true\n' >> device/motorola/athene/BoardConfig.mk
 fi
+# 21.0 (42): A14 dropped HIDL health/usb/wifi/clearkey defaults + soft flac -> AIDL replacements (overlay/aidl-hals.py)
+if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/aidl-hals.py; fi
