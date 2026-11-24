@@ -463,3 +463,5 @@ if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix116.py; fi
 if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix118.py; fi
 # local (119): A17 BPF loader on 3.10 (overlay/fix119.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix119.py; fi
+# local (120): ueventd path (overlay/fix120.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix120.py; fi
