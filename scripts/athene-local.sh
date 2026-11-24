@@ -443,3 +443,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix109.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix110.py; fi
 # local (111): A17 dropped HIDL light@2.0 -> LineageOS AIDL sysfs light HAL
 if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix111.py; fi
+# local (112): restore FCM level 5 matrix (A17 dropped it; vendor manifest is level 5)
+if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/fix112.py; fi
