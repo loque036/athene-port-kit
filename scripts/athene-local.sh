@@ -47,3 +47,5 @@ sed -i -e '/<name>android.hardware.audio<\/name>/,/<\/hal>/ s#<version>2.0</vers
 # 19.1 (16): SurfaceFlinger SkiaGL RenderEngine aborts on old Adreno 405 blobs ("Unable to generate SkImage") -> GLES
 D=device/motorola/athene/device.mk
 grep -q "debug.renderengine.backend" $D || printf '\n# local: A12 skiagl RenderEngine broken on legacy Adreno blobs\nPRODUCT_SYSTEM_PROPERTIES += debug.renderengine.backend=threaded\n' >> $D
+# 19.1 (17): debug boot logger (logcat -> /data/bootlog.txt), userdebug only; remove once 19.1 boots
+grep -q "athene_bootlog" $D || printf '\n# local: debug boot logger\nPRODUCT_PACKAGES_DEBUG += athene_bootlog\n' >> $D
