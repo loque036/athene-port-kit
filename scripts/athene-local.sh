@@ -72,3 +72,13 @@ done
 sed -i -e "s/^BOARD_PLAT_PUBLIC_SEPOLICY_DIR +=/SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS +=/" -e "s/^BOARD_PLAT_PRIVATE_SEPOLICY_DIR +=/SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS +=/" device/qcom/sepolicy-legacy/sepolicy.mk
 # 20.0 (25): hardware/lineage/compat now ships android.hidl.base@1.0 / manager@1.0 stubs -> drop the device copies
 [[ $PV != 19.1 ]] && rm -f device/motorola/athene/libhidl/Android.mk
+# 20.0 (26): LineageOS 20 dropped msm8952 from QCOM_BOARD_PLATFORMS -> the msm8952 media/audio/display HALs
+# (OMX, stagefrighthw, ...) silently build nothing and lineage enforce-packages-exist fails. Restore 19.1 behaviour.
+QB=vendor/lineage/build/core/vendor/qcom_boards.mk
+# 21.0: board lists moved to hardware/qcom-caf/common
+[[ -f $QB ]] || QB=hardware/qcom-caf/common/qcom_boards.mk
+grep -q "QCOM_BOARD_PLATFORMS += msm8952" $QB || echo "QCOM_BOARD_PLATFORMS += msm8952" >> $QB
+QC=vendor/lineage/config/BoardConfigQcom.mk
+[[ -f $QC ]] || QC=hardware/qcom-caf/common/BoardConfigQcom.mk
+grep -q "^TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS ?= 0$" $QC || echo "!!! PATCH FAILED: gralloc marker in $QC"
+grep -q "local: msm8952 HW_2D" $QC || sed -i "/^TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS ?= 0$/r /jobs/overlay/qcom-msm8952-gralloc.mk" $QC
