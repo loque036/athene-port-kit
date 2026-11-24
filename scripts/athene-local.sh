@@ -439,3 +439,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix107.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix108.py; fi
 # local (109): wire libinit_athene into init (model name, radio/multisim props)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix109.py; fi
+# local (110): USB HAL reports a fixed micro-USB port (else no data role -> USB modes greyed out)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix110.py; fi
