@@ -1,0 +1,115 @@
+# Fix index
+
+One commit per fix; `git log --grep='^fix N:'` shows the full description.
+
+| # | Fix |
+|---|---|
+| 8 | prebuilt vendor apks/jars fail manifest_check uses-library ver... |
+| 9 | duplicate sysprops (ro.secure, ro.adb.secure, persist.radio.vi... |
+| 10 | Doze uses R.string.switch_bar_on/off, removed from SettingsLi... |
+| 11 | libhdmi includes binder -> needs android-base headers |
+| 12 | prebuilt framework jars have no manifest; manifest_check feed... |
+| 14 | 3.10 kernel has no bpf() syscall -> bpfloader fails -> init r... |
+| 15 | A12 audio.service only tries audio HAL 4.0-7.0; tree ships 2.... |
+| 16 | SurfaceFlinger SkiaGL RenderEngine aborts on old Adreno 405 b... |
+| 17 | debug boot logger (logcat -> /data/bootlog.txt), userdebug on... |
+| 18 | bake the PC adb public key in (debuggable builds only) so adb... |
+| 19 | adbd "offline" forever on 3.10: A12 adbd uses non-blocking Fu... |
+| 20 | kernel = athene main + acroreiser backports (f_fs AIO, binder... |
+| 21 | 3.10 has no cgroup2 -> per-app process groups (/sys/fs/cgroup... |
+| 24 | BOARD_PLAT_{PUBLIC,PRIVATE}_SEPOLICY_DIR are obsolete in 13 -... |
+| 25 | hardware/lineage/compat now ships android.hidl.base@1.0 / man... |
+| 26 | LineageOS 20 dropped msm8952 from QCOM_BOARD_PLATFORMS -> the... |
+| 27 | LineageOS 20 enforces that every PRODUCT_PACKAGES entry exist... |
+| 28 | device/lineage/sepolicy/qcom renames hal_perf_default etc. to... |
+| 29 | LineageOS 20 kernel.mk dropped TARGET_KERNEL_ADDITIONAL_CONFI... |
+| 30 | clang-r450784d -Wenum-enum-conversion is an error in the 2016... |
+| 31 | MotoActions/MotoSettings include the old SettingsLib/common.m... |
+| 32 | Android 12+ manifest merger requires explicit android:exporte... |
+| 33 | Android 13 removed FDE; libfs_mgr rejects "encryptable=<path>... |
+| 35 | 20.0 (35) gpuservice BpfMap abort, (37) audio HAL threadpool... |
+| 39 | A14 removed BOARD_BUILD_SYSTEM_ROOT_IMAGE -> boot via first-s... |
+| 40 | A14 forces LOCAL_SDK_VERSION=system_current on vendor apps ->... |
+| 41 | A14 always enforces VNDK link types; the 2016 msm8952 display... |
+| 42 | A14 dropped HIDL health/usb/wifi/clearkey defaults + soft fla... |
+| 43 | blob interface libs that LOS 21 also builds from source -> du... |
+| 44 | legacy vndk-sp copy list: libbacktrace no longer has a device... |
+| 45 | A14 libui/libhardware no longer re-export EGL/libhardware hea... |
+| 46 | A14 removed <cutils/threads.h>; the GPS HAL only needs gettid... |
+| 47 | superseded by (58) (it changed the apex allowed_deps list) |
+| 48 | config.fs defines [AID_VENDOR_MOT_ESDFS] 3x; A14's fs_config_... |
+| 49 | A14 system/sepolicy/public declares bt_device itself -> drop... |
+| 50 | libhardware headers are no longer re-exported -> add libhardw... |
+| 51 | A14 clang errors on calling unprototyped function pointers (a... |
+| 52 | A14 String8 dropped .string() -> .c_str() in the msm8952 hwco... |
+| 53 | utils/Log.h is no longer reachable through liblog for vendor... |
+| 55 | ims-ext-common_system is a boot jar; A14's check_boot_jars wa... |
+| 56 | A14 libvintf rejects HIDL <hal> entries without <fqname>/<int... |
+| 57 | A14 needs a shipping FCM level (no matrices < 5 left) -> targ... |
+| 59 | no system-as-root any more -> recovery.fstab must mount syste... |
+| 60 | A14 EGL loader has no egl-dir fallback -> ro.hardware.egl=adr... |
+| 63 | imsrcsd (IMS RCS blob) needs a HIDL symbol A14 removed -> cra... |
+| 64 | fs_mgr formats /data as plain f2fs (3.10 driver) |
+| 68 | no serial console - nothing listens on ttyHSL0 and printk at... |
+| 71 | HIDL ABI shim (gBnConstructorMap) for the old interface blobs... |
+| 72 | no dalvik heap profile was inherited -> ART default 16 MB gro... |
+| 73 | A15 surfaceflinger pulls //<qcom ns>/display:display_intf_hea... |
+| 75 | hardware/qcom-caf/common no longer sets MSM_VIDC_TARGET_LIST... |
+| 76 | run from /src: replace the PRODUCT_COPY_FILES block that copi... |
+| 77 | lineage_generator generated_kernel_includes runs in sbox, whi... |
+| 78 | C++20 libc++ removed shared_ptr::unique() |
+| 79 | Doze -> Android.bp using org.lineageos.settings.resources |
+| 80 | legacy vendor sepolicy has no vendor_hal_soter attribute (no... |
+| 81 | A15 gen_build_prop only accepts product-config keys as overri... |
+| 82 | host_init_verifier rejects the C-style comment header in perf... |
+| 83 | new clang -Werror on "using namespace std" before any std hea... |
+| 84 | A15 defaults AB_OTA_UPDATER to true when unset; athene is non... |
+| 85 | drop nano_recovery (nano + ncurses + terminfo) so the 22.2 re... |
+| 86 | A15 fsck.f2fs "repairs" (= corrupts) the 3.10-kernel f2fs /da... |
+| 89 | Android 16 dropped the HIDL vibrator 1.0 HAL -> LineageOS AID... |
+| 90 | LineageOS 23 hardware/qcom-caf/common defines mkdir modules v... |
+| 91 | LineageOS 23 build/make dropped the binary.mk hack that turne... |
+| 92 | Lineage 23 generated_kernel_includes cmd dropped "mkdir -p $(... |
+| 93 | four LineageOS 23 / Android 16 build breaks, run from /src |
+| 94 | run from /src |
+| 95 | Android 16 system.img overflows the 2.6 GB partition by ~13-2... |
+| 96 | LOS 23 dropped BOARD_KERNEL_SEPARATED_DT (QCDT dt.img in the... |
+| 97 | Android 16 bionic arc4random requires MADV_WIPEONFORK (Linux... |
+| 98 | Android 16 sepolicy has allowxperm ... nlmsg rules (AVTAB_XPE... |
+| 99 | A16 libprocessgroup aborts CgroupSetup on the first failing c... |
+| 100 | A16 forces PRODUCT_FULL_TREBLE and linkerconfig dropped the... |
+| 101 | A16 isolates the vendor linker namespace (full treble forced... |
+| 102 | libdisplayconfig (libqdutils/Android.mk) was a system module... |
+| 103 | A16 netbpfload made its minimum kernel version checks fatal... |
+| 104 | A16 aconfig flag storage lives at the hard-coded /metadata/a... |
+| 105 | A16 Fingerprint/FaceService.getDeclaredInstances() always ap... |
+| 106 | A16 BpfMapRO's constructor aborts when the pinned map does n... |
+| 107 | A16 isolated vendor namespace: Qualcomm blobs link system li... |
+| 108 | A16 isolated vendor namespace vs pre-Treble Qualcomm/Motorol... |
+| 109 | LOS 23 init takes the vendor init lib from soong_config libi... |
+| 110 | athene is micro-USB: no /sys/class/typec -> example AIDL USB... |
+| 111 | Android 17 (LOS 24) removed HIDL android.hardware.light@2.0... |
+| 112 | Android 17 dropped framework compatibility matrices 5 and 6.... |
+| 113 | LOS 24 builds kernels with clang only (GCC kernel path and a... |
+| 114 | LOS 24 dropped doze_settings_help_title/_text from packages/... |
+| 115 | LOS 24 qcom vendor_init.te sets vendor_ssr_prop, a type only... |
+| 116 | LOS 24 QTI power HAL (PowerHintSession.cpp) includes the ven... |
+| 117 | LOS 24 system.img tree 2520 MiB > 2479 MiB partition (run 5,... |
+| 118 | LOS 24 target_files SYSTEM = 2485 MiB > 2479 MiB (run 6, 202... |
+| 119 | Android 17 BPF on 3.10 (run 8 first boot hung in wait_for_pr... |
+| 120 | Android 17 ueventd no longer reads /vendor/ueventd.rc |
+| 121 | Android 17 libui requires gralloc 4 unless legacy_gralloc; a... |
+| 122 | /dev/ion back into zygote's fd allowlist |
+| 123 | install the display-config lib that fix 116 made the QTI pow... |
+| 124 | real XT1622 system partition is 2560 MiB (blockdev + fastboo... |
+| 125 | BPF ringbuf maps need kernel 5.8+; on 3.10 they are never cr... |
+| 126 | port device/motorola/athene/MotoSettings to SettingsLib |
+| 127 | display props |
+| 128 | Wi-Fi chip mode id mismatch |
+| 129 | wpa_supplicant is AIDL on A14+ and the framework starts it l... |
+| 130 | Bluetooth HAL. The Motorola prebuilt android.hardware.blueto... |
+| 131 | legacy HIDL constructor maps |
+| 132 | Wi-Fi driver start in chip mode 3 |
+| 133 | no GL driver preload in zygote |
+| 134 | real-time budget for the cpu cgroups |
+| 135 | netlink address messages without IFA_FLAGS (kernel < 3.14) |
