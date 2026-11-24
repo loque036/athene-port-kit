@@ -1,5 +1,11 @@
 # athene port kit
 
+<!-- badges: static shields.io images; the build badge is updated after every build -->
+![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
+![Build](https://img.shields.io/badge/build-running_(run_13)-yellow)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--11--24-brightgreen)
+![License](https://img.shields.io/badge/license-Apache_2.0-blue)
+
 Unofficial LineageOS builds for the **Motorola Moto G4 (athene, XT1622)**, from LineageOS 17.1 up to
 **LineageOS 24 (Android 17)**, on the original 2016 hardware and its 3.10 kernel.
 
@@ -63,3 +69,10 @@ that needed it and stays active for later versions unless its version gate says 
 ## Credits
 
 Moto-G4-Plus-CAF (device tree, kernel), acroreiser (kernel backports), LineageOS, AOSP.
+
+## License
+
+Apache License 2.0, the same as LineageOS: see [LICENSE](LICENSE).
+
+Exceptions: the kernel patches (`kernel/`, `patches/kernel-*`) modify the Linux kernel and are
+GPL-2.0. Patches to other upstream projects keep the license of the project they apply to.
