@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_13)-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_15)-brightgreen)
 ![Last good build](https://img.shields.io/badge/last_good_build-2026--11--24-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
@@ -36,15 +36,15 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 ### What works on LineageOS 24
 
 From the LineageOS 24 on-device test report (build 2026-11-23) and the runtime tests of build
-2026-11-24 run 13 (fixes up to 135). Numbers in brackets are fixes.
+2026-11-24 run 15 (fixes up to 139). Numbers in brackets are fixes.
 
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; baseband version empty (modem firmware not loaded) |
-| **Touch**: 10 points, ~170 Hz, whole screen | **Camera**: no cameras detected; first fix (139) in the next build |
-| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Widevine DRM** (streaming apps): DRM service does not respond; fixed in the next build (138) |
+| **Touch**: 10 points, ~170 Hz, whole screen | **Camera**: no cameras detected; the camera HAL does not load yet (139 done, 140 in the next build) |
+| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Widevine DRM** (streaming apps): the Widevine service now starts (138), not tested with a streaming app yet |
 | **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **Deep sleep**: 0 % deep sleep, battery drains |
-| **Bluetooth**: on/off, discovery, pairing, file transfer to a PC (130, 133, 134; 136, 137 in the next build) | **FM radio**: tester reported a problem |
+| **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID) start at boot, file transfer to a PC, "Bluetooth" in the share menu (130, 133, 134, 136, 137) | **FM radio**: tester reported a problem |
 | **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume | **Headset button**: not detected (headphone playback and headset mic work) |
 | **Headphone jack**: playback and headset mic | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) | **SELinux**: permissive |
