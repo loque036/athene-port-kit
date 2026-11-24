@@ -369,3 +369,12 @@ for F in hardware/qcom-caf/msm8952/audio/mm-audio/aenc-{aac,amrnb,evrc,qcelp13}/
   grep -q "local (83)" $F || sed -i "/^LOCAL_CFLAGS *:= /a LOCAL_CFLAGS += -Wno-error  # local (83)" $F
   grep -q "local (83)" $F || echo "!!! PATCH FAILED: (83) $F"
 done
+# local (84): A15 defaults AB_OTA_UPDATER to true when unset; athene is non-A/B
+if [[ ${PV%%.*} -ge 22 ]]; then
+  F=device/motorola/athene/BoardConfig.mk
+  grep -q "local (84)" $F || printf "
+# local (84): non-A/B device (A15 defaults AB_OTA_UPDATER to true)
+AB_OTA_UPDATER := false
+" >> $F
+  grep -q "^AB_OTA_UPDATER := false" $F || echo "!!! PATCH FAILED: (84)"
+fi
