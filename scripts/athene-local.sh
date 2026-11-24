@@ -307,3 +307,9 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "local (63)" $F || sed -i 's|^service vendor.imsrcsservice /vendor/bin/imsrcsd$|&\n    disabled # local (63)|' $F
   grep -q "local (63)" $F || echo "!!! PATCH FAILED: (63)"
 fi
+# 21.0 (68): no serial console - nothing listens on ttyHSL0 and printk at 115200 baud stalls the system under log storms
+if [[ ${PV%%.*} -ge 21 ]]; then
+  sed -i -e "s/^BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 /BOARD_KERNEL_CMDLINE := /" -e "/^BOARD_KERNEL_CMDLINE/s/ earlyprintk//" device/motorola/athene/BoardConfig.mk
+  grep -q "console=ttyHSL0,115200" device/motorola/athene/BoardConfig.mk && echo "!!! PATCH FAILED: (68)"
+  true
+fi
