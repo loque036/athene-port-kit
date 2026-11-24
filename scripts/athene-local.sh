@@ -192,3 +192,9 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   done
   grep -q gl_headers hardware/qcom-caf/msm8952/display/libqdutils/Android.mk || echo "!!! PATCH FAILED: (45) gl_headers"
 fi
+# 21.0 (46): A14 removed <cutils/threads.h>; the GPS HAL only needs gettid() from bionic <unistd.h>
+if [[ ${PV%%.*} -ge 21 ]]; then
+  sed -i "s|#include <cutils/threads.h>|#include <unistd.h> /* local (46) */|" device/motorola/athene/gps/pla/android/loc_pla.h
+  grep -q "cutils/threads.h" device/motorola/athene/gps/pla/android/loc_pla.h && echo "!!! PATCH FAILED: (46)"
+  true
+fi
