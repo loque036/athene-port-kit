@@ -167,3 +167,5 @@ for pr in frameworks/native:frameworks_native-gpuwork-nobpf hardware/interfaces:
   R=${pr%%:*}; F=/jobs/patches/$PV/${pr##*:}.patch
   if [[ -f $F ]] && ! git -C $R apply --check -R $F 2>/dev/null; then git -C $R apply $F || echo "!!! PATCH FAILED: $F"; fi
 done
+# 21.0 (39): A14 removed BOARD_BUILD_SYSTEM_ROOT_IMAGE -> boot via first-stage ramdisk (see overlay/no-sar.py)
+if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/no-sar.py; fi
