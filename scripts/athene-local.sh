@@ -317,3 +317,10 @@ fi
 if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/hidl-shim.py; fi
 # 21.0 (72): no dalvik heap profile was inherited -> ART default 16 MB growth limit, system_server OOMs
 if [[ ${PV%%.*} -ge 21 ]]; then grep -q "phone-xhdpi-2048-dalvik-heap" device/motorola/athene/device.mk || printf "\n# local (72)\n\$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)\n" >> device/motorola/athene/device.mk; fi
+# 22.2 (73): A15 surfaceflinger pulls //<qcom ns>/display:display_intf_headers and -DQCOM_UM_FAMILY when
+# qtidisplay.headers_namespace is set; the 2016 msm8952 display HAL has neither -> do not set it for msm8952
+if [[ ${PV%%.*} -ge 22 ]]; then
+  F=hardware/qcom-caf/common/BoardConfigQcom.mk
+  grep -q "local (73)" $F || sed -i 's|^    $(call soong_config_set,qtidisplay,headers_namespace,$(QCOM_SOONG_NAMESPACE)/display)$|    # local (73): legacy msm8952 display HAL has no display_intf_headers\n    ifneq ($(TARGET_BOARD_PLATFORM),msm8952)\n&\n    endif|' $F
+  grep -q "local (73)" $F || echo "!!! PATCH FAILED: (73)"
+fi
