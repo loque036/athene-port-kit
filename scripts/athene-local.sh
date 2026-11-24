@@ -141,3 +141,11 @@ grep -q "filter msm8952 msm8937" $LQ || sed -i "s/filter msm8937 msm8953 msm8996
 CB=hardware/qcom-caf/msm8952/display/libcopybit/Android.mk
 grep -q "Wno-enum-enum-conversion" $CB || sed -i 's/^\(LOCAL_CFLAGS *:= $(common_flags) -DLOG_TAG=\\"qdcopybit\\"\)$/\1 -Wno-enum-enum-conversion/' $CB
 grep -q "Wno-enum-enum-conversion" $CB || echo "!!! PATCH FAILED: copybit cflags"
+# 20.0 (31): MotoActions/MotoSettings include the old SettingsLib/common.mk, which adds legacy-preference-v14
+# next to SettingsLib -> duplicate androidx.startup provider, manifest merger fails. Neither app uses SettingsLib.
+if [[ $PV != 19.1 ]]; then
+  for A in MotoActions MotoSettings; do
+    sed -i '/^include frameworks\/base\/packages\/SettingsLib\/common.mk$/d' device/motorola/athene/$A/Android.mk
+    grep -q "SettingsLib/common.mk" device/motorola/athene/$A/Android.mk && echo "!!! PATCH FAILED: $A SettingsLib"
+  done
+fi
