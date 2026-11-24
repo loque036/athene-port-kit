@@ -289,3 +289,11 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   sed -i -E 's#^(/dev/block/bootdevice/by-name/system\s+)/(\s+)#\1/system\2#' $F
   grep -qE "^/dev/block/bootdevice/by-name/system\s+/system\s" $F || echo "!!! PATCH FAILED: (59)"
 fi
+# 21.0 (60): A14 EGL loader has no egl-dir fallback -> ro.hardware.egl=adreno; Adreno 405 can't make the
+# RGBA_FP16 textures SurfaceFlinger's shader-cache priming uses -> skip priming
+if [[ ${PV%%.*} -ge 21 ]]; then
+  grep -q "local (60)" device/motorola/athene/device.mk || cat >> device/motorola/athene/device.mk <<'MK'
+
+# local (60): A14 graphics
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=adreno
+PRODUCT_SYSTEM_PROPERTIES += service.sf.prime_shader_cache=0
