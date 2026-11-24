@@ -437,3 +437,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix106.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix107.py; fi
 # local (108): A16 vendor ns libs (.vendor variants, system linker provides + vendor linker.config.pb), tombstoned no-O_TMPFILE, drop NFC/compass
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix108.py; fi
+# local (109): wire libinit_athene into init (model name, radio/multisim props)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix109.py; fi
