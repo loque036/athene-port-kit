@@ -358,6 +358,12 @@ if [[ ${PV%%.*} -ge 22 ]]; then
   sed -i "s/^hal_client_domain(platform_app[_0-9]*, vendor_hal_soter)/# local (80) &/" $F
   grep -q "^hal_client_domain(platform_app[_0-9]*, vendor_hal_soter)" $F && echo "!!! PATCH FAILED: (80)"
 fi
+# local (115): LOS 24 qcom vendor_init.te sets vendor_ssr_prop, a type only the newer qcom vendor sepolicy defines (legacy has none)
+if [[ ${PV%%.*} -ge 24 ]]; then
+  F=device/lineage/sepolicy/qcom/vendor/vendor_init.te
+  [[ -f $F ]] && sed -i "s/^set_prop(vendor_init, vendor_ssr_prop)/# local (115) &/" $F
+  [[ -f $F ]] && grep -q "^set_prop(vendor_init, vendor_ssr_prop)" $F && echo "!!! PATCH FAILED: (115)"
+fi
 # local (81): build prop override keys
 if [[ ${PV%%.*} -ge 22 ]]; then python3 /jobs/overlay/fix81.py; fi
 # local (82): host_init_verifier rejects the C-style comment header in perfservice.rc
