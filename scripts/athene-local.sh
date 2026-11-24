@@ -162,3 +162,8 @@ if [[ $PV != 19.1 ]]; then
     grep -q "encryptable=/dev/" $F && echo "!!! PATCH FAILED: FDE flag in $F"
   done
 fi
+# 20.0 (35) gpuservice BpfMap abort, (37) audio HAL threadpool assert; (36) netd uses the loop above
+for pr in frameworks/native:frameworks_native-gpuwork-nobpf hardware/interfaces:hardware_interfaces-audio-threadpool build/make:build_make-linktype-relax system/core:system_core-refbase-legacy system/fs/fs_mgr:system_fs_fs_mgr-f2fs-legacy packages/modules/DnsResolver:packages_modules_DnsResolver-nobpf build/soong:build_soong-fsgen-libdirs; do
+  R=${pr%%:*}; F=/jobs/patches/$PV/${pr##*:}.patch
+  if [[ -f $F ]] && ! git -C $R apply --check -R $F 2>/dev/null; then git -C $R apply $F || echo "!!! PATCH FAILED: $F"; fi
+done
