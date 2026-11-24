@@ -418,3 +418,6 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix97.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix98.py; fi
 # local (99): libprocessgroup A15 behaviour on 3.10 (blkio optional, non-fatal setup, cpuset mount, no v2 isolation) (overlay/fix99.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix99.py; fi
+# local (100): linkerconfig legacy (single namespace) config restored from A15 (overlay/fix100.py)
+# WITHDRAWN 2026-11-19: legacy config hangs boot (keystore2/keymaster-3-0 exit 1 loop, no adbd)
+# if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix100.py; fi
