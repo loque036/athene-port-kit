@@ -378,3 +378,14 @@ AB_OTA_UPDATER := false
 " >> $F
   grep -q "^AB_OTA_UPDATER := false" $F || echo "!!! PATCH FAILED: (84)"
 fi
+# local (85): real recovery partition (mmcblk0p29) is 32968 sectors = 16879616 B; shrink the 22.2 recovery to fit
+if [[ ${PV%%.*} -ge 22 ]]; then
+  F=device/motorola/athene/BoardConfig.mk
+  sed -i -E "s/^BOARD_RECOVERYIMAGE_PARTITION_SIZE := 17408000(.*)/BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16879616    # local (85): real p29 size, was 17408000/" $F
+  grep -q "^TARGET_RECOVERY_DENSITY" $F || printf "
+# local (85): smaller recovery text images so recovery fits p29
+TARGET_RECOVERY_DENSITY := xhdpi
+" >> $F
+  python3 /jobs/overlay/fix85.py
+  grep -q "^BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16879616" $F && grep -q "^TARGET_RECOVERY_DENSITY := xhdpi" $F || echo "!!! PATCH FAILED: (85)"
+fi
