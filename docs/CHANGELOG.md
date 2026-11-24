@@ -22,6 +22,8 @@ no device tree and does not boot.
 - Moto Actions gestures (camera twist, chop-chop torch, hand wave silencer, flip to mute, lift to
   silence) are back in Settings → System → Gestures. LineageOS 24 removed the old link, so the
   screen could not be opened (142).
+- Display color daemon (mm-pp-daemon) is no longer started: it cannot run on Android 17 and
+  restarted about once a minute, waking the CPU (143).
 
 ## LineageOS 24 (Android 17)
 

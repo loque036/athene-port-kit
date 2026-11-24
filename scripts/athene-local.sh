@@ -509,4 +509,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix141.py; fi
 # local (142): MotoActions ported to SettingsLib, gestures tile in Settings > System > Gestures (overlay/fix142.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix142.py; fi
+# local (143): do not start mm-pp-daemon (cannot link on A17, crash loop) (overlay/fix143.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix143.py; fi
 echo "local patches applied"
