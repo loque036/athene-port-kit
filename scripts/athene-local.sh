@@ -315,3 +315,5 @@ if [[ ${PV%%.*} -ge 21 ]]; then
 fi
 # 21.0 (71): HIDL ABI shim (gBnConstructorMap) for the old interface blobs, see overlay/hidl-shim.py
 if [[ ${PV%%.*} -ge 21 ]]; then python3 /jobs/overlay/hidl-shim.py; fi
+# 21.0 (72): no dalvik heap profile was inherited -> ART default 16 MB growth limit, system_server OOMs
+if [[ ${PV%%.*} -ge 21 ]]; then grep -q "phone-xhdpi-2048-dalvik-heap" device/motorola/athene/device.mk || printf "\n# local (72)\n\$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)\n" >> device/motorola/athene/device.mk; fi
