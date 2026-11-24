@@ -22,3 +22,6 @@ grep -q "^BUILD_BROKEN_DUP_SYSPROP" $B || printf '\n# local: dup sysprops in tre
 # 19.1 (10): Doze uses R.string.switch_bar_on/off, removed from SettingsLib in 12 -> define locally
 DZ=device/motorola/athene/doze/res/values/strings_local.xml
 [ -f $DZ ] || printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="switch_bar_on">On</string>\n    <string name="switch_bar_off">Off</string>\n</resources>\n' > $DZ
+# 19.1 (11): libhdmi includes binder -> needs android-base headers
+HM=hardware/qcom-caf/msm8952/display/libhdmi/Android.mk
+if [[ -f $HM ]]; then grep -q "libbase_headers" $HM || sed -i 's/^\(LOCAL_HEADER_LIBRARIES *:= display_headers generated_kernel_headers\)$/\1 libbase_headers/' $HM; fi
