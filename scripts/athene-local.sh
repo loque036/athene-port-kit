@@ -408,3 +408,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix92.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix93.py; fi
 # local (94): sepolicy_test report-only on legacy qcom policy (94b compressed APEX withdrawn, see 95) (overlay/fix94.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix94.py; fi
+# local (95): system.img fit: undo 94b, inode count 16384, drop Seedvault (overlay/fix95.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix95.py; fi
