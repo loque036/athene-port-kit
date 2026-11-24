@@ -54,6 +54,11 @@
   `cpu.rt_runtime_us` is 0, which is all of them on modern init. Bluetooth aborts on that (fix 134).
 - Netlink address messages from 3.10 carry no `IFA_FLAGS` (added in 3.14); the A17 parser rejected
   them, so IpClient never saw its own DHCP address and Wi-Fi stayed on "Obtaining IP address" (fix 135).
+- Android 13+ starts a Bluetooth profile only if `bluetooth.profile.<name>.enabled=true`; an old device
+  tree sets none, so only GATT runs: no audio, calls or file transfer (fix 136). The OPP share
+  activities ship disabled and nothing enables them (fix 137).
+- VNDK-29 compat libs (`libprotobuf-cpp-lite-v29.so`) can serve Android 10 era vendor blobs: patchelf the
+  NEEDED entry and declare the HAL at the version the blob really serves (fix 138).
 
 ## Build
 
@@ -61,3 +66,12 @@
   OOM-killed. Code-only rebuilds then take ~25 min; build-setting changes redo the 4-5 h analysis.
 - Never `pkill -f` a pattern that also appears in your own ssh/adb command line.
 - `sed -i` fails in the LOS 21 recovery (rename not supported); write via a temp file + `cat >`.
+
+## Testing remotely
+
+- Deep sleep cannot be measured on USB: `msm_otg` and `smbchg_wake` stay active while a cable is in,
+  and system_suspend's autosuspend thread blocks reading `/sys/power/wakeup_count`. Test unplugged
+  (adb over Wi-Fi).
+- A Windows PC works as Bluetooth test partner: pair from the phone, confirm the code on both sides,
+  receive files with `fsquirt.exe` ("Receive files"). Keep the phone screen on during pairing or the
+  pairing dialog is dismissed.
