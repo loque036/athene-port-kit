@@ -31,6 +31,8 @@ no device tree and does not boot.
   settings and a lighter notification card, both following the wallpaper colors (145).
 - Deep sleep works: a kernel bug left one wakelock held forever after boot, so the phone never
   suspended (0 % deep sleep, about 8 % battery per hour with the screen off). New kernel (146).
+- Wi-Fi hotspot stays on: the hotspot's DHCP/DNS helper could not start on the 3.10 kernel
+  (missing close_range system call), so tethering switched the hotspot off again (147).
 
 ## LineageOS 24 (Android 17)
 

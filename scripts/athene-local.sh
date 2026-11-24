@@ -515,4 +515,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix144.py; fi
 # local (145): darker Pixel-like shade in dark mode, palette colors (overlay/fix145.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix145.py; fi
+# local (147): bionic posix_spawn CLOEXEC_DEFAULT fallback without close_range (hotspot/dnsmasq) (overlay/fix147.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix147.py; fi
 echo "local patches applied"
