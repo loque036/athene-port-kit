@@ -404,3 +404,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix90.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix91.py; fi
 # local (92): Lineage 23 kernel headers genrule lost mkdir -p of O= dir, 3.10 Makefile needs it (overlay/fix92.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix92.py; fi
+# local (93): sepolicy M4DEFS skip for msm8952, display_defs.h restore, audio gnu17, drop HIDL memtrack (overlay/fix93.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix93.py; fi
