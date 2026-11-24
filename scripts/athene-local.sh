@@ -501,4 +501,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix137.py; fi
 # local (138): Widevine HAL links (protobuf v29) and is declared as @1.2 (overlay/fix138.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix138.py; fi
+# local (139): system libhidltransport for Motorola camera libs (overlay/fix139.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix139.py; fi
 echo "local patches applied"
