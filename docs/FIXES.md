@@ -115,3 +115,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 135 | netlink address messages without IFA_FLAGS (kernel < 3.14) |
 | 136 | Bluetooth profile sysprops (A13+ bluetooth.profile.*.enabled) |
 | 137 | Bluetooth OPP share/enable activities shipped enabled |
+| 138 | Widevine HAL: protobuf-lite v29 and @1.2 manifest entry |
