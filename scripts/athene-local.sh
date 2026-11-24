@@ -62,3 +62,9 @@ KT=$(git -C $K bundle list-heads $KB | awk '/bpf-port/{print $1}')
 if [[ $(git -C $K rev-parse HEAD) != "$KT" ]]; then
   git -C $K fetch -q $KB bpf-port && git -C $K checkout -q --detach "$KT"
 fi
+# 19.1 (21): 3.10 has no cgroup2 -> per-app process groups (/sys/fs/cgroup/uid_X/pid_Y) fail, init hangs killing services on reboot.
+# Fallback: mount cgroup v1 cpuacct at the cgroup2 path.
+for pr in system/core:system_core-cgroupv1; do
+  R=${pr%%:*}; F=/jobs/patches/$PV/${pr##*:}.patch
+  if [[ -f $F ]] && ! git -C $R apply --check -R $F 2>/dev/null; then git -C $R apply $F || echo "!!! PATCH FAILED: $F"; fi
+done
