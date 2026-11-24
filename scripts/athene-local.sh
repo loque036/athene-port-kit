@@ -224,3 +224,9 @@ if [[ ${PV%%.*} -ge 21 ]]; then
   grep -q "local (50)" $F || sed -i 's/^\(\s*\)include \$(BUILD_\(SHARED_LIBRARY\|EXECUTABLE\))/\1LOCAL_HEADER_LIBRARIES += libhardware_headers # local (50)\n&/' $F
   grep -q "local (50)" $F || echo "!!! PATCH FAILED: (50)"
 fi
+# 21.0 (51): A14 clang errors on calling unprototyped function pointers (acdb_init) in the msm8952 audio HAL
+if [[ ${PV%%.*} -ge 21 ]]; then
+  F=hardware/qcom-caf/msm8952/audio/hal/Android.mk
+  grep -q "local (51)" $F || sed -i '0,/^include \$(BUILD_SHARED_LIBRARY)/s//LOCAL_CFLAGS += -Wno-deprecated-non-prototype # local (51)\n&/' $F
+  grep -q "local (51)" $F || echo "!!! PATCH FAILED: (51)"
+fi
