@@ -412,3 +412,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix94.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix95.py; fi
 # local (96): restore separated QCDT dt.img in boot.img (mkbootimg --dt, Makefile, releasetools) (overlay/fix96.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix96.py; fi
+# local (97): bionic arc4random MADV_WIPEONFORK (4.14+) fallback, A16 init aborted with exit 127 on 3.10 (overlay/fix97.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix97.py; fi
