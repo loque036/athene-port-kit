@@ -212,3 +212,9 @@ if i >= 0:
 PYEOF
   [[ $(grep -c "^\[AID_VENDOR_MOT_ESDFS\]" device/motorola/athene/configs/config.fs) == 1 ]] || echo "!!! PATCH FAILED: (48)"
 fi
+# 21.0 (49): A14 system/sepolicy/public declares bt_device itself -> drop the legacy duplicate
+if [[ ${PV%%.*} -ge 21 ]]; then
+  sed -i '/^type bt_device, dev_type;/d' device/qcom/sepolicy-legacy/common/device.te
+  grep -q "^type bt_device" device/qcom/sepolicy-legacy/common/device.te && echo "!!! PATCH FAILED: (49)"
+  true
+fi
