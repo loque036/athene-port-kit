@@ -400,3 +400,5 @@ fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix89.py; fi
 # local (90): Lineage 23 mkdir modules for firmware_mnt/dsp clash with device Android.mk rules (overlay/fix90.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix90.py; fi
+# local (91): restore binary.mk KERNEL_OBJ/usr -> generated_kernel_headers hack dropped in Lineage 23 (overlay/fix91.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix91.py; fi
