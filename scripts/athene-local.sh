@@ -297,3 +297,9 @@ if [[ ${PV%%.*} -ge 21 ]]; then
 # local (60): A14 graphics
 PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=adreno
 PRODUCT_SYSTEM_PROPERTIES += service.sf.prime_shader_cache=0
+# 21.0 (63): imsrcsd (IMS RCS blob) needs a HIDL symbol A14 removed -> crash loop; RCS isn't needed
+if [[ ${PV%%.*} -ge 21 ]]; then
+  F=device/motorola/athene/rootdir/etc/init.qcom.rc
+  grep -q "local (63)" $F || sed -i 's|^service vendor.imsrcsservice /vendor/bin/imsrcsd$|&\n    disabled # local (63)|' $F
+  grep -q "local (63)" $F || echo "!!! PATCH FAILED: (63)"
+fi
