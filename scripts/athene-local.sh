@@ -13,3 +13,6 @@ TARGET_KERNEL_ADDITIONAL_CONFIG := athene_local.config
 M
 KC=kernel/motorola/athene/arch/arm64/configs
 { printf 'CONFIG_RD_XZ=y\nCONFIG_XZ_DEC=y\n'; cat /jobs/overlay/athene_bpf.config; [[ -f /jobs/overlay/athene_debug.config ]] && cat /jobs/overlay/athene_debug.config; true; } > $KC/athene_local.config
+# 19.1 (8): prebuilt vendor apks/jars fail manifest_check uses-library verification -> relax it
+D=device/motorola/athene/device.mk
+grep -q "^PRODUCT_BROKEN_VERIFY_USES_LIBRARIES" $D || printf '\n# local: prebuilt blobs lack uses-library info\nPRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true\n' >> $D
