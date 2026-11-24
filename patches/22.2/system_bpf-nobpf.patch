@@ -1,0 +1,15 @@
+diff --git a/loader/Loader.cpp b/loader/Loader.cpp
+index 51e9d92..0dfaacc 100644
+--- a/loader/Loader.cpp
++++ b/loader/Loader.cpp
+@@ -1022,8 +1022,8 @@ void legacyBpfLoader() {
+             ALOGE("If this triggers randomly, you might be hitting some memory allocation "
+                   "problems or startup script race.");
+             ALOGE("--- DO NOT EXPECT SYSTEM TO BOOT SUCCESSFULLY ---");
+-            sleep(20);
+-            exit(121);
++            // local (athene, 3.10 eBPF backport): continue with the remaining locations
++            continue;
+         }
+     }
+ }

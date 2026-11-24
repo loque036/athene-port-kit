@@ -1,0 +1,68 @@
+diff --git a/netbpfload/NetBpfLoad.cpp b/netbpfload/NetBpfLoad.cpp
+index 8af4dd4..4b8bd09 100644
+--- a/netbpfload/NetBpfLoad.cpp
++++ b/netbpfload/NetBpfLoad.cpp
+@@ -384,8 +384,8 @@ int main(int argc, char** argv, char * const envp[]) {
+             ALOGE("If this triggers randomly, you might be hitting some memory allocation "
+                   "problems or startup script race.");
+             ALOGE("--- DO NOT EXPECT SYSTEM TO BOOT SUCCESSFULLY ---");
+-            sleep(20);
+-            return 2;
++            // local (athene, 3.10 eBPF backport): continue with the remaining locations
++            continue;
+         }
+     }
+ 
+diff --git a/netbpfload/netbpfload.mainline.rc b/netbpfload/netbpfload.mainline.rc
+index 0ac5de8..597e133 100644
+--- a/netbpfload/netbpfload.mainline.rc
++++ b/netbpfload/netbpfload.mainline.rc
+@@ -4,5 +4,6 @@ service bpfloader /apex/com.android.tethering/bin/netbpfload
+     user root
+     rlimit memlock 1073741824 1073741824
+     oneshot
+-    reboot_on_failure reboot,bpfloader-failed
++    # local (athene): disabled while bringing up the 3.10 eBPF backport
++    # reboot_on_failure reboot,bpfloader-failed
+     override
+diff --git a/netbpfload/netbpfload.rc b/netbpfload/netbpfload.rc
+index 14181dc..c698864 100644
+--- a/netbpfload/netbpfload.rc
++++ b/netbpfload/netbpfload.rc
+@@ -81,6 +81,7 @@ service bpfloader /system/bin/netbpfload
+     #    'cannot prove return value is 0 or 1' or 'unsupported / unknown operation / helper',
+     #    'invalid bpf_context access', etc.
+     #
+-    reboot_on_failure reboot,bpfloader-failed
++    # local (athene): disabled while bringing up the 3.10 eBPF backport
++    # reboot_on_failure reboot,bpfloader-failed
+     # we're not really updatable, but want to be able to load bpf programs shipped in apexes
+     updatable
+diff --git a/netd/NetdUpdatable.cpp b/netd/NetdUpdatable.cpp
+index 3b15916..a522f0a 100644
+--- a/netd/NetdUpdatable.cpp
++++ b/netd/NetdUpdatable.cpp
+@@ -32,7 +32,8 @@ int libnetd_updatable_init(const char* cg2_path) {
+     android::netdutils::Status ret = sBpfHandler.init(cg2_path);
+     if (!android::netdutils::isOk(ret)) {
+         LOG(ERROR) << __func__ << ": Failed: (" << ret.code() << ") " << ret.msg();
+-        abort();
++        // local (athene, 3.10 eBPF backport): keep netd up without BPF programs
++        return 0;
+     }
+     return 0;
+ }
+diff --git a/service/jni/com_android_server_connectivity_ClatCoordinator.cpp b/service/jni/com_android_server_connectivity_ClatCoordinator.cpp
+index c125bd6..db7a4b7 100644
+--- a/service/jni/com_android_server_connectivity_ClatCoordinator.cpp
++++ b/service/jni/com_android_server_connectivity_ClatCoordinator.cpp
+@@ -130,7 +130,8 @@ static void verifyClatPerms() {
+ 
+ #undef V2
+ 
+-    if (fatal) abort();
++    // local (athene, 3.10 bpffs has no per-directory genfscon labels): report only, do not abort system_server
++    if (fatal) ALOGE("clat bpf permission/label mismatch (ignored)");
+ }
+ 
+ #undef V

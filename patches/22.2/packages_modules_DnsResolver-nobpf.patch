@@ -1,0 +1,14 @@
+diff --git a/DnsProxyListener.cpp b/DnsProxyListener.cpp
+index 8064aef..081b919 100644
+--- a/DnsProxyListener.cpp
++++ b/DnsProxyListener.cpp
+@@ -691,7 +691,8 @@ IsUidBlockedFn resolveIsUidNetworkingBlockedFn() {
+     const int ret = (*ADnsHelper_init)();
+     if (ret) {
+         LOG(ERROR) << __func__ << ": ADnsHelper_init failed " << strerror(-ret);
+-        abort();
++        // local (athene, 3.10 eBPF backport): no BPF maps -> run without the uid blocking check
++        return nullptr;
+     }
+ 
+     IsUidBlockedFn f =

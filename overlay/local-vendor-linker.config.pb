@@ -1,0 +1,1 @@
+"libandroid.so"libpowermanager.so"libcamerabgprocservice.so"libjustshoot.so"libmot_lux_standardization.so"libmot_sensorlistener.so"lib_mottof.so"libmotimager_utils.so"	libmbs.so"libstdc++.so

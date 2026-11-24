@@ -1,0 +1,55 @@
+diff --git a/etc/prebuilt_etc.go b/etc/prebuilt_etc.go
+index c7935d3..b4ff3a5 100644
+--- a/etc/prebuilt_etc.go
++++ b/etc/prebuilt_etc.go
+@@ -67,6 +67,9 @@ func RegisterPrebuiltEtcBuildComponents(ctx android.RegistrationContext) {
+ 	ctx.RegisterModuleType("prebuilt_dsp", PrebuiltDSPFactory)
+ 	ctx.RegisterModuleType("prebuilt_rfsa", PrebuiltRFSAFactory)
+ 	ctx.RegisterModuleType("prebuilt_renderscript_bitcode", PrebuiltRenderScriptBitcodeFactory)
++	// local (athene 74)
++	ctx.RegisterModuleType("prebuilt_copyfiles_lib", PrebuiltCopyFilesLibFactory)
++	ctx.RegisterModuleType("prebuilt_copyfiles_lib64", PrebuiltCopyFilesLib64Factory)
+ 	ctx.RegisterModuleType("prebuilt_media", PrebuiltMediaFactory)
+ 	ctx.RegisterModuleType("prebuilt_voicepack", PrebuiltVoicepackFactory)
+ 	ctx.RegisterModuleType("prebuilt_bin", PrebuiltBinaryFactory)
+@@ -840,6 +843,25 @@ func PrebuiltDSPFactory() android.Module {
+ 	return module
+ }
+ 
++// local (athene 74): PRODUCT_COPY_FILES blobs converted by fsgen. The renderscript factory is
++// MultilibBoth and maps lib/ to lib64/ on the 64-bit variant, so lib/ and lib64/ copies of the
++// same blob collided ("packaging conflict"). Install exactly where the copy rule put the file.
++func PrebuiltCopyFilesLibFactory() android.Module {
++	module := &PrebuiltEtc{}
++	InitPrebuiltEtcModule(module, "lib")
++	android.InitAndroidArchModule(module, android.DeviceSupported, android.MultilibCommon)
++	android.InitDefaultableModule(module)
++	return module
++}
++
++func PrebuiltCopyFilesLib64Factory() android.Module {
++	module := &PrebuiltEtc{}
++	InitPrebuiltEtcModule(module, "lib64")
++	android.InitAndroidArchModule(module, android.DeviceSupported, android.MultilibCommon)
++	android.InitDefaultableModule(module)
++	return module
++}
++
+ // prebuilt_renderscript_bitcode installs a *.bc file into /system/lib or /system/lib64.
+ func PrebuiltRenderScriptBitcodeFactory() android.Module {
+ 	module := &PrebuiltEtc{}
+diff --git a/fsgen/prebuilt_etc_modules_gen.go b/fsgen/prebuilt_etc_modules_gen.go
+index e4bb07c..aad7c24 100644
+--- a/fsgen/prebuilt_etc_modules_gen.go
++++ b/fsgen/prebuilt_etc_modules_gen.go
+@@ -202,8 +202,8 @@ var (
+ 		"first_stage_ramdisk": etc.PrebuiltFirstStageRamdiskFactory,
+ 		"fonts":               etc.PrebuiltFontFactory,
+ 		"framework":           etc.PrebuiltFrameworkFactory,
+-		"lib":                 etc.PrebuiltRenderScriptBitcodeFactory,
+-		"lib64":               etc.PrebuiltRenderScriptBitcodeFactory,
++		"lib":                 etc.PrebuiltCopyFilesLibFactory,   // local (athene 74)
++		"lib64":               etc.PrebuiltCopyFilesLib64Factory, // local (athene 74)
+ 		"lib/rfsa":            etc.PrebuiltRFSAFactory,
+ 		"media":               etc.PrebuiltMediaFactory,
+ 		"odm":                 etc.PrebuiltOdmFactory,

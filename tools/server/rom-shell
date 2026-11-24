@@ -1,0 +1,21 @@
+#!/bin/bash
+# Open a shell (or run a command) in a device's build container.
+# Installed as ~/bin/athene-shell and ~/bin/enchilada-shell (symlinks); the device is taken from the name.
+# Only works for the active device (tree on the SSD) - use rom-switch to change it.
+dev=$(basename "$0"); dev=${dev%-shell}
+case $dev in
+  athene)    ccache=/build/ccache ;;
+  enchilada) ccache=/build/ccache-enchilada ;;
+  *) echo "unknown device '$dev'" >&2; exit 1 ;;
+esac
+if [[ ! -d /build/$dev ]]; then
+  echo "$dev is parked on the HDD. Run: rom-switch $dev" >&2; exit 1
+fi
+TTY=(-i); [ -t 0 ] && TTY=(-it)
+exec docker run --rm "${TTY[@]}" \
+  --name "$dev-build-$$" \
+  --hostname "$dev-build" \
+  -v "/build/$dev:/src" \
+  -v "$ccache:/ccache" \
+  -v /build/out-zips:/out-zips \
+  "rom-build:$dev" "${@:-bash}"

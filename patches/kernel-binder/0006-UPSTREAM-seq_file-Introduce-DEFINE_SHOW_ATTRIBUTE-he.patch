@@ -1,0 +1,64 @@
+From 7d9737f30bfa31dcb32e3947e7b8a554fffdeef9 Mon Sep 17 00:00:00 2001
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Date: Mon, 22 Jan 2018 18:05:43 +0200
+Subject: [PATCH 6/9] UPSTREAM: seq_file: Introduce DEFINE_SHOW_ATTRIBUTE()
+ helper macro
+
+The DEFINE_SHOW_ATTRIBUTE() helper macro would be useful for current
+users, which are many of them, and for new comers to decrease code
+duplication.
+
+Acked-by: Lee Jones <lee.jones@linaro.org>
+Acked-by: Darren Hart (VMware) <dvhart@infradead.org>
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+
+Bug: 136497735
+(cherry picked from commit a08f06bb7a0743a7fc8d571899c93d882468096e)
+Change-Id: Ib60cf57dc5e979915a83848919644150d82e7058
+Signed-off-by: Hridya Valsaraju <hridya@google.com>
+(cherry picked from commit 67aae28c22633a61721af72ebb5e7a4b95bef5ee)
+---
+ drivers/mfd/ab8500-debugfs.c |  1 -
+ include/linux/seq_file.h     | 14 ++++++++++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/mfd/ab8500-debugfs.c b/drivers/mfd/ab8500-debugfs.c
+index 37b7ce4c7c3..ce5434fb118 100644
+--- a/drivers/mfd/ab8500-debugfs.c
++++ b/drivers/mfd/ab8500-debugfs.c
+@@ -1262,7 +1262,6 @@ struct ab8500_prcmu_ranges ab8540_debug_ranges[AB8500_NUM_BANKS] = {
+ 	},
+ };
+ 
+-
+ static irqreturn_t ab8500_debug_handler(int irq, void *data)
+ {
+ 	char buf[16];
+diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
+index 6fda30530e9..e142984064b 100644
+--- a/include/linux/seq_file.h
++++ b/include/linux/seq_file.h
+@@ -143,6 +143,20 @@ int seq_put_decimal_ull(struct seq_file *m, char delimiter,
+ int seq_put_decimal_ll(struct seq_file *m, char delimiter,
+ 			long long num);
+ 
++#define DEFINE_SHOW_ATTRIBUTE(__name)					\
++static int __name ## _open(struct inode *inode, struct file *file)	\
++{									\
++	return single_open(file, __name ## _show, inode->i_private);	\
++}									\
++									\
++static const struct file_operations __name ## _fops = {			\
++	.owner		= THIS_MODULE,					\
++	.open		= __name ## _open,				\
++	.read		= seq_read,					\
++	.llseek		= seq_lseek,					\
++	.release	= single_release,				\
++}
++
+ static inline struct user_namespace *seq_user_ns(struct seq_file *seq)
+ {
+ #ifdef CONFIG_USER_NS
+-- 
+2.43.0
+

@@ -1,0 +1,59 @@
+From de69081d9923eab6ab9b97b60c846ef329cc4389 Mon Sep 17 00:00:00 2001
+From: Yaroslav Zviezda <acroreiser@gmail.com>
+Date: Sat, 2 Nov 2024 21:31:44 +0300
+Subject: [PATCH 2/4] Revert "USB: f_fs: Don't queue already queued request
+ again"
+
+This reverts commit 5433aa94cedf2939f87ca8753156bc36a2434099.
+
+(cherry picked from commit b649ea250f7d30eb9016d415f80a6ac7ea1cc131)
+---
+ drivers/usb/gadget/f_fs.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/drivers/usb/gadget/f_fs.c b/drivers/usb/gadget/f_fs.c
+index 5f1dfd3d18b..46bfc2ca6fd 100644
+--- a/drivers/usb/gadget/f_fs.c
++++ b/drivers/usb/gadget/f_fs.c
+@@ -319,7 +319,6 @@ struct ffs_ep {
+ 	u8				num;
+ 
+ 	int				status;	/* P: epfile->mutex */
+-	bool				is_busy;
+ };
+ 
+ struct ffs_epfile {
+@@ -808,8 +807,6 @@ static void ffs_epfile_io_complete(struct usb_ep *_ep, struct usb_request *req)
+ 	if (ep && ep->req && likely(req->context)) {
+ 		struct ffs_ep *ep = _ep->driver_data;
+ 		ep->status = req->status ? req->status : req->actual;
+-		/* Set is_busy false to indicate completion of last request */
+-		ep->is_busy = false;
+ 		complete(req->context);
+ 	}
+ }
+@@ -947,7 +944,6 @@ first_try:
+ 		req->complete = ffs_epfile_io_complete;
+ 		req->buf      = data;
+ 		req->length   = buffer_len;
+-		ret           = 0;
+ 
+ 		if (read) {
+ 			INIT_COMPLETION(ffs->epout_completion);
+@@ -956,12 +952,7 @@ first_try:
+ 			INIT_COMPLETION(ffs->epin_completion);
+ 			req->context  = done = &ffs->epin_completion;
+ 		}
+-
+-		/* Don't queue another read request if previous is still busy */
+-		if (!(read && ep->is_busy)) {
+-			ret = usb_ep_queue(ep->ep, req, GFP_ATOMIC);
+-			ep->is_busy = true;
+-		}
++		ret = usb_ep_queue(ep->ep, req, GFP_ATOMIC);
+ 
+ 		spin_unlock_irq(&epfile->ffs->eps_lock);
+ 
+-- 
+2.43.0
+

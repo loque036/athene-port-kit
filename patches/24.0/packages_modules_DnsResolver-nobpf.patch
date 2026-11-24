@@ -1,0 +1,14 @@
+diff --git a/DnsProxyListener.cpp b/DnsProxyListener.cpp
+index f55d2c5..75d425e 100644
+--- a/DnsProxyListener.cpp
++++ b/DnsProxyListener.cpp
+@@ -717,7 +717,8 @@ DnsProxyListener::DnsProxyListener() : FrameworkListener(SOCKET_NAME) {
+     mGetDnsNetIdCommand = std::make_unique<GetDnsNetIdCommand>();
+     registerCmd(mGetDnsNetIdCommand.get());
+ 
+-    if (ADnsHelper_init()) abort();
++    // local (athene, 3.10 kernel): no BPF maps -> run without the uid blocking check (lookups then fail = not blocked)
++    if (ADnsHelper_init()) LOG(ERROR) << "ADnsHelper_init failed (ignored, legacy kernel)";
+ }
+ 
+ void DnsProxyListener::Handler::spawn() {

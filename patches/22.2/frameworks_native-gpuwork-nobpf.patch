@@ -1,0 +1,16 @@
+diff --git a/services/gpuservice/gpuwork/GpuWork.cpp b/services/gpuservice/gpuwork/GpuWork.cpp
+index 974ae38..5cf1eb4 100644
+--- a/services/gpuservice/gpuwork/GpuWork.cpp
++++ b/services/gpuservice/gpuwork/GpuWork.cpp
+@@ -67,6 +67,11 @@ bool equalGpuIdUid(const android::gpuwork::GpuIdUid& l, const android::gpuwork::
+ template <class Key, class Value>
+ bool getBpfMap(const char* mapPath, bpf::BpfMap<Key, Value>* out) {
+     errno = 0;
++    // local (athene, 3.10 kernel): A13 BpfMap(path) aborts when the map does not exist
++    if (access(mapPath, F_OK) != 0) {
++        ALOGW("bpf map %s not present (legacy kernel), GPU work tracking disabled", mapPath);
++        return false;
++    }
+     auto map = bpf::BpfMap<Key, Value>(mapPath);
+     if (!map.isValid()) {
+         ALOGW("Failed to create bpf map from %s [%d(%s)]", mapPath, errno, strerror(errno));

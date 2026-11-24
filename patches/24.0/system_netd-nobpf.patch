@@ -1,0 +1,28 @@
+diff --git a/server/Controllers.cpp b/server/Controllers.cpp
+index 8a2c3be..d3dbc7c 100644
+--- a/server/Controllers.cpp
++++ b/server/Controllers.cpp
+@@ -335,7 +335,8 @@ void Controllers::init() {
+         // As such simply exit netd.  This may crash loop the system, but by failing
+         // to bootup we will trigger rollback and thus this offers us protection against
+         // a mainline update breaking things.
+-        exit(2);
++        // local (athene, 3.10 eBPF backport): the xt_bpf programs are not loaded yet -> keep netd up
++        // without bandwidth accounting instead of crash-looping the system.
+     }
+     gLog.info("Enabling bandwidth control: %" PRId64 "us", s.getTimeAndResetUs());
+ 
+diff --git a/server/main.cpp b/server/main.cpp
+index be9a1d0..5995604 100644
+--- a/server/main.cpp
++++ b/server/main.cpp
+@@ -147,7 +147,8 @@ int main(const int argc, const char* argv[]) {
+ 
+     if (libnetd_updatable_init(cg2_path.c_str())) {
+         ALOGE("libnetd_updatable_init failed");
+-        exit(1);
++        // local (athene, 3.10 kernel): continue without eBPF instead of crash looping netd + zygote
++        gLog.error("continuing without libnetd_updatable (legacy kernel)");
+     }
+     gLog.info("libnetd_updatable_init success");
+ 

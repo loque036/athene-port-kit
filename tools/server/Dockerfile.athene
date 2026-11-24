@@ -1,0 +1,36 @@
+# Build environment for athene (LineageOS 17.1 / Android 10)
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN dpkg --add-architecture i386 && apt-get update && apt-get install -y --no-install-recommends \
+      bc bison build-essential ca-certificates ccache curl flex g++-multilib gcc-multilib git git-lfs \
+      gnupg gperf imagemagick lib32readline-dev lib32z1-dev libelf-dev liblz4-tool lz4 libsdl1.2-dev \
+      libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip unzip \
+      zlib1g-dev lib32ncurses5-dev libncurses5 libncurses5-dev openjdk-11-jdk-headless \
+      python2 python3 python-is-python3 sudo locales less nano procps file \
+    && rm -rf /var/lib/apt/lists/*
+
+# repo launcher
+RUN curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo \
+    && chmod a+rx /usr/local/bin/repo
+
+# Android 10 scripts expect `python` to be Python 2; repo itself uses python3
+RUN mkdir -p /opt/py2 && ln -s /usr/bin/python2 /opt/py2/python
+
+# Same uid/gid as the host user so files in /build stay owned by builder
+RUN groupadd -g 1000 builder && useradd -m -u 1000 -g 1000 -s /bin/bash builder \
+    && echo 'builder ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/builder
+
+ENV PATH=/opt/py2:$PATH \
+    USE_CCACHE=1 \
+    CCACHE_EXEC=/usr/bin/ccache \
+    CCACHE_DIR=/ccache \
+    LC_ALL=C
+
+USER builder
+WORKDIR /src
+RUN git config --global user.name "builder" \
+ && git config --global user.email "you@example.invalid" \
+ && git config --global color.ui false \
+ && git lfs install
+CMD ["bash"]

@@ -1,0 +1,1684 @@
+b1efa495b3e  Robert Baldyga  BACKPORT: usb: gadget: f_fs: add poll for endpoint 0
+de69081d992  Yaroslav Zviezda  Revert "USB: f_fs: Don't queue already queued request again"
+2449a893489  Yaroslav Zviezda  Revert "USB: f_fs: Increase the IN endpoint buffer allocation"
+b3e82d1a686  Robert Baldyga  BACKPORT: usb: gadget: f_fs: add aio support
+5602f94e353  Andy Lutomirski  UPSTREAM: capabilities: ambient capabilities
+41a4bb4f7ae  Eric Biggers  wait: add wake_up_pollfree()
+7d9737f30bf  Andy Shevchenko  UPSTREAM: seq_file: Introduce DEFINE_SHOW_ATTRIBUTE() helper macro
+9baa4483dba  Matthew Garrett  BACKPORT: security: Add a cred_getsecid hook
+c5a9b865799  Will Deacon  locking/atomics: Add _{acquire|release|relaxed}() variants of some atomic operations
+6562b627317  Chris Metcalf  string: provide strscpy()
+81169affc5d  Nikolay Aleksandrov  net: af_key: fix sleeping under rcu
+448d5764511  Matthias Kaehlcke  UPSTREAM: selinux: Remove unnecessary check of array base in selinux_set_mapping()
+241d50a263e  Jingoo Han  security: replace strict_strto*() with kstrto*()
+3d49a4bbd29  Richard Guy Briggs  selinux: normalize audit log formatting
+08754c38483  Richard Guy Briggs  selinux: call WARN_ONCE() instead of calling audit_log_start()
+100c94abbb2  Gideon Israel Dsouza  security: Used macros from compiler.h instead of __attribute__((...))
+524de33908f  Eric Biggers  KEYS: put keyring if install_session_keyring_to_cred() fails
+70ea8abc415  Linus Torvalds  selinux: avc_has_perm_flags has no more users
+6d99262b215  Paul Moore  selinux: ensure that the cached NetLabel secattr matches the desired SID
+11e5552b67d  Paul Moore  selinux: fix problems in netnode when BUG() is compiled out
+404b61e5e2b  Eric Paris  SELinux: remove crazy contortions around proc
+a0ff0b92a2f  Tetsuo Handa  xattr: Constify ->name member of "struct xattr".
+8d12bd764cd  Paul Moore  lsm: split the xfrm_state_alloc_security() hook implementation
+2e5325a09f5  Tom Rix  selinux: fix double free
+fefbe11953d  Paul Moore  selinux: cleanup the XFRM header
+e9ce55bcec3  Nikolay Aleksandrov  selinux: add gfp argument to security_xfrm_policy_alloc and fix callers
+d3bdfaced16  Vasily Averin  selinux: sel_avc_get_stat_idx should increase position index
+1e1a6b1973f  Jaihind Yadav  selinux: ensure we cleanup the internal AVC counters on error in avc_update()
+bb48b8ba37e  Eric Paris  SELinux: use define for number of bits in the mnt flags mask
+6b468d3a84f  Stephen Smalley  fs: switch order of CAP_DAC_OVERRIDE and CAP_DAC_READ_SEARCH checks
+8ca0799afd2  Tejun Heo  cgroup: refactor hierarchy_id handling
+4f3ebe8d86a  Tejun Heo  cgroup: drop hierarchy_id_lock
+80731230e97  Tejun Heo  cgroup: make hierarchy_id use cyclic idr
+897edaacac8  Tejun Heo  cgroup: implement task_cgroup_path_from_hierarchy()
+0f2eb39017a  Tejun Heo  cgroup: make cgroup_is_removed() static
+c5194dc03b5  Tejun Heo  cgroup: add cgroup->serial_nr and implement cgroup_next_sibling()
+60f9d24bfa4  Tejun Heo  cgroup: update iterators to use cgroup_next_sibling()
+03ed2a6b2b7  Tejun Heo  device_cgroup: simplify cgroup tree walk in propagate_exception()
+22303870c9b  Tejun Heo  cgroup: mark "tasks" cgroup file as insane
+562369a1bf0  Tejun Heo  cgroup: mark "notify_on_release" and "release_agent" cgroup files insane
+4fb54c890dc  Tejun Heo  cgroup: clean up the cftype array for the base cgroup files
+ab2fc75cbd7  Tejun Heo  cgroup: remove now unused css_depth()
+858e8c5a0e1  Tejun Heo  cgroup: consistently use @cset for struct css_set variables
+18362407774  Tejun Heo  cgroup: bring some sanity to naming around cg_cgroup_link
+ffdf108ef62  Tejun Heo  cgroup: use kzalloc() instead of kmalloc()
+2fe9aedae31  Tejun Heo  cgroup: clean up css_[try]get() and css_put()
+c932a30f11d  Tejun Heo  cgroup: rename CGRP_REMOVED to CGRP_DEAD
+b240b189a93  Tejun Heo  cgroup: drop unnecessary RCU dancing from __put_css_set()
+894f5d334f9  Tejun Heo  cgroup: remove cgroup->count and use
+aa06c9e4260  Tejun Heo  cgroup: reorder the operations in cgroup_destroy_locked()
+ae3675320eb  Al Viro  cgroup: we can use simple_lookup() now
+0171587705d  Tejun Heo  cgroup: s/cgroup_subsys_state/cgroup_css/ s/task_subsys_state/task_css/
+ac5668863f3  Yaroslav Zviezda  Revert "cgroup: use a dedicated workqueue for cgroup destruction"
+0f4d2ce389d  Tejun Heo  cgroup: split cgroup destruction into two steps
+0598b56e7ae  Tejun Heo  cgroup: use percpu refcnt for cgroup_subsys_states
+6ce3f33c884  Tejun Heo  cgroup: update sane_behavior documentation
+4344001710e  Tejun Heo  !fixup: cgroup: disallow rename(2) if sane_behavior
+3a14b9e5706  Li Zefan  cgroup: fix memory leak in cgroup_rm_cftypes()
+7483e2c3a50  Li Zefan  cgroup: make serial_nr_cursor available throughout cgroup.c
+a6468dbba4b  Li Zefan  cgroup: convert cgroup_cft_commit() to use cgroup_for_each_descendant_pre()
+b654090682a  Tejun Heo  cgroup: clean up cgroup_serial_nr_cursor
+8a3c62ae52b  Li Zefan  cgroup: rename cont to cgrp
+1b91f9fac40  Tejun Heo  cgroup: convert CFTYPE_* flags to enums
+83b9dfe7f91  Tejun Heo  cgroup: prefix global variables with "cgroup_"
+14c3040af2b  Tejun Heo  cgroup: remove cgroup->actual_subsys_mask
+6784dbe567f  Tejun Heo  cgroup: clean up find_css_set() and friends
+d5d4830a85e  Tejun Heo  cgroup: s/for_each_subsys()/for_each_root_subsys()/
+76e8c925b1c  Tejun Heo  cgroup: move init_css_set initialization inside cgroup_mutex
+3ad85fbedc7  Tejun Heo  cgroup: implement for_each_[builtin_]subsys()
+05034857566  Tejun Heo  cgroup: reserve ID 0 for dummy_root and 1 for unified hierarchy
+4d46a08d196  Tejun Heo  cgroup: fix cgroupfs_root early destruction path
+6e07e8cab68  Tejun Heo  cgroup: grab cgroup_mutex in drop_parsed_module_refcounts()
+047974a2ad7  Tejun Heo  cgroup: fix RCU accesses around task->cgroups
+f1382c26020  Tejun Heo  cgroup: always use RCU accessors for protected accesses
+660c65f8f1c  Tejun Heo  cgroup: fix deadlock on cgroup_mutex via drop_parsed_module_refcounts()
+f714cc0467f  Tejun Heo  cgroup: CGRP_ROOT_SUBSYS_BOUND should be ignored when comparing mount options
+1938ce1be52  Tejun Heo  cgroup: CGRP_ROOT_SUBSYS_BOUND should also be ignored when mounting an existing hierarchy
+ba878eb09f1  Tejun Heo  cgroup: minor updates around cgroup_clear_directory()
+c31e3050b6a  Tejun Heo  cgroup: fix error path of cgroup_addrm_files()
+f122fa41dca  Tejun Heo  cgroup: fix cgroup_add_cftypes() error handling
+3224b421b82  Tejun Heo  cgroup: separate out cgroup_base_files[] handling out of cgroup_populate/clear_dir()
+ae09c1022c3  Tejun Heo  cgroup: update error handling in cgroup_populate_dir()
+16a0de99453  Tejun Heo  cgroup: use for_each_subsys() instead of for_each_root_subsys() in cgroup_populate/clear_dir()
+0610cd5b2ca  Tejun Heo  cgroup: make rebind_subsystems() handle file additions and removals with proper error handling
+6c52f655948  Tejun Heo  cgroup: move number_of_cgroups test out of rebind_subsystems() into cgroup_remount()
+38c498d43ef  Tejun Heo  cgroup: replace task_cgroup_path_from_hierarchy() with task_cgroup_path()
+25f6b093a0b  Tejun Heo  cgroup: move module ref handling into rebind_subsystems()
+c9c8efb542d  Tejun Heo  cgroup: remove gratuituous BUG_ON()s from rebind_subsystems()
+aef6c07f335  Li Zefan  cgroup: fix a leak when percpu_ref_init() fails
+7db3aa2379d  Li Zefan  cgroup: remove sparse tags from offline_css()
+1c7cddf14fc  Li Zefan  cgroup: remove struct cgroup_seqfile_state
+91e9b27eee8  Derek  Revert "cpuset,mempolicy: fix sleeping function called from invalid context"
+67834eaa372  Li Zefan  cgroup: more naming cleanups
+11aefc48d0f  Kishore Srivenkata Ganesh Bolisetty  mm: memcontrol: allow swappiness above 100
+991c5644e5e  Yaroslav Zviezda  Revert "cgroup: refactor allow_attach function into common code"
+8b44c79a44a  Yaroslav Zviezda  Revert "memcg: Allow non-root users permission to control memory"
+3bfc9ba0b27  Dmitry Torokhov  CHROMIUM: remove Android's cgroup generic permissions checks
+488b86c657c  Yaroslav Zviezda  Revert "memcg: add permission check"
+7ba9ac24b08  Li Zefan  cgroup: convert cgroup_ida to cgroup_idr
+55bea0af967  Li Zefan  cgroup: document how cgroup IDs are assigned
+43133826a14  Li Zefan  cgroup: implement cgroup_from_id()
+34c99905956  Li Zefan  cgroup: restructure the failure path in cgroup_write_event_control()
+375ab59ea57  Li Zefan  cgroup: rename cgroup_pidlist->mutex
+e48259d1161  Tejun Heo  netprio_cgroup: pass around @css instead of @cgroup and kill struct cgroup_netprio_state
+5d67913feaa  Tejun Heo  hugetlb_cgroup: pass around @hugetlb_cgroup instead of @cgroup
+7f9b1fdc303  Tejun Heo  cgroup: add subsystem pointer to cgroup_subsys_state
+3bacffe29ba  Tejun Heo  cgroup: add/update accessors which obtain subsys specific data from css
+04b20a85b21  Tejun Heo  cgroup: add css_parent()
+852c6296c1c  Derek  Revert "memcg: reparent charges of children before processing parent"
+dc452cd7c66  Tejun Heo  cgroup: pass around cgroup_subsys_state instead of cgroup in subsystem methods
+8aad7abce57  Tejun Heo  cgroup: add subsys backlink pointer to cftype
+4fd8d0f6920  Tejun Heo  cgroup: pin cgroup_subsys_state when opening a cgroupfs file
+4becde940bb  Tejun Heo  cgroup: add cgroup->dummy_css
+cf126d2589b  Tejun Heo  cgroup: pass around cgroup_subsys_state instead of cgroup in file methods
+fd4553161be  Tejun Heo  cgroup: convert cgroup_next_sibling() to cgroup_next_child()
+633e0d89938  Tejun Heo  cgroup: always use cgroup_next_child() to walk the children list
+4a849f781b6  Tejun Heo  cgroup: make hierarchy iterators deal with cgroup_subsys_state instead of cgroup
+528b42ded58  Tejun Heo  cgroup: relocate cgroup_advance_iter()
+ee01c8a0e1c  Tejun Heo  cgroup: rename cgroup_iter to cgroup_task_iter
+70b32011755  Tejun Heo  cgroup: make cgroup_task_iter remember the cgroup being iterated
+4a4e2e01342  Tejun Heo  cgroup: remove struct cgroup_scanner
+2eb2b31794f  Tejun Heo  cgroup: make task iterators deal with cgroup_subsys_state instead of cgroup
+57c0df9c820  Tejun Heo  cgroup: make cftype->[un]register_event() deal with cgroup_subsys_state instead of cgroup
+c6bf0f43b18  Tejun Heo  cgroup: make cgroup_taskset deal with cgroup_subsys_state instead of cgroup
+743fcbf3c48  Tejun Heo  cgroup: unexport cgroup_css()
+bb902eab6d3  Tejun Heo  cgroup: make css_for_each_descendant() and friends include the origin css in the iteration
+5b37a8bd8ef  Tejun Heo  cgroup: always use cgroup_css()
+67f93daa586  Tejun Heo  cgroup: rename cgroup_subsys_state->dput_work and its callback function
+4b6a67fe4b4  Tejun Heo  cgroup: add cgroup_subsys_state->parent
+db032f536e2  Tejun Heo  cgroup: cgroup_css_from_dir() now should be called with RCU read locked
+012fd5657e0  Tejun Heo  cgroup: make cgroup_file_open() rcu_read_lock() around cgroup_css() and add cfent->css
+914fcf56ba6  Tejun Heo  cgroup: add __rcu modifier to cgroup->subsys[]
+0db1f2d639a  Tejun Heo  cgroup: reorganize css init / exit paths
+3658ac1083d  Tejun Heo  cgroup: move cgroup->subsys[] assignment to online_css()
+6c261f72c2a  Tejun Heo  cgroup: bounce cgroup_subsys_state ref kill confirmation to a work item
+538a62fead9  Tejun Heo  cgroup: replace cgroup->css_kill_cnt with ->nr_css
+9cb2735b0db  Tejun Heo  cgroup: decouple cgroup_subsys_state destruction from cgroup destruction
+f12132e2ff9  Tejun Heo  cgroup: factor out kill_css()
+9699fab96b8  Tejun Heo  cgroup: move subsys file removal to kill_css()
+9c69324bc89  Tejun Heo  cgroup: RCU protect each cgroup_subsys_state release
+e012f63f8b2  Li Zhong  cgroup: use css_get() in cgroup_create() to check CSS_ROOT
+fa419923e63  Li Zefan  cgroup: change cgroup_from_id() to css_from_id()
+7226d766f0f  Tejun Heo  cgroup: fix subsystem file accesses on the root cgroup
+11ebc34a9d1  Tejun Heo  cgroup: fix cgroup_write_event_control()
+7648f364d4f  Tejun Heo  cgroup: rename cgroup_css_from_dir() to css_from_dir() and update its syntax
+e2498a6964c  Tejun Heo  cgroup: make cgroup_css() take cgroup_subsys * instead and allow NULL subsys
+5c3efa5a470  Tejun Heo  cgroup: implement CFTYPE_NO_PREFIX
+8f719f7e928  Tejun Heo  cgroup: make cgroup_event hold onto cgroup_subsys_state instead of cgroup
+d3e9ad9c84a  Tejun Heo  cgroup: make cgroup_write_event_control() use css_from_dir() instead of __d_cgrp()
+0e9ec13b8f5  Tejun Heo  cgroup: fix cgroup_css() invocation in css_from_id()
+10e62ecff13  Hugh Dickins  cgroup: fix rmdir EBUSY regression in 3.11
+f9e447b2b66  Tejun Heo  cgroup: fix cgroup post-order descendant walk of empty subtree
+23bc50b78f4  Li Zefan  cgroup: kill css_id
+1e67d270db7  Gao feng  cgroup: netprio: remove unnecessary task_netprioidx
+528cba11c15  Gao feng  cgroup: cls: remove unnecessary task_cls_classid
+e97db6c0917  Serge Hallyn  device_cgroup: remove can_attach
+2233779b7c6  Tejun Heo  cgroup: use a dedicated workqueue for cgroup destruction
+816ea8052dd  Johannes Weiner  memcg: clean up memcg->nodeinfo
+b14b01a1cbb  Glauber Costa  memcg: also test for skip accounting at the page allocation level
+dff621873f3  Glauber Costa  memcg: do not account memory used for cache creation
+b6a5a44a16a  Zhang Yanfei  include/linux/gfp.h: fix the comment for GFP_ZONE_TABLE
+aaefd3e400b  Oleg Nesterov  vfree: don't schedule free_work() if llist_add() returns false
+21520b04a52  Li Zefan  memcg: use css_get() in sock_update_memcg()
+ea59504c28e  Li Zefan  memcg: don't use mem_cgroup_get() when creating a kmemcg cache
+80308e35444  Li Zefan  memcg: use css_get/put when charging/uncharging kmem
+0c58898bff1  Li Zefan  memcg: use css_get/put for swap memcg
+94831b2504f  Li Zefan  memcg: don't need to get a reference to the parent
+6b1f394b8b5  Li Zefan  memcg: kill memcg refcnt
+4d23f500ab7  Li Zefan  memcg: don't need to free memcg via RCU or workqueue
+a0ef2d190be  Tejun Heo  cgroup: disallow rename(2) if sane_behavior
+29bd7a83bcd  Tejun Heo  cgroup, memcg: move cgroup_event implementation to memcg
+9c19a6ce2cd  Li Zefan  memcg: convert to use cgroup_is_descendant()
+149144515eb  Li Zefan  memcg: convert to use cgroup id
+9d427d3dd77  Li Zefan  memcg: fail to create cgroup if the cgroup id is too big
+08b56c0a0c2  Li Zefan  memcg: stop using css id
+0df1ffa77e8  Tejun Heo  memcg: cgroup_write_event_control() now knows @css is for memcg
+c86d1e0bb60  Tejun Heo  cgroup, memcg: move cgroup->event_list[_lock] and event callbacks into memcg
+29d14932adc  Tejun Heo  cgroup: unexport cgroup_css() and remove __file_cft()
+e74fc5b702e  Tejun Heo  memcg: remove cgroup_event->cft
+3e681a9c61d  Tejun Heo  cgroup: fix cgroup_subsys_state leak for seq_files
+e84d4b0e5a1  Tejun Heo  cgroup: don't skip seq_open on write only opens on pidlist files
+3e38565cfff  Tejun Heo  cgroup: remove cftype->release()
+9faaa018fd5  Tejun Heo  cgroup: implement delayed destruction for cgroup_pidlist
+f343471eaf6  Tejun Heo  cgroup: introduce struct cgroup_pidlist_open_file
+607da7d0bb9  Tejun Heo  cgroup: refactor cgroup_pidlist_find()
+b3e22b50ef3  Tejun Heo  cgroup: remove cgroup_pidlist->rwsem
+f4e9a4c10a1  Tejun Heo  cgroup: load and release pidlists from seq_file start and stop respectively
+096c3121026  Tejun Heo  cgroup: remove cgroup_pidlist->use_count
+b7689bc9192  Tejun Heo  cgroup: don't guarantee cgroup.procs is sorted if sane_behavior
+9e5da33eef0  Tejun Heo  netprio_cgroup: convert away from cftype->read_map()
+e703467b09c  Tejun Heo  hugetlb_cgroup: convert away from cftype->read()
+b0743fb71e7  Tejun Heo  cgroup: remove cftype->read(), ->read_map() and ->write()
+c8f74c3adef  Tejun Heo  cgroup: unify cgroup_write_X64() and cgroup_write_string()
+1d9c0dde774  Tejun Heo  cgroup: unify read path so that seq_file is always used
+44837fba5d1  Tejun Heo  cgroup: generalize cgroup_pidlist_open_file
+47ec02b1e47  Tejun Heo  cgroup: attach cgroup_open_file to all cgroup files
+e34dd87fde7  Tejun Heo  cgroup, sched: convert away from cftype->read_map()
+84343c31f27  Tejun Heo  memcg: convert away from cftype->read() and ->read_map()
+0dd398b9dc3  Tejun Heo  cpuset: convert away from cftype->read()
+dd867ad0791  Tejun Heo  cgroup: replace cftype->read_seq_string() with cftype->seq_show()
+04c18dcbd76  Tejun Heo  cgroup: unify pidlist and other file handling
+b796342b67e  Tejun Heo  cgroup: fix cgroup_create() error handling path
+f9b9e77e07e  Tejun Heo  cgroup: css iterations and css_from_dir() are safe under cgroup_mutex
+afa9ab5f77c  Tejun Heo  cgroup: make for_each_subsys() useable under cgroup_root_mutex
+842ed0d5617  Tejun Heo  cgroup: reorder operations in cgroup_create()
+e746caf7d0f  Yaroslav Zviezda  drop bcache
+d2d0e25e7bd  Tejun Heo  cgroup: combine css handling loops in cgroup_create()
+5c91a7fd661  Tejun Heo  cgroup: factor out cgroup_subsys_state creation into create_css()
+46fc0fc7d5d  Tejun Heo  cgroup: implement for_each_css()
+863a6aa03bb  Tejun Heo  cgroup: remove for_each_root_subsys()
+af934b4a1a6  Wei Yongjun  cgroup: fix missing unlock on error in cgroup_load_subsys()
+564733b6cb6  Vladimir Davydov  cgroup: fix fail path in cgroup_load_subsys()
+7534dea274e  Li Zefan  cgroup: don't recycle cgroup id until all csses' have been destroyed
+f2a6eed417d  Hugh Dickins  cgroup: remove stray references to css_id
+f14e629c649  SeongJae Park  cgroup: trivial style updates
+c3790cd4a03  Hugh Dickins  cgroup: use an ordered workqueue for cgroup destruction
+5b6c004633e  Tejun Heo  cgroup: fix error return value in cgroup_mount()
+5d0a04b8da8  Tejun Heo  cgroup: fix error return from cgroup_create()
+006b4bc9cb4  Tejun Heo  cgroup: fix locking in cgroup_cfts_commit()
+b4b7a5b9ead  Tejun Heo  cgroup: drop module support
+25e20af9c11  Tejun Heo  cgroup: clean up cgroup_subsys names and initialization
+5a60d593456  Tejun Heo  cgroup: rename cgroup_subsys->subsys_id to ->id
+427920a201c  Tejun Heo  cgroup: update locking in cgroup_show_options()
+4173ac16586  Tejun Heo  cgroup: remove cgroup_root_mutex
+95a73339011  Li Zefan  cgroup: protect modifications to cgroup_idr with cgroup_mutex
+2533f94f134  Derek  Revert "Revert "cpuset: Make cpusets restore on hotplug""
+bbdfc906c04  Tejun Heo  cgroup: improve css_from_dir() into css_tryget_from_dir()
+b9264557d09  Tejun Heo  cgroup: introduce cgroup_tree_mutex
+e74e462247e  Tejun Heo  cgroup: release cgroup_mutex over file removals
+2dcbfb3e22a  Tejun Heo  cgroup: restructure locking and error handling in cgroup_mount()
+a657bf40460  Tejun Heo  cgroup: factor out cgroup_setup_root() from cgroup_mount()
+85fdea1bcd2  Tejun Heo  cgroup: update cgroup name handling
+9caaf97895e  Tejun Heo  cgroup: make cgroup_subsys->base_cftypes use cgroup_add_cftypes()
+03405c81ecf  Tejun Heo  cgroup: update the meaning of cftype->max_write_len
+5ac4f1685c6  Tejun Heo  cgroup: introduce cgroup_init/exit_cftypes()
+e0d0a160f4a  Tejun Heo  cgroup: introduce cgroup_ino()
+92135d33efd  Al Viro  consolidate simple ->d_delete() instances
+c394777cff7  Tejun Heo  cgroup: misc preps for kernfs conversion
+01bc2c83e26  Yaroslav Zviezda  block: fix blkcg
+c47a5760b63  Marco Ballesio  BACKPORT: kernel: Optionally killable freezer
+7c2097e9dd2  Yaroslav Zviezda  cgroup: unbreak freezer
+873429d82c6  Yaroslav Zviezda  REVERTME: fixup blkcg
+0584a2fc533  Tejun Heo  sysfs, kernfs: add skeletons for kernfs
+03d7936bedd  Warner Wang  sysfs: sysfs_link_sibling(): fix typo in comment
+0e76c9c288c  Rami Rosen  sysfs: kill sysfs_sb declaration in fs/sysfs/inode.c.
+fe48b70db49  Nick Dyer  sysfs_notify is only possible on file attributes
+9aa7d0dc3e5  Al Viro  convert sysfs
+a8754616f4c  Greg Kroah-Hartman  sysfs: add support for binary attributes in groups
+74be5191cc7  Oliver Schinagl  sysfs: prevent warning when only using binary attributes
+1e2b66a1322  Greg Kroah-Hartman  sysfs: add sysfs_create/remove_groups()
+02ebf83f18f  Greg Kroah-Hartman  sysfs: group.c: move EXPORT_SYMBOL_GPL() to the proper location
+c61c0925947  Greg Kroah-Hartman  sysfs: group.c: fix trailing whitespace
+15cde269553  Greg Kroah-Hartman  sysfs: group.c: fix up some * coding style issues
+b0459814a9a  Greg Kroah-Hartman  sysfs: group.c: fix up broken string coding style
+59f37da9412  Greg Kroah-Hartman  sysfs: group.c: add kerneldoc for sysfs_remove_group
+f9e3f998111  Greg Kroah-Hartman  sysfs: group: update copyright to add myself and the LF
+3f53327379a  Greg Kroah-Hartman  sysfs: fix placement of EXPORT_SYMBOL()
+8c3a629a67b  Greg Kroah-Hartman  sysfs: remove trailing whitespace
+01b5e90bccf  Greg Kroah-Hartman  sysfs: fix up space coding style issues
+92b5122943b  Greg Kroah-Hartman  sysfs: fix up 80 column coding style issues
+ac9222feebb  Greg Kroah-Hartman  sysfs: fix up uaccess.h coding style warnings
+eb358d9ba33  Greg Kroah-Hartman  sysfs: dir.c: fix up odd do/while indentation
+c5fb20672f2  Greg Kroah-Hartman  sysfs: file.c: fix up broken string warnings
+d7e382ec726  Greg Kroah-Hartman  sysfs: sysfs.h: fix coding style issues
+8002334cf0d  Greg Kroah-Hartman  sysfs: group.c: fix up kerneldoc
+e75857703f3  Miklos Szeredi  sysfs: use check_submounts_and_drop()
+63aea4c73ad  Tejun Heo  sysfs: drop semicolon from to_sysfs_dirent() definition
+a1c3b304006  Tejun Heo  sysfs: make attr namespace interface less convoluted
+1e7401911a9  Tejun Heo  sysfs: remove ktype->namespace() invocations in directory code
+98f63531fa5  Tejun Heo  sysfs: remove ktype->namespace() invocations in symlink code
+8b268f1de91  Eric W. Biederman  userns: Better restrictions on when proc and sysfs can be mounted
+9b7a4659757  Eric W. Biederman  sysfs: Restrict mounting sysfs
+8259632e662  Tejun Heo  sysfs: drop kobj_ns_type handling
+a391396c7a8  Tejun Heo  sysfs: clean up sysfs_get_dirent()
+a7da3bb13e4  Tejun Heo  sysfs: @name comes before @ns
+ef5461b7a54  Tejun Heo  sysfs: remove sysfs_addrm_cxt->parent_sd
+5577772e887  Tejun Heo  kobject: grab an extra reference on kobject->sd to allow duplicate deletes
+80cb541471a  Tejun Heo  sysfs: make __sysfs_remove_dir() recursive
+cff66b49d37  Tejun Heo  sysfs: introduce [__]sysfs_remove()
+7da7e4fd61b  Tejun Heo  sysfs: remove unused sysfs_buffer->pos
+a2cd6a1a635  Tejun Heo  sysfs: remove sysfs_buffer->needs_read_fill
+a79fb0168c1  Tejun Heo  sysfs: add sysfs_open_file_mutex
+6ef6005f5a0  Tejun Heo  sysfs: remove sysfs_buffer->ops
+417638e04d5  Tejun Heo  sysfs: rename sysfs_buffer to sysfs_open_file
+374c2fd23ec  Tejun Heo  sysfs: add sysfs_open_file->sd and ->file
+77205465ec3  Tejun Heo  sysfs: use transient write buffer
+8d532f4722a  Tejun Heo  sysfs: use seq_file when reading regular files
+7739552d0a4  Tejun Heo  sysfs: skip bin_buffer->buffer while reading
+f750c25054c  Tejun Heo  sysfs: collapse fs/sysfs/bin.c::fill_read() into read()
+2eef69ee4dc  Tejun Heo  sysfs: prepare path write for unified regular / bin file handling
+dc6ab607fc5  Tejun Heo  sysfs: add sysfs_bin_read()
+fe5133692dd  Tejun Heo  sysfs: copy bin mmap support from fs/sysfs/bin.c to fs/sysfs/file.c
+6187ed65473  Tejun Heo  sysfs: prepare open path for unified regular / bin file handling
+f661ccea16e  Tejun Heo  sysfs: merge regular and bin file handling
+c0d3837254c  Tejun Heo  sysfs: make sysfs_file_ops() follow ignore_lockdep flag
+bd46c85c918  Benjamin Herrenschmidt  sysfs/bin: Fix size handling overflow for bin_attribute
+cc65436386c  Ming Lei  sysfs: fix sysfs_write_file for bin file
+462ed3514c1  Tejun Heo  sysfs: merge sysfs_elem_bin_attr into sysfs_elem_attr
+92fdc64a436  Tejun Heo  sysfs: honor bin_attr.attr.ignore_lockdep
+98d437329fa  Tejun Heo  sysfs: remove unused sysfs_get_dentry() prototype
+81e2345feec  Tejun Heo  sysfs: move sysfs_hash_and_remove() to fs/sysfs/dir.c
+0fd448f73ce  Tejun Heo  sysfs: separate out dup filename warning into a separate function
+872a9ae478e  Vladimir Zapolskiy  sysfs: return correct error code on unimplemented mmap()
+327628f2ea9  Tejun Heo  sysfs: use generic_file_llseek() for sysfs_file_operations
+c3ad3901570  Tejun Heo  sysfs: rename sysfs_assoc_lock and explain what it's about
+3ef9f9d2bcf  Linus Torvalds  Revert "sysfs: drop kobj_ns_type handling"
+52be574ece3  Mika Westerberg  sysfs: handle duplicate removal attempts in sysfs_remove_group()
+576de475aac  Tejun Heo  sysfs: use a separate locking class for open files depending on mmap
+970669a8185  Greg Kroah-Hartman  Revert "sysfs: handle duplicate removal attempts in sysfs_remove_group()"
+ed55de3150d  Tejun Heo  sysfs: drop kobj_ns_type handling, take #2
+5602c823fe8  Tejun Heo  sysfs: make __sysfs_add_one() fail if the parent isn't a directory
+5905eac10b4  Tejun Heo  sysfs, kernfs: introduce kernfs_remove[_by_name[_ns]]()
+dcecf0e8c58  Tejun Heo  sysfs, kernfs: introduce kernfs_create_link()
+ce47530bb9a  Tejun Heo  sysfs, kernfs: introduce kernfs_rename[_ns]()
+b101f23e963  Tejun Heo  sysfs, kernfs: introduce kernfs_setattr()
+1e8dd6e0ff2  Tejun Heo  sysfs, kernfs: replace sysfs_dirent->s_dir.kobj and ->s_attr.[bin_]attr with ->priv
+1a46c086ddc  Tejun Heo  sysfs, kernfs: introduce kernfs_create_dir[_ns]()
+20e8b3035f3  Tejun Heo  sysfs, kernfs: prepare read path for kernfs
+25e6d85d8fa  Tejun Heo  sysfs, kernfs: prepare write path for kernfs
+0843c6d691d  Tejun Heo  sysfs, kernfs: prepare mmap path for kernfs
+b868c809579  Tejun Heo  sysfs, kernfs: prepare open, release, poll paths for kernfs
+2c82af5a591  Tejun Heo  sysfs, kernfs: move sysfs_open_file to include/linux/kernfs.h
+a025f544976  Tejun Heo  sysfs, kernfs: introduce kernfs_ops
+cf25e2b8c1d  Tejun Heo  sysfs, kernfs: add sysfs_dirent->s_attr.size
+ceac0ad99ad  Tejun Heo  sysfs, kernfs: remove SYSFS_KOBJ_BIN_ATTR
+cbcac82ed01  Tejun Heo  sysfs, kernfs: introduce kernfs_create_file[_ns]()
+0be14f198a1  Tejun Heo  sysfs, kernfs: remove sysfs_add_one()
+19d09d3a006  Tejun Heo  sysfs, kernfs: add kernfs_ops->seq_{start|next|stop}()
+97fb7754a00  Tejun Heo  sysfs, kernfs: introduce kernfs_notify()
+9b4361de15e  Tejun Heo  sysfs, kernfs: reorganize SYSFS_* constants
+b597d837180  Tejun Heo  sysfs, kernfs: revamp sysfs_dirent active_ref lockdep annotation
+bec673c1be6  Tejun Heo  sysfs, kernfs: introduce kernfs[_find_and]_get() and kernfs_put()
+85669c7e0b6  Tejun Heo  sysfs, kernfs: move internal decls to fs/kernfs/kernfs-internal.h
+433a7fcdabe  Johannes Weiner  lib: radix-tree: add radix_tree_delete_item()
+35a6416e04e  Johannes Weiner  mm: shmem: save one radix tree lookup when truncating swapped  pages
+b03b327d78b  Jan Kara  lib/radix-tree.c: make radix_tree_node_alloc() work correctly  within interrupt
+9bc582156b3  Johannes Weiner  mm: filemap: move radix tree hole searching here
+d25f1dbe344  Joe Perches  mm: remove unused VM_<READfoo> macros and expand other  in-place
+a08f728c3ac  Kirill A. Shutemov  mm: cleanup add_to_page_cache_locked()
+04953898e9f  Kirill A. Shutemov  mm: drop actor argument of do_generic_file_read()
+9e269cfd639  Paul E. McKenney  mm/mmap.c: Add cond_resched() for exit_mmap() CPU stalls
+f37b759fd74  Yaroslav Zviezda  dedup page_cache_next_hole
+5697747b3e6  Johannes Weiner  mm + fs: prepare for non-page entries in page cache radix trees
+545e2662b2b  Johannes Weiner  mm + fs: store shadow entries in page cache
+98e54a9aad9  Tejun Heo  sysfs, kernfs: move inode code to fs/kernfs/inode.c
+f1002d2d522  dev-harsh1998  fs: sysfs: use memcpy
+fb9adc30ea2  Tejun Heo  sysfs, kernfs: move dir core code to fs/kernfs/dir.c
+03c2c98e3aa  Tejun Heo  sysfs, kernfs: move file core code to fs/kernfs/file.c
+a9df2b74de9  Tejun Heo  sysfs, kernfs: move symlink core code to fs/kernfs/symlink.c
+38748a9ed80  Tejun Heo  sysfs, kernfs: drop unused params from sysfs_fill_super()
+e4b2d17640a  Tejun Heo  sysfs, kernfs: make sysfs_super_info->ns const
+a4479cfa8cd  Tejun Heo  sysfs, kernfs: no need to kern_mount() sysfs from sysfs_init()
+8f82569761b  Tejun Heo  sysfs, kernfs: introduce sysfs_root_sd
+837ca22ac79  Tejun Heo  sysfs, kernfs: implement kernfs_create/destroy_root()
+e51d1158164  Tejun Heo  sysfs, kernfs: make super_blocks bind to different kernfs_roots
+86fdbe6ee29  Tejun Heo  sysfs, kernfs: prepare mount path for kernfs
+c4deedf2e6c  Tejun Heo  sysfs, kernfs: move mount core code to fs/kernfs/mount.c
+e47a72cbbdb  Tejun Heo  sysfs, kernfs: make inode number ida per kernfs_root
+6dc2800b8ef  Tejun Heo  sysfs, kernfs: make sysfs_dirent definition public
+2a551a6bef4  Tejun Heo  sysfs, kernfs: implement kernfs_ns_enabled()
+6d4369524db  Tejun Heo  sysfs, kernfs: remove cross inclusions of internal headers
+54eb93cd08a  Tejun Heo  kernfs: update sysfs_init_inode_attrs()
+4ada4f06a9b  Tejun Heo  kernfs: implement "trusted.*" xattr support
+b02dc75b762  Wei Yongjun  sysfs, kernfs: remove duplicated include from file.c
+ad0a7f0df70  Tejun Heo  sysfs: bail early from kernfs_file_mmap() to avoid spurious lockdep warning
+198c1b37810  Tejun Heo  kernfs: s/sysfs_dirent/kernfs_node/ and rename its friends accordingly
+4f48fe2025c  Tejun Heo  kernfs: drop s_ prefix from kernfs_node members
+9bd9dd2eff3  Tejun Heo  kernfs: s/sysfs/kernfs/ in various data structures
+366f52af7d3  Tejun Heo  kernfs: s/sysfs/kernfs/ in constants
+1de673b4b8c  Tejun Heo  kernfs: s/sysfs/kernfs/ in global variables
+6a5cba0353d  Tejun Heo  kernfs: s/sysfs/kernfs/ in internal functions and whatever is left
+5e07c0af352  Tejun Heo  kernfs: add @mode to kernfs_create_dir[_ns]()
+cbf3759819b  Tejun Heo  kernfs: add REMOVED check to create and rename paths
+ea3ff2b76d2  Tejun Heo  kernfs: mark static names with KERNFS_STATIC_NAME
+f73658d6836  Tejun Heo  kernfs: update kernfs_rename_ns() to consider KERNFS_STATIC_NAME
+aab750d4c6e  Tejun Heo  kernfs: allow negative dentries
+6824d319337  Tejun Heo  kernfs: add kernfs_dir_ops
+fe952563b78  Tejun Heo  kernfs: fix get_active failure handling in kernfs_seq_*()
+790518add96  Tejun Heo  kernfs: replace kernfs_node->u.completion with kernfs_root->deactivate_waitq
+17a54bb7fd3  Tejun Heo  kernfs: remove KERNFS_ACTIVE_REF and add kernfs_lockdep()
+22a53a9bf1e  Tejun Heo  kernfs: remove KERNFS_REMOVED
+2936a859aea  Tejun Heo  kernfs: restructure removal path to fix possible premature return
+bef6814f6cd  Tejun Heo  kernfs: invoke kernfs_unmap_bin_file() directly from __kernfs_remove()
+d762d64e698  Tejun Heo  kernfs: remove kernfs_addrm_cxt
+db8e65e9946  Tejun Heo  kernfs: make kernfs_get_active() block if the node is deactivated but not removed
+e09df52c273  Tejun Heo  kernfs: implement kernfs_{de|re}activate[_self]()
+aac5b5eeee3  Tejun Heo  kernfs, sysfs, driver-core: implement kernfs_remove_self() and its wrappers
+679ac36f7ef  Tejun Heo  kernfs: remove unnecessary NULL check in __kernfs_remove()
+fb57e7a91ad  Greg Kroah-Hartman  Revert "kernfs: remove unnecessary NULL check in __kernfs_remove()"
+39232b7cd3d  Greg Kroah-Hartman  Revert "kernfs, sysfs, driver-core: implement kernfs_remove_self() and its wrappers"
+e933eed5f41  Greg Kroah-Hartman  Revert "kernfs: implement kernfs_{de|re}activate[_self]()"
+c8f506eb74a  Greg Kroah-Hartman  Revert "kernfs: make kernfs_get_active() block if the node is deactivated but not removed"
+39401f39de9  Greg Kroah-Hartman  Revert "kernfs: remove kernfs_addrm_cxt"
+fec3c2ac3ed  Greg Kroah-Hartman  Revert "kernfs: invoke kernfs_unmap_bin_file() directly from __kernfs_remove()"
+710d08c293a  Daniel Micay  port of grsecurity's DEVICE_SIDECHANNEL feature
+b8344cd272f  Greg Kroah-Hartman  Revert "kernfs: restructure removal path to fix possible premature return"
+e97b5387737  Greg Kroah-Hartman  Revert "kernfs: remove KERNFS_REMOVED"
+d3a0b1e9697  Greg Kroah-Hartman  Revert "kernfs: remove KERNFS_ACTIVE_REF and add kernfs_lockdep()"
+8e00cadb1ba  Greg Kroah-Hartman  Revert "kernfs: replace kernfs_node->u.completion with kernfs_root->deactivate_waitq"
+18bf11a47bb  Greg Kroah-Hartman  Revert "kernfs: fix get_active failure handling in kernfs_seq_*()"
+67d32969c8c  Tejun Heo  kernfs: fix get_active failure handling in kernfs_seq_*()
+98ed86eb47a  Tejun Heo  kernfs: associate a new kernfs_node with its parent on creation
+beda3806e8c  Tejun Heo  kernfs: make kernfs_deactivate() honor KERNFS_LOCKDEP flag
+f4e61d71b6b  Tejun Heo  kernfs: replace kernfs_node->u.completion with kernfs_root->deactivate_waitq
+c5c37510115  Tejun Heo  kernfs: restructure removal path to fix possible premature return
+825ebf63cac  Tejun Heo  kernfs: invoke kernfs_unmap_bin_file() directly from kernfs_deactivate()
+a83ebe56e39  Tejun Heo  kernfs: remove kernfs_addrm_cxt
+79106d46c43  Tejun Heo  kernfs: remove KERNFS_ACTIVE_REF and add kernfs_lockdep()
+1540a9fbc1a  Tejun Heo  kernfs: remove KERNFS_REMOVED
+d69d90be5e8  Tejun Heo  kernfs, sysfs, driver-core: implement kernfs_remove_self() and its wrappers
+0f4d24ade65  Tejun Heo  kernfs: invoke dir_ops while holding active ref of the target node
+cd343b8e649  Tejun Heo  kernfs: rename kernfs_dir_ops to kernfs_syscall_ops
+143f7427a0b  Tejun Heo  kernfs: implement kernfs_syscall_ops->remount_fs() and ->show_options()
+635c8f72502  Tejun Heo  kernfs: add missing kernfs_active() checks in directory operations
+0ff2a1894e3  Tejun Heo  kernfs: allow nodes to be created in the deactivated state
+8b1d551e236  Tejun Heo  kernfs: implement kernfs_ops->atomic_write_len
+9247df95d8b  Tejun Heo  kernfs: implement kernfs_node_from_dentry(), kernfs_root_from_sb() and kernfs_rename()
+50820fbf5e6  Tejun Heo  kernfs: implement kernfs_get_parent(), kernfs_name/path() and friends
+a179ca7cec4  Tejun Heo  kernfs: add CONFIG_KERNFS
+7d21c6dafc6  Tejun Heo  kernfs: add struct dentry declaration in kernfs.h
+14a1daeb742  Eric W. Biederman  vfs: Remove unnecessary calls of check_submounts_and_drop
+cadd64f468f  Derek  mdss: Fix sysfs usage
+e029e971622  Al Viro  switch dcache_readdir() users to ->iterate()
+cbd214fac91  Yaroslav Zviezda  Revert "REVERTME: fixup blkcg"
+92633222366  Tejun Heo  cgroup: convert to kernfs
+2df8333c0de  Tejun Heo  kernfs: add kernfs_open_file->priv
+8ae64c6632e  Tejun Heo  cgroup: warn if "xattr" is specified with "sane_behavior"
+1487e4c7bd9  Tejun Heo  cgroup: relocate cgroup_rm_cftypes()
+6ca2542273f  Tejun Heo  cgroup: remove cftype_set
+88558baa451  Tejun Heo  cgroup: simplify dynamic cftype addition and removal
+1da472a8949  Mel Gorman  mm: optimize put_mems_allowed() usage
+daa06745b83  Yaroslav Zviezda  Revert "cpuset: fix a regression in validating config change"
+edb57e7aead  Tejun Heo  cgroup: make cgroup hold onto its kernfs_node
+f8e22c6973d  Tejun Heo  cgroup: remove cgroup->name
+f12cee2948a  Tejun Heo  cgroup: rename cgroupfs_root->number_of_cgroups to ->nr_cgrps and make it atomic_t
+47672c402e6  Tejun Heo  cgroup: remove cgroupfs_root->refcnt
+765b2bb88ca  Tejun Heo  Revert "cgroup: use an ordered workqueue for cgroup destruction"
+c4e2e8e9b61  Tejun Heo  cgroup: disallow xattr, release_agent and name if sane_behavior
+5ccc6365076  Tejun Heo  cgroup: drop CGRP_ROOT_SUBSYS_BOUND
+e7912f3d2e3  Tejun Heo  cgroup: enable task_cg_lists on the first cgroup mount
+35843a061ee  Tejun Heo  cgroup: relocate cgroup_enable_task_cg_lists()
+802166db863  Tejun Heo  cgroup: implement cgroup_has_tasks() and unexport cgroup_task_count()
+ed3d6ec4c8e  Tejun Heo  cgroup: reimplement cgroup_transfer_tasks() without using css_scan_tasks()
+7e898c8b0f0  Tejun Heo  cgroup: make css_set_lock a rwsem and rename it to css_set_rwsem
+ea4de0901fc  Tejun Heo  cgroup: remove css_scan_tasks()
+c96ce2be071  Tejun Heo  cgroup: separate out put_css_set_locked() and remove put_css_set_taskexit()
+9ab309d0ace  Tejun Heo  cgroup: move css_set_rwsem locking outside of cgroup_task_migrate()
+575aa2f4d66  Tejun Heo  cgroup: drop @skip_css from cgroup_taskset_for_each()
+c12a6079a16  Tejun Heo  cgroup: remove cgroup_taskset_cur_css() and cgroup_taskset_size()
+f2930d1dbc9  Tejun Heo  cgroup: cosmetic updates to cgroup_attach_task()
+6b53116db07  Tejun Heo  cgroup: unexport functions
+1fd3c0a078b  Yaroslav Zviezda  Revert "Revert "REVERTME: fixup blkcg""
+a2904681851  Yaroslav Zviezda  console: include slab.h
+44f1ad31ee8  Tejun Heo  cpuset: use css_task_iter_start/next/end() instead of css_scan_tasks()
+955e6e6d321  Derek  vmpressure: include slab.h
+0129129a042  Tejun Heo  cpuset: don't use cgroup_taskset_cur_css()
+2872042c270  Fengguang Wu  cgroup: fix coccinelle warnings
+3da9a84eaf5  Li Zefan  cgroup: fix locking in cgroupstats_build()
+44b69786d54  Li Zefan  cgroup: fix memory leak in cgroup_mount()
+a1bcc95ae2b  Li Zefan  cgroup: deal with dummp_top in cgroup_name() and cgroup_path()
+4dc6eb64f0c  Li Zefan  cgroup: add a validation check to cgroup_add_cftyps()
+4dcd88f9423  Tejun Heo  cgroup: update cgroup_enable_task_cg_lists() to grab siglock
+79d84c9a167  Tejun Heo  cgroup: add css_set->mg_tasks
+d04714f6c13  Tejun Heo  cgroup: use css_set->mg_tasks to track target tasks during migration
+7dfa7f887e3  Tejun Heo  cgroup: separate out cset_group_from_root() from task_cgroup_from_root()
+3f3da4e40d7  Tejun Heo  cgroup: split process / task migration into four steps
+dbe6244d1a0  Tejun Heo  cgroup: update how a newly forked task gets associated with css_set
+4206a8ccd40  Tejun Heo  cgroup: drop task_lock() protection around task->cgroups
+6eaba61ce39  Tejun Heo  cgroup: update cgroup_transfer_tasks() to either succeed or fail
+9c3ade38ee6  Li Zefan  cgroup: fix a failure path in create_css()
+696827edecb  Tejun Heo  cgroup: relocate setting of CGRP_DEAD
+876fba3f879  Tejun Heo  cgroup: reorganize cgroup bootstrapping
+ce8772ea4a6  Tejun Heo  cgroup: use cgroup_setup_root() to initialize cgroup_dummy_root
+f39e851f83b  Tejun Heo  cgroup: remove NULL checks from [pr_cont_]cgroup_{name|path}()
+df706836a07  Tejun Heo  cgroup: treat cgroup_dummy_root as an equivalent hierarchy during rebinding
+6304334ab7b  Tejun Heo  cgroup: move ->subsys_mask from cgroupfs_root to cgroup
+018f152f7d7  Tejun Heo  cgroup: rename cgroup_dummy_root and related names
+687930ef706  Tejun Heo  cgroup: drop const from @buffer of cftype->write_string()
+45278a3fe74  Tejun Heo  cgroup: make cgrp_dfl_root mountable
+0f35e7fa4fd  Tejun Heo  cgroup: implement CFTYPE_ONLY_ON_DFL
+1e18d30dd40  Tejun Heo  cgroup: fix cgroup_taskset walking order
+536533dcdc5  Tejun Heo  cgroup: break kernfs active_ref protection in cgroup directory operations
+f1a1e35ab2c  Monam Agarwal  cgroup: Use RCU_INIT_POINTER(x, NULL) in cgroup.c
+56799a3e882  Li Zefan  cgroup: fix spurious lockdep warning in cgroup_exit()
+da5709c614f  Li Zefan  cgroup: remove useless argument from cgroup_exit()
+dfb85529194  Tejun Heo  kernfs: fix hash calculation in kernfs_rename_ns()
+3efe5f145f8  Li Zefan  kernfs: fix kernfs_node_from_dentry()
+0bf8f7f1239  Li Zefan  sysfs: fix namespace refcnt leak
+6a014047851  Richard Cochran  kernfs: fix off by one error.
+c6f08a2603f  Tejun Heo  kernfs: cache atomic_write_len in kernfs_open_file
+d8a7fce47c8  Tejun Heo  kernfs: protect lazy kernfs_iattrs allocation with mutex
+9d28b637ec8  Tejun Heo  kernfs: implement kernfs_root->supers list
+d2ff60c3612  Tejun Heo  kernfs: make kernfs_notify() trigger inotify events too
+ad610ccc7e7  Jianyu Zhan  kernfs: fix a subdir count leak
+4067ef63396  Tejun Heo  kernfs: add back missing error check in kernfs_fop_mmap()
+fa88a6bbdbc  Tejun Heo  kernfs, sysfs, cgroup: restrict extra perm check on open to sysfs
+8e2962c87a3  Li Zefan  cgroup: fix top cgroup refcnt leak
+a1332ea2792  Jianyu Zhan  kernfs: move the last knowledge of sysfs out from kernfs
+e5d92846f3e  Tejun Heo  cgroup: newly created dirs and files should be owned by the creator
+768a344c383  Li Zefan  cgroup: fix the retry path of cgroup_mount()
+4516fbe93a9  Aristeu Rozanski  device_cgroup: rework device access check and exception checking
+179785b57b4  Tejun Heo  cgroup: cgroup_apply_cftypes() shouldn't skip the default hierarhcy
+6a4326eb2a9  Tejun Heo  cgroup: update cgroup->subsys_mask to ->child_subsys_mask and restore cgroup_root->subsys_mask
+bfcf1721c69  Tejun Heo  cgroup: introduce effective cgroup_subsys_state
+aeddbe28d3b  Tejun Heo  cgroup: implement cgroup->e_csets[]
+4d6607d1e4f  Tejun Heo  cgroup: make css_next_child() skip missing csses
+5c5416fdc4f  Tejun Heo  cgroup: reorganize css_task_iter
+15179798d04  Tejun Heo  cgroup: teach css_task_iter about effective csses
+ebb7aaf0cb4  Tejun Heo  cgroup: cgroup->subsys[] should be cleared after the css is offlined
+80b536f7e6a  Tejun Heo  cgroup: allow cgroup creation and suppress automatic css creation in the unified hierarchy
+33e868d02da  Tejun Heo  cgroup: add css_set->dfl_cgrp
+bfbcf864543  Tejun Heo  cgroup: update subsystem rebind restrictions
+5b33d6f6860  Tejun Heo  cgroup: prepare migration path for unified hierarchy
+c94c4afe386  Tejun Heo  cgroup: implement dynamic subtree controller enable/disable on the default hierarchy
+04235ae96ad  Tejun Heo  cgroup: implement cgroup.populated for the default hierarchy
+e8ac822975e  Tejun Heo  cgroup: add documentation about unified hierarchy
+bb02c786587  Jianyu Zhan  cgroup: clean up obsolete comment for parse_cgroupfs_options()
+732cc57547b  Jianyu Zhan  cgroup: remove orphaned cgroup_pidlist_seq_operations
+c69ca5436dc  Jianyu Zhan  cgroup: replace pr_warning with preferred pr_warn
+99fc0f6a9af  Joe Perches  cgroup: Use more current logging style
+5079f97db2a  Tejun Heo  cgroup: make flags and subsys_masks unsigned int
+d33f01be144  Tejun Heo  cgroup, memcg: allocate cgroup ID from 1
+7f44ea92552  Tejun Heo  cgroup: protect cgroup_root->cgroup_idr with a spinlock
+894bda935c6  Tejun Heo  cgroup: use RCU free in create_css() failure path
+de997937c22  Tejun Heo  cgroup: update init_css() into init_and_link_css()
+1437c6acf09  Tejun Heo  cgroup, memcg: implement css->id and convert css_from_id() to use it
+86072401ac2  Aristeu Rozanski  device_cgroup: fix the comment format for recently added functions
+75e6b8756c6  Aristeu Rozanski  device_cgroup: check if exception removal is allowed
+826bde12016  Tejun Heo  cgroup: remove unused CGRP_SANE_BEHAVIOR
+60891cdd073  Tejun Heo  cgroup: introduce task_css_is_root()
+ea283c1d963  Tejun Heo  cgroup_freezer: document freezer_fork() subtleties
+da8d7c7cd78  Tejun Heo  cgroup_freezer: replace freezer->lock with freezer_mutex
+536b8e530d9  Tejun Heo  cgroup: fix rcu_read_lock() leak in update_if_frozen()
+63a98569466  Tejun Heo  cgroup: fix offlining child waiting in cgroup_subtree_control_write()
+ad2b796295e  Tejun Heo  cgroup: cgroup_idr_lock should be bh
+0123c4c498a  Tejun Heo  cgroup: css_release() shouldn't clear cgroup->subsys[]
+47a56ffb77a  Tejun Heo  cgroup: update and fix parsing of "cgroup.subtree_control"
+501c1ffedc4  Tejun Heo  cgroup: use restart_syscall() for retries after offline waits in cgroup_subtree_control_write()
+cdfd3b94c91  Tejun Heo  cgroup: use release_agent_path_lock in cgroup_release_agent_show()
+edc2409ec9b  Tejun Heo  cgroup: rename css_tryget*() to css_tryget_online*()
+25bfc6896e0  Tejun Heo  cgroup: implement cftype->write()
+0ad493a67b6  Tejun Heo  cgroup: replace cftype->write_string() with cftype->write()
+2308758b195  Tejun Heo  cgroup: replace cftype->trigger() with cftype->write()
+997f3bc3e4e  Tejun Heo  cgroup: convert "tasks" and "cgroup.procs" handle to use cftype->write()
+e081d1f2be9  Tejun Heo  cgroup: remove cgroup->control_kn
+508e1fcd90d  Tejun Heo  cgroup: reorganize cgroup_create()
+b418c570564  Tejun Heo  cgroup: collapse cgroup_create() into croup_mkdir()
+91b61f6ee42  Tejun Heo  cgroup: grab cgroup_mutex earlier in cgroup_subtree_control_write()
+c0fc82b2173  Tejun Heo  cgroup: move cgroup->kn->priv clearing to cgroup_rmdir()
+fcd4b597b02  Tejun Heo  cgroup: factor out cgroup_kn_lock_live() and cgroup_kn_unlock()
+3014ee1b6c9  Tejun Heo  cgroup: use cgroup_kn_lock_live() in other cgroup kernfs methods
+fb72a29c4b2  Tejun Heo  cgroup: nest kernfs active protection under cgroup_mutex
+0dbb81633fc  Tejun Heo  cgroup: remove cgroup_tree_mutex
+519f5064d94  Tejun Heo  cgroup: use restart_syscall() for mount retries
+90fb7987d42  Tejun Heo  cgroup: rename cgroup->dummy_css to ->self and move it to the top
+82a10181908  Tejun Heo  cgroup: separate out cgroup_has_live_children() from cgroup_destroy_locked()
+9d8000905bf  Tejun Heo  cgroup: move check_for_release(parent) call to the end of cgroup_destroy_locked()
+69212bd0192  Tejun Heo  cgroup: move cgroup->sibling unlinking to cgroup_put()
+8d9b055dbb2  Tejun Heo  cgroup: remove cgroup_destory_css_killed()
+c0aaa43747f  Tejun Heo  cgroup: bounce css release through css->destroy_work
+676c302f297  Tejun Heo  cgroup: enable refcnting for root csses
+9202139058b  Tejun Heo  cgroup: use cgroup->self.refcnt for cgroup refcnting
+ef63ac62bdf  Tejun Heo  cgroup: skip refcnting on normal root csses and cgrp_dfl_root self css
+ceae44012de  Tejun Heo  cgroup: remove css_parent()
+dba9aac8941  Tejun Heo  device_cgroup: remove direct access to cgroup->children
+cfc82579985  Tejun Heo  cgroup: remove cgroup->parent
+d0c8adab9b5  Tejun Heo  cgroup: move cgroup->sibling and ->children into cgroup_subsys_state
+5de584810a5  Tejun Heo  cgroup: link all cgroup_subsys_states in their sibling lists
+79fd35bf466  Tejun Heo  cgroup: move cgroup->serial_nr into cgroup_subsys_state
+6de776e1d36  Tejun Heo  cgroup: introduce CSS_RELEASED and reduce css iteration fallback window
+c41b2ff28bb  Tejun Heo  cgroup: iterate cgroup_subsys_states directly
+4d35d559965  Tejun Heo  cgroup: use CSS_ONLINE instead of CGRP_DEAD
+5ad073c88f4  Tejun Heo  cgroup: convert cgroup_has_live_children() into css_has_online_children()
+68a84a0fcbe  Tejun Heo  device_cgroup: use css_has_online_children() instead of has_children()
+dc1dcc290c6  Tejun Heo  cgroup: implement css_tryget()
+de983a1f6ce  Tejun Heo  cgroup: clean up MAINTAINERS entries
+f7d4f534ed8  Tejun Heo  cgroup: disallow debug controller on the default hierarchy
+56e48e96ebe  Li Zefan  cgroup: don't destroy the default root
+a5b3832907f  Li Zefan  cgroup: disallow disabled controllers on the default hierarchy
+018862b337a  Li Zefan  cgroup: fix broken css_has_online_children()
+33f2f19e9ac  Li Zefan  cgroup: fix mount failure in a corner case
+741eb833981  Li Zefan  cgroup: fix a race between cgroup_mount() and cgroup_kill_sb()
+68e882357c4  Tejun Heo  cpuset: break kernfs active protection in cpuset_write_resmask()
+6388b087775  Tejun Heo  cgroup: reorganize cgroup_subtree_control_write()
+577d884c159  Tejun Heo  cgroup: introduce cgroup->subtree_control
+dfdf2a7557a  Tejun Heo  cgroup: make interface files visible iff enabled on cgroup->subtree_control
+80bb3e20e09  Tejun Heo  cgroup: implement cgroup_subsys->css_reset()
+95fb1a30daa  Tejun Heo  cgroup: implement cgroup_subsys->depends_on
+55649b5aa07  Tejun Heo  cgroup: remove CGRP_ROOT_OPTION_MASK
+2d288c08dfb  Tejun Heo  cgroup: make interface file "cgroup.sane_behavior" legacy-only
+40c421d86ec  Tejun Heo  cgroup: remove sane_behavior support on non-default hierarchies
+d267f0e3a81  Tejun Heo  cgroup: clean up sane_behavior handling
+4de6d95c082  Tejun Heo  cgroup: split cgroup_base_files[] into cgroup_{dfl|legacy}_base_files[]
+67535b8d9c7  Tejun Heo  cgroup: rename cgroup_subsys->base_cftypes to ->legacy_cftypes
+226f94c21e9  Tejun Heo  cgroup: replace cgroup_add_cftypes() with cgroup_add_legacy_cftypes()
+f42f3c3b645  Tejun Heo  cgroup: distinguish the default and legacy hierarchies when handling cftypes
+0d0e0f2fba9  Tejun Heo  cgroup: make CFTYPE_ONLY_ON_DFL and CFTYPE_NO_ internal to cgroup core
+c102389a96d  Tejun Heo  cgroup: initialize cgrp_dfl_root_inhibit_ss_mask from !->dfl_files test
+55edc61512c  Vladimir Davydov  page-cgroup: trivial cleanup
+9a60b93f6af  Vladimir Davydov  page-cgroup: get rid of NR_PCG_FLAGS
+35c0ef987ec  Alban Crequy  cgroup: reject cgroup names with '\n'
+4955dd5963e  Vivek Goyal  cgroup: Display legacy cgroup files on default hierarchy
+8d453d64d45  Dongsheng Yang  cgroup: fix a typo in comment.
+d1a7903f9d5  Li Zefan  cgroup: delay the clearing of cgrp->kn->priv
+51277ad54b2  Li Zefan  cgroup: check cgroup liveliness before unbreaking kernfs
+aac6d78e38f  Li Zefan  cgroup: remove some useless forward declarations
+fa69a65b760  Li Zefan  cgroup: remove redundant code in cgroup_rmdir()
+a7507a9cd64  Miao Xie  lib/memcopy: use glibc version
+093ab1c75f7  Jaroslav Zviezda  percpu-refcount from 3.11
+bf387761d10  Nicholas Bellinger  percpu-refcount: Add EXPORT_SYMBOL to use percpu_ref from modules
+ae7e473d29f  Li Zefan  cgroup: remove bogus comments
+99eeb6b5220  Zefan Li  cgroup: fix unbalanced locking
+5e069bd781e  Zefan Li  cgroup: use a per-cgroup work for release agent
+454d69e0635  Zefan Li  cgroup: simplify proc_cgroup_show()
+6381fe7473b  Zefan Li  cgroup: remove redundant check in cgroup_ino()
+b3b886b341b  Zefan Li  perf/cgroup: Remove perf_put_cgroup()
+07f2a0dffb9  Zefan Li  cgroup: remove CGRP_RELEASABLE flag
+7bd2206ce47  Zefan Li  cgroup: fix missing unlock in cgroup_release_agent()
+14d220306b4  Zefan Li  cgroup: remove redundant variable in cgroup_mount()
+d1b849e87ec  Zefan Li  Revert "cgroup: remove redundant variable in cgroup_mount()"
+f0d8789b34e  Lai Jiangshan  lib: remove prio_heap
+a0081e231b5  Tejun Heo  cgroup: separate out cgroup_calc_child_subsys_mask() from cgroup_refresh_child_subsys_mask()
+f83d358ec78  Tejun Heo  cgroup: restructure child_subsys_mask handling in cgroup_subtree_control_write()
+fc73dfd04d5  Tejun Heo  cgroup: add cgroup_subsys->css_released()
+6694d16f83c  Tejun Heo  cgroup: fix the async css offline wait logic in cgroup_subtree_control_write()
+f8a34cf4ad5  Tejun Heo  cgroup: add cgroup_subsys->css_e_css_changed()
+582b20f5958  Tejun Heo  cgroup: implement cgroup_get_e_css()
+e342b04f4b6  Tejun Heo  cgroup: reorder SUBSYS(blkio) in cgroup_subsys.h
+6876cf82657  Li Zefan  kernfs: introduce kernfs_pin_sb()
+5ba3804fc1e  Tejun Heo  kernfs: kernfs_notify() must be useable from non-sleepable contexts
+cb1f11ebe4d  Fabian Frederick  kernfs: kernel-doc warning fix
+2be9e75d5cb  NeilBrown  sysfs/kernfs: allow attributes to request write buffer be pre-allocated.
+880d2606233  NeilBrown  sysfs/kernfs: make read requests on pre-alloc files use the buffer.
+8142f325262  Al Viro  switch d_materialise_unique() users to d_splice_alias()
+1bb98d1ac80  Al Viro  vm_area_operations: kill ->migrate()
+b9cb54e6ea3  Tejun Heo  percpu-refcount: rename percpu_ref_tryget() to percpu_ref_tryget_live()
+38f1bbbe819  Tejun Heo  percpu-refcount: implement percpu_ref_tryget()
+647fe7f5afd  Kent Overstreet  percpu-refcount: Add a WARN() for ref going negative
+0f75b0e18ff  Sebastian Ott  percpu-refcount: fix usage of this_cpu_ops
+038a2c54ee3  Tejun Heo  percpu-refcount: one bit is enough for REF_STATUS
+7e4ecd7adf4  Tejun Heo  percpu-refcount: add helpers for ->percpu_count accesses
+24a8a1a8a44  Tejun Heo  percpu-refcount: use unsigned long for pcpu_count pointer
+49d11e95231  Tejun Heo  percpu-refcount: require percpu_ref to be exited explicitly
+6f15d8e1b62  Tejun Heo  percpu-refcount: implement percpu_ref_reinit() and percpu_ref_is_zero()
+095311443ed  Tejun Heo  percpu-refcount: add @gfp to percpu_ref_init()
+36322c85440  Tejun Heo  percpu-refcount: improve WARN messages
+67f3b0d94e8  Tejun Heo  percpu-refcount: make percpu_ref based on longs instead of ints
+579b57498b4  Michal Hocko  memcg: remove tasks/children test from mem_cgroup_force_empty()
+bc17ca9ad88  Derek  A couple small memcontrol fixes
+c778737a191  NeilBrown  A few missed changes to sysfs.h from the cherry-pick of 2b75869bba676
+c2185cc098d  Yaroslav Zviezda  Revert "Revert "Revert "REVERTME: fixup blkcg"""
+603e1dce91b  Tejun Heo  percpu_ref: relocate percpu_ref_reinit()
+21ade485a7d  Tejun Heo  percpu_ref: minor code and comment updates
+893e3de3dac  Tejun Heo  percpu_ref: replace pcpu_ prefix with percpu_
+1194f47f85f  Tejun Heo  percpu_ref: rename things to prepare for decoupling percpu/atomic mode switch
+7fe6af5600d  Tejun Heo  percpu_ref: add PCPU_REF_DEAD
+1edc122b58a  Tejun Heo  percpu_ref: decouple switching to atomic mode and killing
+b36846c2c0f  Tejun Heo  percpu_ref: decouple switching to percpu mode and reinit
+7a82a983007  Tejun Heo  percpu_ref: add PERCPU_REF_INIT_* flags
+3b96641ac89  Tejun Heo  percpu_ref: make INIT_ATOMIC and switch_to_atomic() sticky
+e5cce521338  Al Viro  perpcu: fold pcpu_split_block() into the only caller
+bd90b0db0f5  Al Viro  percpu: store offsets instead of lengths in ->map[]
+6c00b322ceb  Al Viro  percpu: speed alloc_pcpu_area() up
+df60c0f14d4  Viro  percpu: allocation size should be even
+77ffcc5e575  Jianyu Zhan  percpu: renew the max_contig if we merge the head and previous block
+a4cc088bbb5  Christoph Lameter  percpu: Use ALIGN macro instead of hand coding alignment calculation
+cb2582a0214  Honggang Li  percpu: free percpu allocation info for uniprocessor system
+fa18377f2ab  Tejun Heo  percpu: remove the usage of separate populated bitmap in percpu-vm
+bf245ecab53  Tejun Heo  percpu: remove @may_alloc from pcpu_get_pages()
+8b21b6745c4  Tejun Heo  percpu: move common parts out of pcpu_[de]populate_chunk()
+c55d11f4db0  Tejun Heo  percpu: move region iterations out of pcpu_[de]populate_chunk()
+184d7a92ae5  Tejun Heo  percpu: make percpu-km set chunk->populated bitmap properly
+cb526ee33f5  Tejun Heo  percpu: restructure locking
+96f750ce8bf  Tejun Heo  percpu: make pcpu_alloc_area() capable of allocating only from populated areas
+810cd7f051b  Tejun Heo  percpu: indent the population block in pcpu_alloc()
+8d57783ccf3  Tejun Heo  percpu: implement [__]alloc_percpu_gfp()
+375068806c8  Tejun Heo  percpu: make sure chunk->map array has available space
+89a04cfcbc9  Tejun Heo  percpu: implmeent pcpu_nr_empty_pop_pages and chunk->nr_populated
+40f2df90608  Tejun Heo  percpu: rename pcpu_reclaim_work to pcpu_balance_work
+66a5c6033c5  Tejun Heo  percpu: implement asynchronous chunk population
+044ea83bdf1  Tejun Heo  percpu: fix locking regression in the failure path of pcpu_alloc()
+c83cdab9235  Andrew Morton  UPSTREAM: include/linux/mm.h: add PAGE_ALIGNED() helper
+f54eb739695  Yaroslav Zviezda  drop comment in cgroup_root->flags def
+fb38e377506  Tejun Heo  cgroup: add dummy css_put() for !CONFIG_CGROUPS
+d2dde5e78be  Johannes Weiner  cgroup: prevent mount hang due to memory controller lifetime
+8fa3ab73d04  Vladimir Davydov  cgroup: release css->id after css_free
+1070a7fb36b  Vladimir Davydov  cgroup: call cgroup_subsys->bind on cgroup subsys initialization
+7006aca1596  Bandan Das  cgroup: Use kvfree in pidlist_free()
+45220418b47  Joe Perches  cgroup: remove use of seq_printf return value
+099f2db7716  Chen Hanxiao  cgroup: fix some comment typos
+80fa6588756  Arnaldo Carvalho de Melo  perf cgroup: Use atomic.h for refcounting
+55ef15507d8  Tejun Heo  cgroup: separate out include/linux/cgroup-defs.h
+be7a41015dd  Tejun Heo  cgroup: reorganize include/linux/cgroup.h
+4a371fa87aa  Aleksa Sarai  cgroup: switch to unsigned long for bitmasks
+811983187f0  Tejun Heo  sched, cgroup: reorganize threadgroup locking
+45550f04fa4  Tejun Heo  sched, cgroup: replace signal_struct->group_rwsem with a global percpu_rwsem
+1d0b7465956  Tejun Heo  cgroup: simplify threadgroup locking
+8568474e3c3  Arnd Bergmann  cgroup: add seq_file forward declaration for struct cftype
+17fc174651d  Aleksa Sarai  cgroup: use bitmask to filter for_each_subsys
+dbd15f02fbc  Aleksa Sarai  cgroup: replace explicit ss_mask checking with for_each_subsys_which
+9baac435f27  Aleksa Sarai  cgroup: fix uninitialised iterator in for_each_subsys_which
+6d4b6f55f0b  Tejun Heo  cgroup: separate out cgroup_procs_write_permission() from __cgroup_procs_write()
+1b917c79094  Tejun Heo  cgroup: require write perm on common ancestor when moving processes on the default hierarchy
+6c6e6f2205d  Tejun Heo  cgroup: add delegation section to unified hierarchy documentation
+73e459714ee  Kirill Tkhai  sched: Fix race between task_group and sched_task_group
+d5c308f61db  Tejun Heo  kernfs: make kernfs_get_inode() public
+d1125711801  Aleksa Sarai  cgroup: allow a cgroup subsystem to reject a fork
+b5399105000  Aleksa Sarai  cgroup: implement the PIDs subsystem
+7d3c970808e  Aleksa Sarai  cgroup: add documentation for the PIDs controller
+67949e3807f  Vladimir Davydov  cgroup: fix idr_preload usage
+645df90dc56  Tejun Heo  cgroup: define controller file conventions
+559d245dfda  Tejun Heo  cgroup: export cgrp_dfl_root
+f28f82abf33  Tejun Heo  cgroup: make cftype->private a unsigned long
+81824795c0a  Tejun Heo  cgroup: don't print subsystems for the default hierarchy
+25002b31d57  Andrew Jones  jump_label: Split jumplabel ratelimit
+67eae2cfb42  Roel Kluin  jump_label: unlikely(x) > 0
+54245e75b65  Tejun Heo  cgroup: introduce cgroup_subsys->legacy_name
+de28dd5bca5  Aleksa Sarai  cgroup: pids: fix invalid get/put usage
+9fb59ee59e1  Kees Cook  cgroup: fix seq_show_option merge with legacy_name
+5ceb6095ef5  Kirill Tkhai  sched/core: Delete PF_EXITING checks from cpu_cgroup_exit() callback
+4df9cf98019  Kirill Tkhai  perf/core: Delete PF_EXITING checks from perf_cgroup_exit() callback
+8863e5e5c29  Tejun Heo  Revert "cgroup: simplify threadgroup locking"
+ad1607ff24a  Tejun Heo  Revert "sched, cgroup: replace signal_struct->group_rwsem with a global percpu_rwsem"
+c5dd3176cbd  Tejun Heo  sched, cgroup: replace signal_struct->group_rwsem with a global percpu_rwsem
+cfd1abb8f9f  Tejun Heo  cgroup: simplify threadgroup locking
+b870fcf3c02  Tejun Heo  cgroup: implement static_key based cgroup_subsys_enabled() and cgroup_subsys_on_dfl()
+4e4f9dc837f  Hannes Frederic Sowa  static_key: WARN on usage before jump_label_init was called
+8f734ee1b2c  Jiang Liu  jump_label: use defined macros instead of hard-coding for better readability
+6e6a870cbf4  Mel Gorman  include/linux/jump_label.h: expose the reference count
+4c4d4eff8a2  Ingo Molnar  jump_label: Fix small typos in the documentation
+b5e94087efb  Anton Blanchard  jump_label: Allow jump labels to be used in assembly
+69822ec4285  Peter Zijlstra  jump_label: Rename JUMP_LABEL_{EN,DIS}ABLE to JUMP_LABEL_{JMP,NOP}
+22253013f1e  Peter Zijlstra  jump_label, locking/static_keys: Rename JUMP_LABEL_TYPE_* and related helpers to the static_key* pattern
+3179dece7c1  Peter Zijlstra  locking/static_keys: Add static_key_{en,dis}able() helpers
+00cdfb676e6  Peter Zijlstra  module, jump_label: Fix module locking
+1768b1e541b  Peter Zijlstra  jump_label: Add jump_entry_key() helper
+7f656f03193  Peter Zijlstra  locking/static_keys: Rework update logic
+795fbe63f47  Peter Zijlstra  locking/static_keys: Add a new static_key interface
+6fca8825a00  Tejun Heo  jump_label: make static_key_enabled() work on static_key_true/false types too
+db0bbc7fc7e  Will Deacon  ARM: smp_on_up: move inline asm ALT_SMP patching macro out of spinlock.h
+88e77939263  Petr Mladek  module: add within_module() function
+0dd88409d50  Tejun Heo  cgroup: replace "cgroup.populated" with "cgroup.events"
+c6df10c3e84  Tejun Heo  cgroup: replace cftype->mode with CFTYPE_WORLD_WRITABLE
+dff3f1b3b0f  Tejun Heo  cgroup: relocate cgroup_populate_dir()
+b48cf75554a  Tejun Heo  cgroup: make cgroup_addrm_files() clean up after itself on failures
+b144bc2eea6  Tejun Heo  cgroup: cosmetic updates to rebind_subsystems()
+806891003e5  Tejun Heo  cgroup: restructure file creation / removal handling
+ce61d5e0b9f  Tejun Heo  cgroup: generalize obtaining the handles of and notifying cgroup files
+39f9bad3124  Tejun Heo  cgroup: reorder cgroup_migrate()'s parameters
+85fcd39b3c3  Tejun Heo  cgroup: separate out taskset operations from cgroup_migrate()
+e4abf0e2a4d  Tejun Heo  cgroup: make cgroup_update_dfl_csses() migrate all target processes atomically
+4bb307a90e9  Tejun Heo  cgroup: remove an unused parameter from cgroup_task_migrate()
+27c07d12464  Tejun Heo  cgroup: make cgroup->nr_populated count the number of populated css_sets
+714e99aa01e  Tejun Heo  cgroup: replace cgroup_has_tasks() with cgroup_is_populated()
+e08c09c2a0b  Tejun Heo  cgroup: move check_for_release() invocation
+1d97c021871  Tejun Heo  cgroup: relocate cgroup_[try]get/put()
+0b6a9ca4eb7  Tejun Heo  cgroup: make css_sets pin the associated cgroups
+e6c6ff62196  Tejun Heo  cgroup: make cgroup_destroy_locked() test cgroup_is_populated()
+1bddd38557c  Tejun Heo  cgroup: keep css_set and task lists in chronological order
+e5bc7b64abc  Tejun Heo  cgroup: factor out css_set_move_task()
+07400d9c5b1  Tejun Heo  cgroup: reorganize css_task_iter functions
+2c7138e2146  Tejun Heo  cgroup: don't hold css_set_rwsem across css task iteration
+af736d6bdbf  Tejun Heo  cgroup: make css_set_rwsem a spinlock and rename it to css_set_lock
+94c21d9dc20  Tejun Heo  cgroup: keep zombies associated with their original cgroups
+4d5b5247856  Tejun Heo  cgroup: add cgroup_subsys->free() method and use it to fix pids controller
+a48ab163020  Tejun Heo  cgroup: drop cgroup__DEVEL__legacy_files_on_dfl
+61cf3b6f99f  Tejun Heo  cgroup: fix race condition around termination check in css_task_iter_next()
+a65371c0e01  Tejun Heo  cgroup: fix cftype->file_offset handling
+38d29b1d47a  Tejun Heo  cgroup: make css_set pin its css's to avoid use-afer-free
+a323a880fde  Oleg Nesterov  cgroup: pids: fix race between cgroup_post_fork() and cgroup_migrate()
+0412021b0d2  Oleg Nesterov  cgroup: pids: kill pids_fork(), simplify pids_can_fork() and pids_cancel_fork()
+aedc88b8745  Tejun Heo  cpuset: migrate memory only for threadgroup leaders
+e23b24d3ee3  Tejun Heo  cgroup, memcg, cpuset: implement cgroup_taskset_for_each_leader()
+bab6e3a6080  Tejun Heo  cgroup: fix handling of multi-destination migration from subtree_control enabling
+fc4c85da979  Rom Lemarchand  cgroup: refactor allow_attach function into common code
+31b9bed0d2c  Colin Cross  cgroup: Add generic cgroup subsystem permission checks
+ce63b0581ff  Rom Lemarchand  cgroup: Fix issues in allow_attach callback
+fcfd968b87c  Dmitry Shmidt  cgroup: fix cgroup_taskset_for_each call in allow_attach() for 4.1
+13c37a88acf  Amit Pundir  cgroup: refactor allow_attach handler for 4.4
+9da8770f854  Tejun Heo  cgroup: make sure a parent css isn't offlined before its children
+cd57e0947f2  Jeevan Shriram  cgroup: fix uninitialized usage of a variable
+e2f41550e2a  Tejun Heo  cgroup: ignore css_sets associated with dead cgroups during migration
+809588fcdc6  Peter Zijlstra  sched/cgroup: Fix/cleanup cgroup teardown/init
+ad7366cf693  Tejun Heo  cgroup: make sure a parent css isn't freed before its children
+fb2d2f00466  Dmitry Torokhov  CHROMIUM: remove Android's cgroup generic permissions checks
+579bb704235  Dmitry Torokhov  CHROMIUM: cgroups: relax permissions on moving tasks between cgroups
+9a464d375af  Rusty Russell  module: remove mod arg from module_free, rename module_memfree().
+462dfce6828  Daniel Bristot de Oliveira  cgroup: Disable IRQs while holding css_set_lock
+01d75e86c29  Nick Desaulniers  cgroup: prefer %pK to %p
+f25e9f42ff6  Tejun Heo  cgroup: replace __DEVEL__sane_behavior with cgroup2 fs type
+643eebd3ed8  Colin Cross  cgroup: Add generic cgroup subsystem permission checks
+cdd8f8b4693  Christian Poetzsch  Fix generic cgroup subsystem permission checks
+dacfb59f662  Tejun Heo  cgroup, kthread: close race window where new kthreads can be migrated to non-root cgroups
+0dbc91fb33f  Dmitry Torokhov  CHROMIUM: cgroups: relax permissions on moving tasks between cgroups
+f1bd8ea8422  Joel Fernandes  BACKPORT: cgroup: add tracepoints for basic operations
+71052f0a666  Prateek Sood  cgroup: Fix deadlock in cpu hotplug path
+9971e851bad  Alexander Kuznetsov  cgroup1: don't allow '\n' in renaming
+2315221f2f6  Tejun Heo  cgroup_freezer: simplify propagation of CGROUP_FROZEN clearing in freezer_attach()
+ebc95db4cc2  Derek  memcontrol: Remove css parameter from mem_cgroup_can_attach Should've been removed in cherry-pick of 1f7dd3e5a6e
+54ecb099ab8  Derek  cpuset: Remove conflict marker and fix initialization of a couple variables
+4305f8f17db  Daniel Borkmann  filter: bpf_dbg: add minimal bpf debugger
+bd067a6ac8a  Daniel Borkmann  filter: bpf_asm: add minimal bpf asm tool
+e7ee8238321  Daniel Borkmann  filter: doc: improve BPF documentation
+b0d14282de2  Daniel Borkmann  net: introduce reciprocal_scale helper and convert users
+9f20d8a1b16  Hannes Frederic Sowa  reciprocal_divide: update/correction of the algorithm
+dcd6f074b29  Daniel Borkmann  arm: bpf_jit: can call module_free() from any context
+66dca51318f  Daniel Borkmann  net: filter: add jited flag to indicate jit compiled filters
+b69f01da56f  Derek  Remove duplicate rcu
+fde6e4aee3d  Daniel Borkmann  net: filter: keep original BPF program around
+134dee2609f  Daniel Borkmann  net: filter: move filter accounting to filter core
+5b0cab64683  Daniel Borkmann  net: ptp: use sk_unattached_filter_create() for BPF
+10dc96f9ddc  Daniel Borkmann  net: ptp: do not reimplement PTP/BPF classifier
+2a7cb0fe41d  Daniel Borkmann  net: ppp: use sk_unattached_filter api
+8bf4fda0bd3  Daniel Borkmann  net: isdn: use sk_unattached_filter api
+91747659a16  Alexei Starovoitov  net: filter: rework/optimize internal BPF interpreter's instruction set
+c834f8f0190  Alexei Starovoitov  doc: filter: extend BPF documentation to document new internals
+d36d8f6ea3e  Daniel Borkmann  net: filter: minor: fix kdoc in __sk_run_filter
+2aac45d21f4  Daniel Borkmann  net: filter: be more defensive on div/mod by X==0
+d1a718ef0d5  Mathias Krause  filter: prevent nla extensions to peek beyond the end of the message
+d76e787db37  Daniel Borkmann  net: filter: seccomp: fix wrong decoding of BPF_S_ANC_SECCOMP_LD_W
+adda13c6206  Chema Gonzalez  filter: added BPF random opcode
+68e742241f1  Alexei Starovoitov  net: filter: initialize A and X registers
+afe7cdf7d64  Daniel Borkmann  net: filter: simplify label names from jump-table
+a877bdf740e  Daniel Borkmann  net: filter: make register naming more comprehensible
+69baae6d014  Daniel Borkmann  net: filter: misc/various cleanups
+17acca28ebd  Alexei Starovoitov  net: filter: make BPF conversion more readable
+e720a65c139  Alexei Starovoitov  net: filter: BPF testsuite
+b7c64061c31  Alexei Starovoitov  net: filter: additional BPF tests
+73ca389f6f3  David S. Miller  net: filter: Fix redefinition warnings on x86-64.
+756c95b420e  Alexei Starovoitov  net: filter: x86: split bpf_jit_compile()
+8c381b1894e  Alexei Starovoitov  net: filter: x86: internal BPF JIT
+32a1ac59309  Derek  Fix a few things
+4a82b0c7c8f  Alexei Starovoitov  seccomp: JIT compile seccomp filter
+5d15013167c  Alexei Starovoitov  net: filter: cleanup invocation of internal BPF
+b5aae15d0b5  Daniel Borkmann  net: filter: remove DL macro
+dc1d24431c3  Daniel Borkmann  net: sched: cls_bpf: add BPF-based classifier
+12d87d85d07  Yang Yingliang  net_sched: cls_bpf: use tabs to do indent
+c8de10a258f  Daniel Borkmann  net: ptp: move PTP classifier in its own file
+e1af86986b1  Mathias Krause  net: ptp: mark filter as __initdata
+d5282425074  Daniel Borkmann  net: filter: let unattached filters use sock_fprog_kern
+8793f690399  Daniel Borkmann  net: filter: doc: add section for BPF test suite
+6a3b5600fec  Daniel Borkmann  net: filter: improve test case framework
+4a5a476df43  Daniel Borkmann  net: filter: add test case for jump with holes and ret x variants
+9f97abcf003  Daniel Borkmann  net: filter: add slot overlapping test with fully filled M[]
+c25f291a116  Daniel Borkmann  net: filter: add test for loading SKF_AD_OFF limits
+4a3793b6f12  Daniel Borkmann  net: filter: get rid of BPF_S_* enum
+ca9d78d3c2e  Daniel Borkmann  net: filter: improve filter block macros
+7f98114fc8a  Leon Yu  net: filter: fix possible memory leak in __sk_prepare_filter()
+358a7afa986  Alexei Starovoitov  net: filter: fix SKF_AD_PKTTYPE extension on big-endian
+2c824b4e518  Alexei Starovoitov  net: filter: cleanup A/X name usage
+33b22345fa0  Alexei Starovoitov  net: filter: fix warning on 32-bit arch
+955d4bb7d09  Kees Cook  net: filter: fix upper BPF instruction limit
+20d6836efda  Tobias Klauser  trivial: net: filter: Fix typo in comment
+03bdd7339b1  Tobias Klauser  trivial: net: filter: Change kerneldoc parameter order
+21c1669b2b7  Tobias Klauser  net: filter: Use kcalloc/kmalloc_array to allocate arrays
+98eb52e2223  Zi Shen Lim  net: filter: move load_pointer() into filter.h
+8e87adaf574  Eric Dumazet  net: filter: sk_chk_filter() no longer mangles filter
+272a79df22d  Alexei Starovoitov  net: filter: split filter.c into two files
+47ffd081a33  Alexei Starovoitov  bpf: update MAINTAINERS entry
+ab9090ea9fb  Derek  Take seccomp from b5f4df3483
+31fdd9e35b8  Alexei Starovoitov  net: filter: rename 'struct sock_filter_int' into 'struct bpf_insn'
+696ec9ec1fc  Daniel Borkmann  team: fix releasing uninitialized pointer to BPF prog
+3dedcb23859  Alexei Starovoitov  net: filter: simplify socket charging
+e2ecda9631d  Alexei Starovoitov  net: filter: rename sk_filter_proglen -> bpf_classic_proglen
+56748f5ca0e  Alexei Starovoitov  net: filter: rename sk_chk_filter() -> bpf_check_classic()
+98a19b014ff  Alexei Starovoitov  net: filter: rename sk_convert_filter() -> bpf_convert_filter()
+9be4c731e78  Derek  ppp_generic remove sk_chk_filter
+4e1df6f60a4  Alexei Starovoitov  net: filter: split 'struct sk_filter' into socket and bpf parts
+2ae59e57133  Derek  Some changes to filter
+b539a914006  Alexei Starovoitov  bpf: x86: add missing 'shift by register' instructions to x64 eBPF JIT
+a5abbadedf8  Daniel Borkmann  net: bpf: make eBPF interpreter images read-only
+a3816d28221  Alexei Starovoitov  net: filter: add "load 64-bit immediate" eBPF instruction
+8213bdd3df3  Alexei Starovoitov  net: filter: split filter.h and expose eBPF to user space
+c6f45e9fbf7  Daniel Borkmann  net: bpf: consolidate JIT binary allocator
+2b28eaadd61  Daniel Borkmann  net: bpf: arm: address randomize and write protect JIT code
+a9ed414619b  Daniel Borkmann  net: bpf: be friendly to kmemcheck
+1789bd0cb46  Daniel Borkmann  net: bpf: only build bpf_jit_binary_{alloc, free}() when jit selected
+d4cb06e0ae6  Alexei Starovoitov  sparc: bpf_jit: add SKF_AD_PKTTYPE support to JIT
+a9661c5f684  Alexei Starovoitov  net: bpf: fix compiler warnings in test_bpf
+12176b1994b  Daniel Borkmann  net: bpf: arm: make hole-faulting more robust
+0c8db619459  Alexei Starovoitov  bpf: introduce BPF syscall and maps
+980f32317ac  Alexei Starovoitov  bpf: add lookup/update/delete/iterate methods to BPF maps
+b43125f1702  Alexei Starovoitov  bpf: expand BPF syscall with program load/unload
+eef1f265d50  Alexei Starovoitov  bpf: handle pseudo BPF_CALL insn
+7e6e41198e0  Alexei Starovoitov  bpf: verifier (add docs)
+51eef1f2f0e  Russell King  ARM: enable bpf syscall
+ccdc448b835  Yaroslav Zviezda  REVERTME: bpf/seccomp
+4d1bb850d34  Alexei Starovoitov  bpf: verifier (add ability to receive verification log)
+c035d0696e3  Alexei Starovoitov  bpf: handle pseudo BPF_LD_IMM64 insn
+cea51d6d9f7  Alexei Starovoitov  bpf: verifier (add branch/goto checks)
+22fee94d0c8  Alexei Starovoitov  bpf: verifier (add verifier core)
+741fa02fb6f  Alexei Starovoitov  bpf: mini eBPF library, test stubs and verifier testsuite
+4da50355db9  Daniel Borkmann  net: packet: add randomized fanout scheduler
+4ada4878080  Daniel Borkmann  random32: add prandom_u32_max and convert open coded users
+d94daa18190  Daniel Borkmann  packet: introduce PACKET_QDISC_BYPASS socket option
+ba717407fed  Eric Dumazet  net: introduce SO_MAX_PACING_RATE
+911499e54d1  Eric Dumazet  tcp: add pacing_rate information into tcp_info
+7b9d060e597  Eric Dumazet  tcp: add tcpi_bytes_acked to tcp_info
+5e3fb5c7be6  Eric Dumazet  tcp: add tcpi_bytes_received to tcp_info
+f64aab78125  Marcelo Ricardo Leitner  tcp: add tcpi_segs_in and tcpi_segs_out to tcp_info
+471e720eab9  Eric Dumazet  tcp: fix a potential deadlock in tcp_get_info()
+d406435cd17  Alexei Starovoitov  bpf: add search pruning optimization to verifier
+6c0f150e8a7  Alexei Starovoitov  bpf: add tests to verifier testsuite
+7ff4ac6f13a  Alexei Starovoitov  net: bpf: fix bpf syscall dependence on anon_inodes
+a50d88d1383  Li RongQing  Documentation: replace __sk_run_filter with __bpf_prog_run
+2964e7530f5  Li RongQing  net: filter: fix the comments
+6e18b9a00a7  Alexei Starovoitov  net: filter: move common defines into bpf_common.h
+9aad7b5f2a2  Alexei Starovoitov  bpf: fix bug in eBPF verifier
+c9b0bf8ce03  Alexei Starovoitov  bpf: split eBPF out of NET
+8b0e131798d  Hannes Frederic Sowa  net: filter: constify detection of pkt_type_offset
+37e2c38c3b0  Sasha Levin  net: bpf: correctly handle errors in sk_attach_filter()
+3c0babf6af6  Alexei Starovoitov  bpf: reduce verifier memory consumption
+44f10535b98  Alexei Starovoitov  samples: bpf: add a verifier test and summary line
+b6e47145302  Alexei Starovoitov  test: bpf: add a testcase reduced from nmap
+ebfc115ba2c  Alexei Starovoitov  bpf: add 'flags' attribute to BPF_MAP_UPDATE_ELEM command
+6fd029bda12  Alexei Starovoitov  bpf: add hashtable type of eBPF maps
+7be1bd0f1a0  Alexei Starovoitov  bpf: add array type of eBPF maps
+cb40bbb444c  Alexei Starovoitov  bpf: fix BPF_MAP_LOOKUP_ELEM command return code
+603ff43753c  Alexei Starovoitov  bpf: add a testsuite for eBPF maps
+9eb1779bb33  Alexei Starovoitov  bpf: allow eBPF programs to use maps
+36170e0a830  Alexei Starovoitov  bpf: remove test map scaffolding and user proper types
+dcd72ff0f86  Alexei Starovoitov  bpf: fix arraymap NULL deref and missing overflow and zero size checks
+f9781381072  Alexei Starovoitov  bpf: verifier: add checks for BPF_ABS | BPF_IND instructions
+93115208e60  Alexei Starovoitov  net: sock: allow eBPF programs to be attached to sockets
+4c78fe56d08  Alexei Starovoitov  samples: bpf: example of stateful socket filtering
+315d7ed6d37  Alexei Starovoitov  samples: bpf: elf_bpf file loader
+5701be0695b  Alexei Starovoitov  samples: bpf: trivial eBPF program in C
+366ebc6f96a  Alexei Starovoitov  samples: bpf: large eBPF program in C
+317f1399960  Denis Kirjanov  test: bpf: expand DIV_KX to DIV_MOD_KX
+e611da67bdf  Alexei Starovoitov  net: sock: fix access via invalid file descriptor
+f1172954abd  Daniel Borkmann  net: cls_bpf: fix auto generation of per list handles
+fd1b2a904a8  Jamal Hadi Salim  net_sched: Fail if missing mandatory action operation methods
+7a13b14ca5e  Jamal Hadi Salim  net_sched: Default action lookup method for actions
+0ea77fe9704  Jamal Hadi Salim  net_sched: Provide default walker function for actions
+e3000e30fae  Yang Yingliang  net_sched: remove unnecessary parentheses while return
+5e2493f83ef  WANG Cong  net_sched: remove get_stats from tc_action_ops
+aa46a542faa  Eric Dumazet  pkt_sched: fq: Fair Queue packet scheduler
+7b0fad6c342  Yuchung Cheng  tcp: increase throughput when reordering is high
+fa2bd653db3  Eric Dumazet  pkt_sched: fq: prefetch() fix
+dc6c511da4b  Eric Dumazet  pkt_sched: fq: qdisc dismantle fixes
+96654e42f92  Eric Dumazet  pkt_sched: fq: rate limiting improvements
+a733ff1327a  stephen hemminger  qdisc: allow setting default queuing discipline
+eaa61fdda4f  stephen hemminger  qdisc: make args to qdisc_create_default const
+2a0e156eff2  WANG Cong  net_sched: act: use standard struct list_head
+736ed8b3df4  WANG Cong  net_sched: init struct tcf_hashinfo at register time
+a58a7a6f899  WANG Cong  net_sched: convert tcf_hashinfo to hlist and use spinlock
+f05ce57dc37  WANG Cong  net_sched: convert tc_action_ops to use struct list_head
+0afeec7ec58  Eric Dumazet  net_sched: fix regression in tc_action_ops
+94020e398dc  stephen hemminger  sched action: make local function static
+869a4475258  Jamal Hadi Salim  net_sched: Remove unnecessary checks for act->ops
+5145e208722  Jamal Hadi Salim  net_sched: act: action flushing missaccounting
+6d9c76eba22  WANG Cong  net_sched: act: move idx_gen into struct tcf_hashinfo
+32e5792b0fd  WANG Cong  net_sched: act: clean up notification functions
+bbaa1566cbb  WANG Cong  net_sched: act: remove struct tcf_act_hdr
+fb305d108bc  WANG Cong  net_sched: act: fetch hinfo from a->ops->hinfo
+658cb46ff87  WANG Cong  net_sched: act: export tcf_hash_search() instead of tcf_hash_lookup()
+a18be5bf855  WANG Cong  net_sched: act: hide struct tcf_common from API
+a0737c5010c  WANG Cong  net_sched: act: refactor cleanup ops
+c43a20ec949  WANG Cong  net_sched: act: move tcf_hashinfo_init() into tcf_register_action()
+a9c92ad1db3  WANG Cong  net_sched: act: refuse to remove bound action outside
+964bcd5bc75  WANG Cong  net_sched: act: clean up tca_action_flush()
+7da008df105  Jiri Pirko  tc: add BPF based action
+15d87aaa695  Daniel Borkmann  net: act_bpf: fix size mismatch on filter preparation
+d41406c8708  Alexei Starovoitov  bpf: rcu lock must not be held when calling copy_to_user()
+e1f39e513a8  Alexei Starovoitov  samples: bpf: relax test_maps check
+5fe58b2272e  Daniel Borkmann  ebpf: remove kernel test stubs
+b14b9ba896f  Daniel Borkmann  ebpf: constify various function pointer structs
+abb711ab37d  Daniel Borkmann  ebpf: export BPF_PSEUDO_MAP_FD to uapi
+a99b3b6e69c  Daniel Borkmann  ebpf: make internal bpf API independent of CONFIG_BPF_SYSCALL ifdefs
+c6650e818be  Daniel Borkmann  ebpf: remove CONFIG_BPF_SYSCALL ifdefs in socket filter code
+f16460248ce  Daniel Borkmann  ebpf: add sched_cls_type and map it to sk_filter's verifier ops
+6d645d9658b  Daniel Borkmann  ebpf: move read-only fields to bpf_prog and shrink bpf_prog_aux
+74667728e21  Eric Dumazet  net_sched: add 64bit rate estimators
+f0476f79ebf  Eric Dumazet  net_sched: htb: do not setup default rate estimators
+417fe54db84  Eric Dumazet  htb: reorder struct htb_class fields for performance
+b800a243c92  Eric Dumazet  htb: refactor struct htb_sched fields for performance
+efed215a743  Harry Mason  sch_htb: let skb->priority refer to non-leaf class
+783a28f8b3c  John Fastabend  net: rcu-ify tcf_proto
+514e21794f6  WANG Cong  net_sched: cls: refactor out struct tcf_ext_map
+2b18242e20a  WANG Cong  net_sched: add struct net pointer to tcf_proto_ops->dump
+a2016fb0fa6  Cong Wang  sched, cls: check if we could overwrite actions when changing a filter
+7a0dd295eaa  John Fastabend  net: sched: rcu'ify cls_bpf
+7ad24f9e84a  WANG Cong  net_sched: fix suspicious RCU usage in cls_bpf_classify()
+9da6c990100  John Fastabend  net: sched: cls_basic use RCU
+5142e1f6e77  John Fastabend  net: sched: cls_cgroup use RCU
+d8a7d9f4183  John Fastabend  net: sched: cls_flow use RCU
+da192d26b7c  Eric Dumazet  net: sched: use no more than one page in struct fw_head
+0bd573a4db4  John Fastabend  net: sched: fw use RCU
+0cb6b82eddd  John Fastabend  net: sched: RCU cls_route
+c833f4b1976  John Fastabend  net: sched: RCU cls_tcindex
+203624c3827  John Fastabend  net: sched: make cls_u32 per cpu
+36aeffbc207  John Fastabend  net: sched: make cls_u32 lockless
+e715e91eb52  John Fastabend  net: sched: rcu'ify cls_rsvp
+f26bffad48c  WANG Cong  net_sched: remove the first parameter from tcf_exts_destroy()
+d0107c770d9  John Fastabend  net: sched: do not use tcf_proto 'tp' argument from call_rcu
+a36350c5698  Jiri Pirko  net_sched: cls_bpf: remove unnecessary iteration and use passed arg
+fbab5a6e6bf  Jiri Pirko  net_sched: cls_bpf: remove faulty use of list_for_each_entry_rcu
+5f72c5c88ac  Jiri Pirko  net: sched: cls: remove unused op put from tcf_proto_ops
+8979b0126e5  Jiri Pirko  tc: cls_bpf: rename bpf_len to bpf_num_ops
+be800fbc25d  Daniel Borkmann  net: cls_bpf: fix size mismatch on filter preparation
+bb3d0da42de  Daniel Borkmann  cls_bpf: add initial eBPF support for programmable classifiers
+a160a9137c5  Cong Wang  net_sched: destroy proto tp when all filters are gone
+2d8470eff89  Daniel Borkmann  cls_bpf: do eBPF invocation under non-bh RCU lock variant for maps
+c6ad4259036  Daniel Borkmann  ebpf: bpf_map_*: fix linker error on avr32 and openrisc arch
+6b347f486f5  Daniel Borkmann  ebpf: verifier: check that call reg with ARG_ANYTHING is initialized
+e0f760e9ade  Takashi Iwai  net: ppp: Don't call bpf_prog_create() in ppp_lock
+3db0594308d  Rusty Russell  module_arch_freeing_init(): new hook for archs before module->module_init freed.
+dafcc32323f  Rusty Russell  module: remove mod arg from module_free, rename module_memfree().
+33cc8d6e9ed  Daniel Borkmann  filter: refactor common filter attach code into __sk_attach_prog
+df498a8232f  Daniel Borkmann  ebpf: move CONFIG_BPF_SYSCALL-only function declarations
+7a8261b26b0  Daniel Borkmann  ebpf: add prandom helper for packet sampling
+bc6bca5f4b8  Daniel Borkmann  ebpf: add helper for obtaining current processor id
+dc4bf703091  Alexei Starovoitov  bpf: allow extended BPF programs access skb fields
+08831334162  Alexei Starovoitov  samples: bpf: add skb->field examples and tests
+cde04bc0b1d  Alexei Starovoitov  bpf: allow BPF programs access 'protocol' and 'vlan_tci' fields
+c08a72f2695  Daniel Borkmann  act_bpf: allow non-default TC_ACT opcodes as BPF exec outcome
+1bc96a19eb2  Daniel Borkmann  ebpf, filter: do not convert skb->protocol to host endianess during runtime
+da899ef30ff  Daniel Borkmann  ebpf: add sched_act_type and map it to sk_filter's verifier ops
+81b5b7f0ac1  Daniel Borkmann  act_bpf: add initial eBPF support for actions
+2e4354292ed  Michal Sekletar  filter: introduce SKF_AD_VLAN_TPID BPF extension
+b74e2dea6d5  Daniel Borkmann  tools: bpf_asm: cleanup vlan extension related token
+de9c5bdbc30  Alexei Starovoitov  tc: bpf: generalize pedit action
+bbef932c9aa  Alexei Starovoitov  tracing: Add kprobe flag
+90c74c9f818  Alexei Starovoitov  tracing, perf: Implement BPF programs attached to kprobes
+440ed60329c  Alexei Starovoitov  tracing: Allow BPF programs to call bpf_ktime_get_ns()
+482047b9a43  Alexei Starovoitov  tracing: Allow BPF programs to call bpf_trace_printk()
+5f8d4c126cc  Alexei Starovoitov  samples/bpf: Add simple non-portable kprobe filter example
+e245dd8ccae  Alexei Starovoitov  samples/bpf: Add counting example for kfree_skb() function calls and the write() syscall
+b8f4bb32280  Alexei Starovoitov  samples/bpf: Add IO latency analysis (iosnoop/heatmap) tool
+f764f9f4253  Alexei Starovoitov  samples/bpf: Add kmem_alloc()/free() tracker tool
+f677d5c1839  Ingo Molnar  bpf: Fix the build on BPF_SYSCALL=y && !CONFIG_TRACING kernels, make it more configurable
+838a7c36602  Daniel Borkmann  ebpf: add skb->priority to offset map for usage in {cls, act}_bpf
+bb34149d229  Alexei Starovoitov  tc: bpf: add checksum helpers
+558ffe17ac7  Alexei Starovoitov  bpf: fix verifier memory corruption
+9f57038f49f  Alexei Starovoitov  bpf: fix bpf helpers to use skb->mac_header relative offsets
+5b57c39edb4  Alexei Starovoitov  bpf: fix two bugs in verification logic when accessing 'ctx' pointer
+59550a5b808  Alexei Starovoitov  bpf: fix 64-bit divide
+8869f9135f1  Daniel Borkmann  test_bpf: indicate whether bpf prog got jited in test suite
+6de9cffbdac  Nicolas Schichan  net: filter: add a callback to allow classic post-verifier transformations
+3bb4629647a  Daniel Borkmann  net: filter: add __GFP_NOWARN flag for larger kmem allocs
+89ccdd708b6  Nicolas Schichan  seccomp: simplify seccomp_prepare_filter and reuse bpf_prepare_filter
+f7d09e5bed1  Yaroslav Zviezda  REVERTMR: temp hacks
+1f7a8a4b06b  Daniel Borkmann  seccomp, filter: add and use bpf_prog_create_from_user from seccomp
+14294e2a49f  Nicolas Schichan  ARM: net fix emit_udiv() for BPF_ALU | BPF_DIV | BPF_K intruction.
+3dccbf2a0c2  Nicolas Schichan  ARM: net: delegate filter to kernel interpreter when imm_offset() return value can't fit into 12bits.
+21e558a168e  Xi Wang  test: bpf: extend "load 64-bit immediate" testcase
+6c2e61fea68  Brenden Blanco  samples/bpf: fix in-source build of samples with clang
+69a7f320968  Thomas Gleixner  timekeeping: Simplify arch_gettimeoffset()
+983348d6dd3  David Vrabel  timekeeping: Pass flags instead of multiple bools to  timekeeping_update()
+efa9acf1574  Jaroslav Zviezda  timekeeping: fix compilation after 89870ac
+fb3a10ffca5  Michael Holzheu  test_bpf: add 173 new testcases for eBPF
+895f68eba5f  Daniel Borkmann  test_bpf: add tests related to BPF_MAXINSNS
+61c01c70de6  Michael Holzheu  test_bpf: fix sparse warnings
+d4f4840136a  Alexei Starovoitov  bpf: allow bpf programs to tail-call other bpf programs
+6ae50b2b9f8  Alexei Starovoitov  samples/bpf: bpf_tail_call example for tracing
+9336aab4886  Alexei Starovoitov  samples/bpf: bpf_tail_call example for networking
+91da9c06dbc  Daniel Borkmann  net: sched: fix call_rcu() race on classifier module unloads
+f5d6e6038a0  Michael Holzheu  test_bpf: Add backward jump test case
+026bf665a16  Daniel Borkmann  test_bpf: add more eBPF jump torture cases
+e345002d611  Daniel Borkmann  tools: bpf_jit_disasm: fix segfault on disabled debugging log output
+d7334c98ef2  Alexei Starovoitov  perf: Fix race in BPF program unregister
+19b2a1b6250  Daniel Borkmann  test_bpf: add similarly conflicting jump test case only for classic
+92edd83eae1  Arnd Bergmann  ARM: 8380/1: bpf: fix NOMMU build
+d40241f70f1  Alexei Starovoitov  bpf: allow BPF programs access skb->skb_iif and skb->dev->ifindex fields
+9759d26feeb  Alexei Starovoitov  bpf: add missing rcu protection when releasing programs from prog_array
+f62c0673839  Daniel Borkmann  ebpf: allow bpf_ktime_get_ns_proto also for networking
+ae488182818  Daniel Borkmann  ebpf: misc core cleanup
+f9511a88d2c  Wang Nan  perf tools: Move linux/kernel.h to tools/include
+fabd3c5218a  Thomas Gleixner  timekeeping: Cache optimize struct timekeeper
+7a28a9c7ba1  Thomas Gleixner  clocksource: Get rid of cycle_last
+9b314794c58  Derek  Replace cycle_delta with delta
+a88d1020c07  Thomas Gleixner  timekeeping: Restructure the timekeeper some more
+9a8a8df680c  Thomas Gleixner  timekeeping: Create struct tk_read_base and use it in struct timekeeper
+c6279ea1cf0  Thomas Gleixner  timekeeping: Use tk_read_base as argument for timekeeping_get_ns()
+5c6a491fad5  Thomas Gleixner  seqcount: Provide raw_read_seqcount()
+9c47f54e5e3  Mathieu Desnoyers  seqcount: Add raw_write_seqcount_latch()
+009cbb7d849  Thomas Gleixner  timekeeping: Provide fast and NMI safe access to CLOCK_MONOTONIC
+2d5376dcc99  Derek  Fix incomplete cherry-pick of d28ede837
+7078d92aef7  Wang Nan  tools: Move tools/perf/util/include/linux/{list.h,poison.h} to tools/include
+c22f9ae7a21  Ingo Molnar  Documentation/features/core: Add feature description and arch support status file for 'BPF-JIT'
+aed4b2d9204  Ingo Molnar  Documentation/features: Explain kernel feature descriptions and add visualization script
+8bccc973660  Alexei Starovoitov  bpf: introduce bpf_clone_redirect() helper
+f1d41c3d160  Alexei Starovoitov  bpf: fix build due to missing tc_verd
+fd4a8097cbe  Alexei Starovoitov  bpf: make programs see skb->data == L2 for ingress and egress
+ab441d7abdd  Alexei Starovoitov  bpf: allow programs to write to certain skb fields
+a8fad3a89c4  Alexei Starovoitov  bpf: introduce current->pid, tgid, uid, gid, comm accessors
+8dbfaa0b527  Alexei Starovoitov  bpf: allow networking programs to use bpf_trace_printk() for debugging
+8c51939ef28  Alexei Starovoitov  bpf: let kprobe programs use bpf_get_smp_processor_id() helper
+f273c20b080  Alexei Starovoitov  bpf: disallow bpf tc programs access current->pid,uid
+8950037f576  Daniel Wagner  bpf: BPF based latency tracing
+3639a02c5b9  Xi Wang  test_bpf: extend tests for 32-bit endianness conversion
+865d328cb36  Daniel Borkmann  ebpf: remove self-assignment in interpreter's tail call
+4d24cdb4cdc  Alexei Starovoitov  tc: act_bpf: fix memory leak
+53ef159d797  Daniel Borkmann  ebpf: add helper to retrieve net_cls's classid cookie
+82028b58b26  Alexei Starovoitov  bpf: introduce bpf_skb_vlan_push/pop() helpers
+cba058eb58f  Jiri Pirko  net: move vlan pop/push functions into common code
+ab169a33f5d  Alexei Starovoitov  test_bpf: add bpf_skb_vlan_push/pop() tests
+29b06c1bb0d  Daniel Borkmann  sched: cls_bpf: fix panic on filter replace
+8f403058aac  Nicolas Schichan  ARM: net: handle negative offsets in BPF JIT.
+4d2d5af6db5  Nicolas Schichan  ARM: net: fix vlan access instructions in ARM JIT.
+7d80c0fa852  Alex Gartrell  ebpf: Allow dereferences of PTR_TO_STACK registers
+d53c9000c95  Nicolas Schichan  ARM: net: add support for BPF_ANC | SKF_AD_PKTTYPE in ARM JIT.
+f3f4a01f85b  Nicolas Schichan  ARM: net: add support for BPF_ANC | SKF_AD_PAY_OFFSET in ARM JIT.
+ea8b6ae821b  Nicolas Schichan  ARM: net: add support for BPF_ANC | SKF_AD_HATYPE in ARM JIT.
+3bd6493b1bd  Daniel Borkmann  act_bpf: fix memory leaks when replacing bpf programs
+b73760f5735  Daniel Borkmann  test_bpf: assign type to native eBPF test cases
+76c12ddabb6  Daniel Borkmann  bpf: provide helper that indicates eBPF was migrated
+e08f051e9db  Daniel Borkmann  bpf: also show process name/pid in bpf_jit_dump
+40e41e1eefb  Daniel Borkmann  net: sched: fix refcount imbalance in actions
+efe63deb8bc  Daniel Borkmann  bpf_jit_disasm: also support reading jit dump from file
+8c77ea9c583  Thomas Graf  dst: Metadata destinations
+53810570004  Thomas Graf  ip_tunnel: Make ovs_tunnel_info and ovs_key_ipv4_tunnel generic
+a313358e518  Alexei Starovoitov  bpf: add helpers to access tunnel metadata
+d722cd50057  Daniel Borkmann  ebpf: add skb->hash to offset map for usage in {cls, act}_bpf or filters
+a544407f6a7  Derek  Filter: change sk_buff hash to rxhash
+cccb7c62625  Daniel Borkmann  act_bpf: properly support late binding of bpf action to a classifier
+356437c230d  Wang Nan  tracing, perf: Implement BPF programs attached to uprobes
+b2bcd67e4fd  Nicolas Schichan  test_bpf: avoid oopsing the kernel when generate_test_data() fails.
+0726b64f0cf  Nicolas Schichan  test_bpf: allow tests to specify an skb fragment.
+7c3ec793807  Yaroslav Zviezda  fix mismerge
+4ce58fb17e5  Yaroslav Zviezda  Revert "packet: Do not call fanout_release from atomic contexts"
+238ba058fc9  Nicolas Schichan  test_bpf: test LD_ABS and LD_IND instructions on fragmented skbs.
+e26530c5a22  Nicolas Schichan  test_bpf: add module parameters to filter the tests to run.
+af5b3751d46  Nicolas Schichan  test_bpf: add more tests for LD_ABS and LD_IND.
+fcf30a90801  Nicolas Schichan  test_bpf: add tests checking that JIT/interpreter sets A and X to 0.
+12ef58d3faa  Kaixu Xia  perf: add the necessary core perf APIs when accessing events counters in eBPF programs
+6a21c42f6e6  Peter Zijlstra  perf: Remove type specific target pointers
+aeba2d7d649  Derek  Remove pmu count warning
+60b23003261  Wang Nan  bpf: Make the bpf_prog_array_map more generic
+72340e106c8  Kaixu Xia  bpf: Add new bpf map type to store the pointer to struct perf_event
+4fd068850b4  Kaixu Xia  bpf: Implement function bpf_perf_event_read() that get the selected hardware PMU conuter
+91f87c1e1ef  Kaixu Xia  samples/bpf: example of get selected PMU counter value
+9170c49b9cc  Kaixu Xia  bpf: fix build warnings and add function read_trace_pipe()
+742d91e35fd  Wei-Chun Chao  bpf: fix bpf_perf_event_read() loop upper bound
+770281e2773  Willem de Bruijn  packet: add classic BPF fanout mode
+9b36dab066c  Willem de Bruijn  selftests/net: test classic bpf fanout mode
+6be8f41f087  Willem de Bruijn  packet: add extended BPF fanout mode
+05e849be750  Willem de Bruijn  selftests/net: test extended BPF fanout mode
+624eb3715e0  David S. Miller  net: Export bpf_prog_create_from_user().
+1b46d548375  Alexei Starovoitov  net_sched: act_bpf: remove unnecessary copy
+fe6fd6eaca2  Alexei Starovoitov  bpf: fix bpf_skb_set_tunnel_key() helper
+2facdb8d758  Alexei Starovoitov  bpf: add support for %s specifier to bpf_trace_printk()
+2146b96e757  Alexei Starovoitov  lib: move strncpy_from_unsafe() into mm/maccess.c
+cb11a9b2a60  Daniel Borkmann  sock, diag: fix panic in sock_diag_put_filterinfo
+27b972a4232  He Kuang  perf tools: Copy linux/filter.h to tools/include
+b0b8503ee64  Daniel Borkmann  ebpf: fix fd refcount leaks related to maps in bpf syscall
+2f8026b9a41  Alexei Starovoitov  bpf: fix out of bounds access in verifier log
+9bc1b8a5437  Tycho Andersen  ebpf: emit correct src_reg for conditional jumps
+f704ee9162f  Daniel Borkmann  cls_bpf: introduce integrated actions
+89d66e18321  Alexei Starovoitov  bpf: add bpf_redirect() helper
+22868683c5e  Daniel Borkmann  sched, bpf: let stack handle !IFF_UP devs on bpf_clone_redirect
+5d28f19ac7e  Daniel Borkmann  cls_cgroup: factor out classid retrieval
+55ba074c216  Yaroslav Zviezda  REVERTME: bpf hacks 2
+a7245e0b41b  Daniel Borkmann  cls_bpf: also dump TCA_BPF_FLAGS
+1b56e76e80d  Daniel Borkmann  cls_bpf: make binding to classid optional
+30eceaf71bb  Daniel Borkmann  cls_bpf: further limit exec opcodes subset
+70483aa4c94  Andrzej Hajda  tools: bpf_jit_disasm: make get_last_jit_image return unsigned
+ff1ecb962bb  Daniel Borkmann  ebpf: migrate bpf_prog's flags to bitfield
+d69ccd2ed8e  Daniel Borkmann  sched, bpf: add helper for retrieving routing realms
+3651ac981a2  Daniel Borkmann  sched, bpf: make skb->priority writable
+b1bc686e7ca  Daniel Borkmann  bpf: fix panic in SO_GET_FILTER with native ebpf programs
+9dc98cb24bd  Daniel Borkmann  bpf, seccomp: prepare for upcoming criu support
+9517ce4d80e  Nicolas Schichan  ARM: net: make BPF_LD | BPF_IND instruction trigger r_X initialisation to 0.
+da334d372b7  Nicolas Schichan  ARM: net: support BPF_ALU | BPF_MOD instructions in the BPF JIT.
+e477ac5f485  Daniel Borkmann  ebpf: include perf_event only where really needed
+2f50563a732  Alexei Starovoitov  bpf: clear sender_cpu before xmit
+da050b237df  Daniel Borkmann  bpf, skb_do_redirect: clear sender_cpu before xmit
+136dd552624  Daniel Borkmann  bpf: split state from prandom_u32() and consolidate {c, e}BPF prngs
+94b88c5689b  Daniel Borkmann  random32: add prandom_seed_full_state helper
+11b2e7d339b  Hannes Frederic Sowa  net: move net_get_random_once to lib
+7101ceae41c  Hannes Frederic Sowa  once: make helper generic for calling functions once
+17d2eac4b62  Derek  Updates to random
+f554f832c4c  Derek  Add skb_sender_cpu_clear stub
+e17a898b8e7  Alexei Starovoitov  bpf: fix cb access in socket filter programs
+0f77c5c2a8f  Eric Dumazet  net: sched: shrink struct qdisc_skb_cb to 28 bytes
+265932f2a4e  Alexei Starovoitov  bpf: enable non-root eBPF programs
+3d18d249772  Alexei Starovoitov  bpf: charge user for creation of BPF maps and programs
+1912b299e00  Alexei Starovoitov  bpf: add unprivileged bpf tests
+edc90a5d522  Tom Herbert  bpf: Need to call bpf_prog_uncharge_memlock from bpf_prog_put
+79c7c200ac5  Alexei Starovoitov  bpf: introduce bpf_perf_event_output() helper
+187e0abfafe  Alexei Starovoitov  samples: bpf: add bpf_perf_event_output example
+ac8c8230ba9  Alexei Starovoitov  bpf: fix bpf_perf_event_read() helper
+4b64bb71fc8  Alexei Starovoitov  bpf: make tracing helpers gpl only
+df647869aca  Yang Shi  bpf: sample: define aarch64 specific registers
+6408243a0f6  Tycho Andersen  seccomp, ptrace: add support for dumping seccomp filters
+b3d6ef70262  Yang Shi  bpf: convert hashtab lock to raw lock
+92f33362e91  Daniel Borkmann  bpf: abstract anon_inode_getfd invocations
+5f256d0b74a  Daniel Borkmann  bpf: align and clean bpf_{map,prog}_get helpers
+ac93eef413f  Daniel Borkmann  bpf: consolidate bpf_prog_put{, _rcu} dismantle paths
+e49666cdfd5  Daniel Borkmann  bpf: add support for persistent maps/progs
+fdb9a8019a0  Derek  Fixup bpf inode
+c52ae19d9d8  Derek  Copy in netif_keep_dst
+bc1db7b242f  Yaroslav Zviezda  dcache: dedup d_{backing_}inode
+b287a036554  Daniel Borkmann  bpf: add sample usages for persistent maps/progs
+8c7cd573d81  Daniel Borkmann  bpf, verifier: annotate verbose printer with __printf
+55f79eeeb37  Yang Shi  bpf: add mod default A and X test cases
+7e452658f2e  Steven Rostedt  bpf_trace: Make dependent on PERF_EVENTS
+2b427d6c9fd  Yang Shi  bpf: samples: exclude asm/sysreg.h for arm64
+89d8481426a  Daniel Borkmann  bpf, arm: start flushing icache range from header
+3d41781c37f  Daniel Borkmann  bpf: fix clearing on persistent program array maps
+2c414b01b44  Daniel Borkmann  bpf, array: fix heap out-of-bounds access when updating elements
+550439637eb  Alexei Starovoitov  bpf: fix allocation warnings in bpf maps and integer overflow
+9beb6c02364  Rabin Vincent  net: filter: make JITs zero A for SKF_AD_ALU_XOR_X
+8b5fe8ae908  Rabin Vincent  ARM: net: bpf: fix zero right shift
+610c9860834  Derek  Revert "bpf: fix allocation warnings in bpf maps and integer overflow"
+22db8c4c804  Derek  Revert "bpf, array: fix heap out-of-bounds access when updating elements"
+9cf44d0b552  Derek  Revert "bpf: fix clearing on persistent program array maps"
+86b3e1891ab  Daniel Borkmann  bpf: add show_fdinfo handler for maps
+72158f6ddd2  Daniel Borkmann  bpf: fix clearing on persistent program array maps
+71308a87cea  Daniel Borkmann  bpf, array: fix heap out-of-bounds access when updating elements
+3a399118c49  Alexei Starovoitov  bpf: fix allocation warnings in bpf maps and integer overflow
+26115e20660  Daniel Borkmann  bpf, inode: allow for rename and link ops
+f1785fc37e4  Daniel Borkmann  bpf: move clearing of A/X into classic to eBPF migration prologue
+826c0e5d9b3  tom.leiming@gmail.com  bpf: hash: use atomic count
+10cf116531e  tom.leiming@gmail.com  bpf: hash: move select_bucket() out of htab's spinlock
+9298d7476b3  tom.leiming@gmail.com  bpf: hash: use per-bucket spinlock
+50c443757c2  Rabin Vincent  net: bpf: reject invalid shifts
+24e3230735c  Alexei Starovoitov  perf/bpf: Convert perf_event_array to use struct file
+1f1b1d01fef  Alexei Starovoitov  bpf: introduce BPF_MAP_TYPE_PERCPU_HASH map
+45618fcb952  Alexei Starovoitov  bpf: introduce BPF_MAP_TYPE_PERCPU_ARRAY map
+3c8e9ed3f7a  Alexei Starovoitov  bpf: add lookup/update support for per-cpu hash and array maps
+a04f7912d93  Daniel Borkmann  bpf: fix branch offset adjustment on backjumps after patching ctx expansion
+e5bc86ef0d6  Sasha Levin  bpf: grab rcu read lock for bpf_percpu_hash_update
+bf4feec90d4  Derek  Undo changes from __alloc_percpu_gfp to __alloc_percpu
+33d52bc76c7  Daniel Borkmann  bpf: add bpf_skb_load_bytes helper
+3c1addab194  Daniel Borkmann  bpf: fix misleading comment in bpf_convert_filter
+9ff6c94431d  Craig Gallek  soreuseport: define reuseport groups
+47e91acb248  Craig Gallek  soreuseport: fast reuseport UDP socket selection
+9f4089f37a5  Daniel Borkmann  tun, bpf: fix suspicious RCU usage in tun_{attach, detach}_filter
+ea5300d010f  Daniel Borkmann  bpf: try harder on clones when writing into skb
+a5bed6dbb1c  Daniel Borkmann  bpf: reject wrong sized filters earlier
+15f39716682  Craig Gallek  soreuseport: setsockopt SO_ATTACH_REUSEPORT_[CE]BPF
+2ecfe3cb95a  Daniel Borkmann  bpf: add skb_postpush_rcsum and fix dev_forward_skb occasions
+c5f2805a3f9  Daniel Borkmann  bpf: export helper function flags and reject invalid ones
+9a2fae889e0  Alexei Starovoitov  bpf: introduce BPF_MAP_TYPE_STACK_TRACE
+eddff21f32e  Daniel Borkmann  bpf: add new arg_type that allows for 0 sized stack buffer
+2e8d9edd377  Josh Poimboeuf  bpf: Mark __bpf_prog_run() stack frame as non-standard
+f41ae827c87  Alexei Starovoitov  bpf: prevent kprobe+bpf deadlocks
+26d435151aa  Alexei Starovoitov  bpf: introduce percpu_freelist
+9e7da9f65ac  Alexei Starovoitov  bpf: pre-allocate hash map elements
+930b7e6d65d  Alexei Starovoitov  bpf: check for reserved flag bits in array and stack maps
+10668e5bd85  Alexei Starovoitov  bpf: convert stackmap to pre-allocation
+a06c51dc9b3  Alexei Starovoitov  bpf: bpf_stackmap_copy depends on CONFIG_PERF_EVENTS
+a91f67d7ff2  Alexei Starovoitov  bpf: avoid copying junk bytes in bpf_get_current_comm()
+4106a379436  Daniel Borkmann  bpf: add missing map_flags to bpf_map_show_fdinfo
+cf0e5fdc304  Al Viro  bpf: reject invalid names right in ->lookup()
+f107832d2cc  Alexei Starovoitov  perf: remove unused __addr variable
+194ee3274fe  Oleg Nesterov  tracing/perf: Move the PERF_MAX_TRACE_SIZE check into perf_trace_buf_prepare()
+4edfc84278c  Peter Zijlstra (Intel)  perf: Avoid horrible stack usage
+6800c060203  Hannes Frederic Sowa  tun: use socket locks for sk_{attach,detatch}_filter
+c3f7092591c  Alexei Starovoitov  perf: generalize perf_callchain
+dcb6311943a  Alexei Starovoitov  perf: split perf_trace_buf_prepare into alloc and update parts
+ab8a51123ab  Alexei Starovoitov  perf, bpf: allow bpf programs attach to tracepoints
+3c45fba845c  Mathieu Desnoyers  tracepoint: Use struct pointer instead of name hash for reg/unreg tracepoints
+72aaba903f9  Derek  Remove pmu count check in bpf_trace
+3e32158ba72  Alexei Starovoitov  bpf: register BPF_PROG_TYPE_TRACEPOINT program type
+12f0e521b76  Alexei Starovoitov  bpf: support bpf_get_stackid() and bpf_perf_event_output() in tracepoint programs
+5563d8f5612  Derek  Remove static from perf_event_output
+12064c7664b  Alexei Starovoitov  bpf: sanitize bpf tracepoint access
+4d9fabf30a5  Daniel Borkmann  bpf, verifier: further improve search pruning
+9ef034ed3e3  Alexei Starovoitov  bpf: simplify verifier register state assignments
+8760a5d6bf3  Alexei Starovoitov  bpf/verifier: reject invalid LD_ABS | BPF_DW instruction
+30f0f6eceb7  Daniel Borkmann  bpf, verifier: add bpf_call_arg_meta for passing meta data
+c36d0184950  Daniel Borkmann  bpf, verifier: add ARG_PTR_TO_RAW_STACK type
+ae4166a1c44  Daniel Borkmann  bpf: add generic bpf_csum_diff helper
+e4612bffa2c  Daniel Borkmann  bpf: remove artificial bpf_skb_{load, store}_bytes buffer limitation
+bac53067b62  Daniel Borkmann  bpf: don't emit mov A,A on return
+54393f4380f  Daniel Borkmann  bpf: fix csum update in bpf_l4_csum_replace helper for udp
+359f418f30d  Derek  Copy in inet_proto_csum_replace_by_diff
+418982821d4  Daniel Borkmann  bpf: allow bpf_csum_diff to feed bpf_l3_csum_replace as well
+49bbb8468b8  Daniel Borkmann  bpf: add flags to bpf_skb_store_bytes for clearing hash
+67d36342354  Daniel Borkmann  bpf: make helper function protos static
+37b3229b992  Daniel Borkmann  bpf: make skb->tc_classid also readable
+20f428a8d9c  Daniel Borkmann  bpf, dst: add and use dst_tclassid helper
+f3b64ec9f47  Daniel Borkmann  bpf: support ipv6 for bpf_skb_{set,get}_tunnel_key
+1b80e2c60d9  Daniel Borkmann  bpf: fix csum setting for bpf_set_tunnel_key
+2f6863cc45a  Daniel Borkmann  bpf: allow to propagate df in bpf_skb_set_tunnel_key
+6bcac1294be  Daniel Borkmann  bpf: support for access to tunnel options
+29fd2414acb  Daniel Borkmann  bpf: support flow label for bpf_skb_{set, get}_tunnel_key
+272b79b7e56  Daniel Borkmann  ip_tunnels, bpf: define IP_TUNNEL_OPTS_MAX and use it
+69918796e48  Daniel Borkmann  bpf: make padding in bpf_tunnel_key explicit
+1e4082f6337  Daniel Borkmann  bpf: convert relevant helper args to ARG_PTR_TO_RAW_STACK
+705bd6cc817  Daniel Borkmann  bpf: add event output helper for notifications/sampling/logging
+0ea4291abe4  Jann Horn  bpf: fix double-fdput in replace_map_fd_with_map_ptr()
+2594abd50aa  Arnaldo Carvalho de Melo  perf core: Allow setting up max frame stack depth via sysctl
+9995c247a43  Alexei Starovoitov  bpf: fix refcnt overflow
+a548e3f7e01  Alexei Starovoitov  bpf: fix check_map_func_compatibility logic
+e40549c3f0c  Alexei Starovoitov  bpf: cleanup verifier code
+c2365c3932e  Alexei Starovoitov  bpf: direct packet access
+33dc34504f3  Alexei Starovoitov  bpf: improve verifier state equivalence
+6cf6dd233f9  Daniel Borkmann  bpf: minor cleanups in ebpf code
+43c56bbbe23  Daniel Borkmann  bpf: add bpf_patch_insn_single helper
+3c6d85efca5  Daniel Borkmann  bpf: prepare bpf_int_jit_compile/bpf_prog_select_runtime apis
+32815d4e5e0  Arnd Bergmann  bpf: avoid warning for wrong pointer cast
+ed5df7d07f2  Daniel Borkmann  bpf, trace: add BPF_F_CURRENT_CPU flag for bpf_perf_event_output
+393407b2cc0  Daniel Borkmann  bpf, trace: use READ_ONCE for retrieving file ptr
+d7fcaf3c406  Daniel Borkmann  bpf: move bpf_jit_enable declaration
+cf4395d4b07  Daniel Borkmann  bpf: add generic constant blinding for use in jits
+fb78b10d19f  Arnaldo Carvalho de Melo  perf core: Pass max stack as a perf_callchain_entry context
+4a26b0d294c  Daniel Borkmann  bpf: rather use get_random_int for randomizations
+46a73017a31  Eric W. Biederman  bpf: Use mount_nodev not mount_ns to mount the bpf filesystem
+ed0af843dc2  Alexei Starovoitov  bpf: support decreasing order in direct packet access
+f5d62286426  Alexei Starovoitov  bpf: teach verifier to recognize imm += ptr pattern
+af2607addd2  Daniel Borkmann  bpf, inode: disallow userns mounts
+8dae15f63df  Arnaldo Carvalho de Melo  perf core: Per event callchain limit
+29858bc7ac9  Alexei Starovoitov  bpf: fix matching of data/data_end in verifier
+0c2b247078e  Daniel Borkmann  bpf, maps: add release callback
+51607165825  Daniel Borkmann  bpf, maps: extend map_fd_get_ptr arguments
+98b36acc3cc  Daniel Borkmann  bpf, maps: flush own entries on perf map release
+6d03cd2f5c5  Daniel Borkmann  bpf: minor cleanups on fd maps and helpers
+3a6eab0c88b  Daniel Borkmann  bpf: don't use raw processor id in generic helper
+7f0937f87fb  Daniel Borkmann  bpf: generally move prog destruction to RCU deferral
+2be034dc5f4  Daniel Borkmann  bpf: refactor bpf_prog_get and type check into helper
+6364282ec23  Martin KaFai Lau  cgroup: bpf: Add BPF_MAP_TYPE_CGROUP_ARRAY
+5ad0b746884  Daniel Borkmann  bpf: add bpf_skb_change_proto helper
+3d935c01e49  Daniel Borkmann  bpf: add bpf_skb_change_type helper
+4be21208102  Martin KaFai Lau  cgroup: bpf: Add bpf_skb_in_cgroup_proto
+edd3a41f72a  Paul Gortmaker  bpf: make inode code explicitly non-modular
+9b209e90a67  Daniel Borkmann  bpf: avoid stack copy and use skb ctx for event output
+42b80e99313  Daniel Borkmann  bpf: bpf_event_entry_gen's alloc needs to be in atomic context
+587cae0faf6  Brenden Blanco  bpf: add bpf_prog_add api for bulk prog refcnt
+9e53e87ae6b  Daniel Borkmann  bpf: cleanup bpf_prog_run_{save,clear}_cb helpers
+b6d3c6c2451  Alexei Starovoitov  bpf: wire in data and data_end for cls_act_bpf
+ee218c86a1c  Brenden Blanco  bpf: add XDP prog type for early driver filter
+ad7d96c2871  Brenden Blanco  bpf: enable direct packet data write for xdp progs
+fd49c390dae  Jakub Kicinski  bpf: fix method of PTR_TO_PACKET reg id generation
+0d2a30861f6  Alexei Starovoitov  bpf: restore behavior of bpf_map_update_elem
+eb43640dda6  Daniel Borkmann  bpf: add bpf_get_hash_recalc helper
+4bfe148061a  Alexei Starovoitov  bpf: introduce bpf_get_current_task() helper
+aab48522d40  Andrew Morton  kernel/trace/bpf_trace.c: work around gcc-4.4.4 anon union initialization bug
+842192b12e2  Sargun Dhillon  bpf: Add bpf_probe_write_user BPF helper to be called in tracers
+7a4398cbfc5  Sargun Dhillon  bpf: Add bpf_current_task_under_cgroup helper
+66efc22a0d3  Daniel Borkmann  bpf: fix bpf_skb_in_cgroup helper naming
+f34e2dd302a  Alexei Starovoitov  bpf: allow helpers access the packet directly
+092aeb1ec55  Alexei Starovoitov  bpf: support 8-byte metafield access
+d6336cae715  Alexei Starovoitov  bpf: perf_event progs should only use preallocated maps
+4d3ae30006e  Daniel Borkmann  bpf: fix range propagation on direct packet access
+0190e742865  Daniel Borkmann  bpf: fix write helpers with regards to non-linear parts
+745c11aca1f  Daniel Borkmann  bpf: use skb_pkt_type_ok helper in bpf_skb_change_type
+61ab25a2d89  Derek  Copy in skb_postpush_rcsum
+6b52b5cffb5  Daniel Borkmann  bpf: add bpf_skb_change_tail helper
+a3e8f5a6733  Daniel Borkmann  bpf: enable event output helper also for xdp types
+40a1bc2a314  Daniel Borkmann  bpf: get rid of cgroup helper related ifdefs
+09308107a3a  Daniel Borkmann  bpf: minor cleanups in helpers
+17d28fcf394  Alexei Starovoitov  bpf: allow bpf_get_prandom_u32() to be used in tracing
+d7e18ff0d13  Alexei Starovoitov  bpf: introduce BPF_PROG_TYPE_PERF_EVENT program type
+b0d936078d4  Daniel Borkmann  bpf: add BPF_SIZEOF and BPF_FIELD_SIZEOF macros
+4220d6abe87  Daniel Borkmann  bpf, perf: split bpf_perf_event_output
+99b7fbc9778  Daniel Borkmann  bpf: add own ctx rewriter on ifindex for clsact progs
+961e78039fe  Arnaldo Carvalho de Melo  Updates to arm perf_event.c from b40ef3411408 upstream
+193ffa1ffc5  Josh Poimboeuf  objtool: Add STACK_FRAME_NON_STANDARD() macro
+45631d05906  Tejun Heo  cgroup: record ancestor IDs and reimplement cgroup_is_descendant() using it
+6f67bb5c004  Serge E. Hallyn  cgroup, kernfs: make mountinfo show properly scoped path for cgroup namespaces
+dfa7e6d6d62  Aditya Kali  kernfs: Add API to generate relative kernfs path
+d865cebe14c  Tejun Heo  UPSTREAM: kernfs: add kernfs_ops->open/release() callbacks
+f2621067d93  Johannes Weiner  BACKPORT: fs: kernfs: add poll file operation
+579e6697b60  Tejun Heo  kernfs: implement kernfs_walk_and_get()
+a52f797084b  Tejun Heo  cgroup: implement cgroup_get_from_path() and expose cgroup_put()
+546d84b542d  Jeff Layton  vfs: allow umount to handle mountpoints without revalidating them
+bb22fdec5e5  Eric W. Biederman   vfs: Don't copy mount bind mounts of /proc/<pid>/ns/mnt between  namespaces
+f5235a00c43  Eric W. Biederman  vfs: Lock in place mounts from more privileged users
+bea8e49d75e  Oleg Nesterov  cgroup: kill cgrp_ss_priv[CGROUP_CANFORK_COUNT] and friends
+36341e09c07  Tejun Heo  netprio_cgroup: limit the maximum css->id to USHRT_MAX
+ffd7d70967f  Daniel Mack  UPSTREAM: cgroup: add support for eBPF programs
+3e7b30661dc  Aditya Kali  sched: new clone flag CLONE_NEWCGROUP for cgroup namespace
+a4b2852013e  Andy Lutomirski  UPSTREAM: cgroup: Fix CGROUP_BPF config
+44d0f77ba9a  Arnd Bergmann  UPSTREAM: cgroup: move CONFIG_SOCK_CGROUP_DATA to init/Kconfig
+5caa5584c92  Serge Hallyn  kernfs_path_from_node_locked: don't overwrite nlen
+bd56a3deac5  Tejun Heo  kernfs: make kernfs_path*() behave in the style of strlcpy()
+1300ccd74ef  Eric W. Biederman  vfs: Pass data, ns, and ns->userns to mount_ns
+43afa58f8b0  Anay Wadhera  remove leftovers from 6ea07b4590d3174a53303
+d9b23cd90f5  Aditya Kali  kernfs: define kernfs_node_dentry
+4e8aceaf0e7  Al Viro  common object embedded into various struct ....ns
+459ffbad2c4  Seth Forshee  fs: Limit file caps to the user namespace of the super block
+05b5c605ad6  Al Viro  switch the rest of proc_ns_operations to working with &...->ns
+eb0a2efcab4  Al Viro  netns: switch ->get()/->put()/->install()/->inum() to working with &net->ns
+a1943ee880c  Al Viro  make mntns ->get()/->put()/->install()/->inum() work with &mnt_ns->ns
+9b3e9f3fd96  Al Viro  make proc_ns_operations work with struct ns_common * instead of void *
+3deee61f84b  Al Viro  new helpers: ns_alloc_inum/ns_free_inum
+93147d94b57  Al Viro  copy address of proc_ns_ops into ns_common
+74d11a534f1  Al Viro  bury struct proc_ns in fs/proc
+7498122ff3b  Al Viro  take the targets of /proc/*/ns/* symlinks to separate fs
+985ecd96c33  Tejun Heo  net: wrap sock->sk_cgrp_prioidx and ->sk_classid inside a struct
+4a63203551a  Tejun Heo  sock, cgroup: add sock->sk_cgroup
+4067ba3462d  Tejun Heo  net, cgroup: cgroup_sk_updat_lock was missing initializer
+f427e37398c  Rami Rosen  cgroup: fix a typo.
+e9962d6a45a  Tejun Heo  cgroup: demote subsystem init messages to KERN_DEBUG
+36bf256d195  Johannes Weiner  cgroup: provide cgroup_nov1= to disable controllers in v1 mounts
+82b30084b6a  Aditya Kali  cgroup: introduce cgroup namespaces
+63d129d27df  Aditya Kali  cgroup: cgroup namespace setns support
+3932dd102ef  Serge Hallyn  cgroup: mount cgroupns-root when inside non-init cgroupns
+9b7f15c9dee  Serge Hallyn  Add FS_USERNS_FLAG to cgroup fs
+09d381b31e5  Tejun Heo  cgroup: fix alloc_cgroup_ns() error handling in copy_cgroup_ns()
+65fa960407a  Tejun Heo  cgroup: fix error return value of cgroup_addrm_files()
+194a59fb202  Tejun Heo  Revert "cgroup: add cgroup_subsys->css_e_css_changed()"
+8132f6d4fa7  Tejun Heo  cgroup: s/child_subsys_mask/subtree_ss_mask/
+6d979d17591  Tejun Heo  cgroup: convert for_each_subsys_which() to do-while style
+9d38e366fa2  Tejun Heo  cgroup: use do_each_subsys_mask() where applicable
+ad97fa43678  Tejun Heo  cgroup: make cgroup subsystem masks u16
+72ed565b2b7  Tejun Heo  cgroup: s/cgrp_dfl_root_/cgrp_dfl_/
+c8a58df8d67  Tejun Heo  cgroup: make css_tryget_online_from_dir() also recognize cgroup2 fs
+90de953d1ad  Tejun Heo  cgroup: use ->subtree_control when testing no internal process rule
+e9571ed1012  Xiubo Li  cgroup: fix a mistake in warning message
+eeb2ff6792c  Tejun Heo  cgroup: fix and restructure error handling in copy_cgroup_ns()
+043ad04676a  Vladimir Davydov  cgroup: reset css on destruction
+7b64f88d1c1  Tejun Heo  cgroup: re-hash init_css_set after subsystems are initialized
+2406a1d126c  Tejun Heo  cgroup: suppress spurious de-populated events
+a4585b68590  Tejun Heo  cgroup: separate out interface file creation from css creation
+c13742605b4  Tejun Heo  cgroup: explicitly track whether a cgroup_subsys_state is visible to userland
+c4b8365e87a  Tejun Heo  cgroup: reorder operations in cgroup_mkdir()
+4f63aacd3f9  Tejun Heo  cgroup: factor out cgroup_create() out of cgroup_mkdir()
+e17f2dbf5a7  Tejun Heo  cgroup: introduce cgroup_control() and cgroup_ss_mask()
+f7b90079a26  Tejun Heo  cgroup: factor out cgroup_drain_offline() from cgroup_subtree_control_write()
+0a95cc1325b  Tejun Heo  cgroup: factor out cgroup_apply_control_disable() from cgroup_subtree_control_write()
+905468f61b7  Tejun Heo  cgroup: factor out cgroup_apply_control_enable() from cgroup_subtree_control_write()
+0e8621e0b76  Tejun Heo  cgroup: make cgroup_drain_offline() and cgroup_apply_control_{disable|enable}() recursive
+b7abe27e582  Tejun Heo  cgroup: introduce cgroup_{save|propagate|restore}_control()
+f6209cd105f  Tejun Heo  cgroup: factor out cgroup_{apply|finalize}_control() from cgroup_subtree_control_write()
+894e3196e3f  Tejun Heo  cgroup: combine cgroup_mutex locking and offline css draining
+bc3bf94716c  Tejun Heo  cgroup: use cgroup_apply_enable_control() in cgroup creation path
+6d52b274163  Tejun Heo  cgroup: reimplement rebind_subsystems() using cgroup_apply_control() and friends
+934777f2aa0  Tejun Heo  cgroup: make cgroup_calc_subtree_ss_mask() take @this_ss_mask
+6c6509fa10d  Tejun Heo  cgroup: allocate 2x cgrp_cset_links when setting up a new root
+632cb62c55d  Tejun Heo  cgroup: update css iteration in cgroup_update_dfl_csses()
+b0ae7e46077  Tejun Heo  cgroup: fix incorrect destination cgroup in cgroup_update_dfl_csses()
+475640b0ed6  Tejun Heo  cgroup: move migration destination verification out of cgroup_migrate_prepare_dst()
+0a211ffb5ad  Tejun Heo  cgroup: make cgroup[_taskset]_migrate() take cgroup_root instead of cgroup
+dd1d4210444  Tejun Heo  cgroup: use css_set->mg_dst_cgrp for the migration target cgroup
+cfd0401e15c  Tejun Heo  cgroup: implement cgroup_subsys->implicit_on_dfl
+15209b98803  Felipe Balbi  cgroup: fix compile warning
+0779af0bbac  Wenwei Tao  cgroup: remove redundant cleanup in css_create
+ff22bc19fea  Johannes Weiner  cgroup: fix idr leak for the first cgroup root
+ca28f280751  Tejun Heo  cgroup: allow NULL return from ss->css_alloc()
+9bd729a07a5  Martin KaFai Lau  cgroup: Add cgroup_get_from_fd
+e5f90e785ea  Daniel Borkmann  bpf: enforce recursion limit on redirects
+c743acb832f  Daniel Borkmann  bpf: also call skb_postpush_rcsum on xmit occasions
+93137f20972  Daniel Borkmann  bpf: fix checksum fixups on bpf_skb_store_bytes
+0e442db96ff  Daniel Borkmann  bpf: fix checksum for vlan push/pop helper
+9771fe5b96c  Daniel Borkmann  bpf: add BPF_CALL_x macros for declaring helpers
+7a5579303b4  Daniel Borkmann  bpf, verifier: enforce larger zero range for pkt on overloading stack buffs
+50cf0fdf951  Daniel Borkmann  bpf: direct packet write and access for helpers for clsact progs
+f758c196b91  Jakub Kicinski  bpf: don't (ab)use instructions to store state
+25a1e2f3865  Jakub Kicinski  bpf: expose internal verfier structures
+e8b7418d1aa  Jakub Kicinski  bpf: enable non-core use of the verfier
+36fb65b7b93  Jakub Kicinski  bpf: recognize 64bit immediate loads as consts
+72553ca25bc  Mickaël Salaün  bpf: Set register type according to is_valid_access()
+966248adc82  Shaohua Li  bpf: clean up put_cpu_var usage
+2022fddf95d  Josef Bacik  bpf: allow access into map value arrays
+9acc6a6af59  Daniel Borkmann  bpf: fix htab map destruction when extra reserve is in use
+32ca3b5c45f  Josef Bacik  bpf: fix range arithmetic for bpf map access
+0188d25193b  Josef Bacik  bpf: fix states equal logic for varlen access
+173be28b6ba  Thomas Graf  bpf: Detect identical PTR_TO_MAP_VALUE_OR_NULL registers
+753e400a2f8  Alexei Starovoitov  bpf: fix state equivalence
+cedc6c404e7  Daniel Borkmann  bpf: fix regression on verifier pruning wrt map lookups
+2b231cd8466  Daniel Borkmann  bpf: fix mark_reg_unknown_value for spilled regs on map value marking
+24822410c3d  Alexei Starovoitov  bpf: improve verifier packet range checks
+df1b8f66499  Yonghong Song  bpf: enhance verifier to understand stack pointer arithmetic
+3fe5762e1d6  Daniel Borkmann  bpf: don't let ldimm64 leak map addresses on unprivileged
+b4b4c8c14dc  Daniel Mack  UPSTREAM: bpf: add BPF_PROG_ATTACH and BPF_PROG_DETACH commands
+2240d28f5da  Willem de Bruijn  BACKPORT: UPSTREAM: bpf: pass sk to helper functions
+e60862267ea  Daniel Mack  UPSTREAM: bpf: add new prog type for cgroup socket filtering
+c8e30a1cd5f  Alexei Starovoitov  BACKPORT: bpf: introduce BPF_F_ALLOW_OVERRIDE flag
+48968c20bdf  Chenbo Feng  FROMLIST: [net-next,v2,1/2] bpf: Allow CGROUP_SKB eBPF program to access sk_buff
+e02201fa7e0  Chenbo Feng  FROMLIST: [net-next,v2,2/2] bpf: Remove the capability check for cgroup skb eBPF program
+5ac6f4607cb  Daniel Borkmann  FROMLIST: bpf: cgroup skb progs cannot access ld_abs/ind
+ef3cf31b85b  Daniel Borkmann  bpf: don't trigger OOM killer under pressure with map alloc
+cde148cc0b9  Daniel Borkmann  bpf: prevent leaking pointer via xadd on unpriviledged
+3ca5543ab5b  John Fastabend  bpf, verifier: add additional patterns to evaluate_reg_imm_alu
+e9ece925a5f  Daniel Borkmann  bpf: adjust verifier heuristics
+3338460e005  Daniel Borkmann  bpf, verifier: fix alu ops against map_value{, _adj} register types
+3c4b72bfb19  Daniel Borkmann  bpf: fix mixed signed/unsigned derived min/max value bounds
+d44555cb4cb  Edward Cree  bpf/verifier: fix min/max handling in BPF_SUB
+17c4b1c8122  Edward Cree  bpf/verifier: reject BPF_ALU64|BPF_END
+906e04932e4  Anay Wadhera  bpf: move bpf_map_show_fdinfo to match upstream location
+61a4377c93a  Chenbo Feng  BACKPORT: bpf: Add file mode configuration into bpf maps
+d679fd402b9  Eric Dumazet  bpf: fix lockdep splat
+e2014cf817c  Alexei Starovoitov  bpf: adjust insn_aux_data when patching insns
+c0a969e295f  Alexei Starovoitov  bpf: fix branch pruning logic
+1b83fc04690  Jann Horn  bpf: reject out-of-bounds stack pointer calculation
+97c5c30bef1  Jann Horn  bpf: fix incorrect sign extension in check_alu_op()
+8ea210c128a  Ben Hutchings  bpf/verifier: Fix states_equal() comparison of pointer and UNKNOWN
+7a69f9dab77  Alexei Starovoitov  bpf: move fixup_bpf_calls() function
+1aa43742a33  Alexei Starovoitov  bpf: refactor fixup_bpf_calls()
+fb5c68c149f  Alexei Starovoitov  bpf: prevent out-of-bounds speculation
+9eecf0b574f  Daniel Borkmann  bpf, array: fix overflow in max_entries and undefined behavior in index_mask
+5d830548cae  Alexei Starovoitov  bpf: fix bpf_tail_call() x64 JIT
+b0d839e5b90  Alexei Starovoitov  bpf: introduce BPF_JIT_ALWAYS_ON config
+a76853ee72e  Daniel Borkmann  bpf: arsh is not supported in 32 bit alu thus reject it
+fab2cfae14e  Eric Dumazet  bpf: fix divides by zero
+3a051c91fb7  Alexei Starovoitov  bpf: fix 32-bit divide by zero
+6c53d5fbaa2  Daniel Borkmann  bpf: reject stores into ctx via st and xadd
+99d52ea240b  Sami Tolvanen  bpf: fix function type for __bpf_prog_run
+21b5999a3d3  Daniel Borkmann  bpf: fix wrong exposure of map_flags into fdinfo for lpm
+0e7511f7944  Daniel Borkmann  bpf: fix mlock precharge on arraymaps
+f609bdc87d0  Eric Dumazet  bpf: add schedule points in percpu arrays management
+b942d9f4c57  Wang Nan  perf/core: Set event's default ::overflow_handler()
+78ca942ba4c  Alexei Starovoitov  perf, bpf: add perf events core support for BPF_PROG_TYPE_PERF_EVENT programs
+08bd49a02a1  Willem de Bruijn  UPSTREAM: netfilter: xt_bpf: support ebpf
+1cdf884e765  Shmulik Ladkani  UPSTREAM: netfilter: xt_bpf: Fix XT_BPF_MODE_FD_PINNED mode of 'xt_bpf_info_v1'
+0ab93157470  Jann Horn  UPSTREAM: netfilter: xt_bpf: add overflow checks
+89d8ba03cfc  Al Viro  BACKPORT: fix "netfilter: xt_bpf: Fix XT_BPF_MODE_FD_PINNED mode of 'xt_bpf_info_v1'"
+9f0be88453d  Chenbo Feng  bpf: skip unnecessary capability check
+226d98069b6  Teng Qin  bpf: map_get_next_key to return first key on NULL
+4de1d2800d0  Jakub Kicinski  bpf: fix references to free_bpf_prog_info() in comments
+d5c1a2aaaf3  Ben Hutchings  bpf/verifier: Add spi variable to check_stack_write()
+21e50b6cdf4  Ben Hutchings  bpf/verifier: Pass instruction index to check_mem_access() and check_xadd()
+9b762d0f77c  Alexei Starovoitov  bpf: Prevent memory disambiguation attack
+effda04ea2c  Alexei Starovoitov  bpf: check pending signals while verifying programs
+8fb3ff4a73a  Alexei Starovoitov  bpf: fix struct htab_elem layout
+68109324712  Alexei Starovoitov  bpf: convert htab map to hlist_nulls
+8de1775f7b6  Chenbo Feng  UPSTREAM: bpf: relax inode permission check for retrieving bpf program
+2d397feb2b2  Valdis Klētnieks  bpf: silence warning messages in core
+902884184c2  Daniel Borkmann  bpf: get rid of pure_initcall dependency to enable jits
+39e33c63d61  Daniel Borkmann  bpf: restrict access to core bpf sysctls
+90fe30d7268  Daniel Borkmann  bpf: add bpf_jit_limit knob to restrict unpriv allocations
+420213a4549  Alexei Starovoitov  BACKPORT: bpf: multi program support for cgroup+bpf
+8b77e547042  Yonghong Song  UPSTREAM: bpf: use the same condition in perf event set/free bpf handler
+40923fdb503  Alexei Starovoitov  perf, bpf: minimize the size of perf_trace_() tracepoint handler
+3e3b370355f  Yonghong Song  BACKPORT: bpf: permit multiple bpf attachments for a single perf event
+403ae782f53  Anay Wadhera  arm64: bpf_jit_comp: drop artifact
+ed1cfd71429  Daniel Borkmann  bpf: add helper to invalidate hash
+0d17a5623e8  Chenbo Feng  ANDROID: Fix missing uapi headers
+02e62d87679  Daniel Borkmann  bpf: Fix buggy rsh min/max bounds tracking
+9ecef7f9cb7  Daniel Borkmann  bpf: fix bpf_jit_limit knob for PAGE_SIZE >= 64K
+d5a2c8417f8  Alexander Lobakin  net, sysctl: Fix compiler warning when only cBPF is present
+b905be47d39  Arnd Bergmann  perf, bpf: fix conditional call to bpf_overflow_handler
+6efab869e6b  Chenbo Feng  FROMLIST: [net-next,v2,1/2] bpf: Allow CGROUP_SKB eBPF program to access sk_buff
+27e1ba19095  Daniel Borkmann  bpf, trace: add BPF_F_CURRENT_CPU flag for bpf_perf_event_read
+834c0699390  Daniel Borkmann  bpf, trace: fetch current cpu only once
+08adf0c5e83  Julia Lawall  bpf: Constify bpf_verifier_ops structure
+f60128c8761  Kees Cook  net/compat: Add missing sock updates for SCM_RIGHTS
+274a56676c1  Daniel Borkmann  bpf: use bpf_get_smp_processor_id_proto instead of raw one
+951d9063d89  Daniel Borkmann  bpf: use skb_to_full_sk helper in bpf_skb_under_cgroup
+6799cadf6f0  Eric Dumazet  UPSTREAM: bpf: restore skb->sk before pskb_trim() call
+d7879348037  Daniel Mack  UPSTREAM: net: filter: run cgroup eBPF ingress programs
+0bfdde05edb  Jesper Dangaard Brouer  bpf: Remove MTU check in __bpf_skb_max_len
+b2f35d5c979  Derek  Fix recursion limit
+009f5be25f3  Daniel Borkmann  bpf: add bpf_clone_redirect to bpf_helper_changes_pkt_data
+606846725b4  Maciej Żenczykowski  BACKPORT: net: dev_is_mac_header_xmit() true for ARPHRD_RAWIP
+0e44e37c2a0  Maciej Żenczykowski  FROMGIT: bpf: Do not change gso_size during bpf_skb_change_proto()
+475e7aa81d7  Craig Gallek  soreuseport: Prep for fast reuseport TCP socket selection
+38aa2212d71  Daniel Borkmann  bpf: reject wrong sized filters earlier
+3025470ad73  Bui Quang Minh  bpf: Check for integer overflow when using roundup_pow_of_two()
+ff65eb343f8  Sami Tolvanen  ANDROID: bpf: validate bpf_func when BPF_JIT is enabled with CFI
+20d6f5e0461  Thomas Gleixner  bpf: Remove recursion prevention from rcu free callback
+da56e07fc63  Daniel Borkmann  FROMLIST: bpf: cgroup skb progs cannot access ld_abs/ind
+82b002a872b  Daniel Borkmann  bpf: fix bpf_trace_printk on 32 bit archs
+dfd39b0394c  Jayant Chowdhary  bpf: Fix un-initialized variable in bpf_trace_printk
+e3ff006ead2  Joel Fernandes  BACKPORT: Add support for BPF_FUNC_probe_read_str
+b91fa0b3792  Eric Dumazet  net: constify sock_diag_check_cookie()
+c192aa84a83  Daniel Borkmann  perf, events: add non-linear data support for raw records
+7ed316c5e18  Eric Dumazet  net: add real socket cookies
+6916e2a22f3  Chenbo Feng  BACKPORT: UPSTREAM: Add a helper function to get socket cookie in eBPF
+cec394bf8b1  Chenbo Feng  BACKPORT: UPSTREAM: Add a eBPF helper function to retrieve socket uid
+f41d7dc9842  Chenbo Feng  FROMLIST: [net-next,v2,1/2] bpf: Allow CGROUP_SKB eBPF program to access sk_buff
+5db1d57c34e  Chenbo Feng  BACKPORT [FROMLIST] New getsockopt option to get socket cookie
+726b0f5f05b  Daniel Mack  net: ipv4, ipv6: run cgroup eBPF egress programs
+cd0336a90b5  Chenbo Feng  FROMLIST: ipv6: Initial skb->dev and skb->protocol in ip6_output
+fb1ea4770c8  Chenbo Feng  FROMLIST: bpf: Remove duplicate tcp_filter hook in ipv6
+4cf14794686  Eric W. Biederman  cgroupns: Fix the locking in copy_cgroup_ns
+a6fac9f772b  Eric W. Biederman  cgroupns: Only allow creation of hierarchies in the initial cgroup namespace
+3a6fe904444  Tejun Heo  cgroup: make cgroup_path() and friends behave in the style of strlcpy()
+3068cf01b2d  Johannes Weiner  cgroup: duplicate cgroup reference when cloning sockets
+52f485fe778  Andrey Vagin  kernel: add a helper to get an owning user namespace for a namespace
+e930d80c931  Tejun Heo  cgroup: fix invalid controller enable rejections with cgroup namespace
+3e81fa96a61  Tejun Heo  cgroup: fix error handling regressions in proc_cgroup_show() and cgroup_release_agent()
+5108db5b568  Tejun Heo  cgroup: don't online subsystems before cgroup_name/path() are operational
+140ea4afd4c  Eric W. Biederman  fs: Add user namespace member to struct super_block
+e6dcca7b9ca  Tejun Heo  BACKPORT: cgroup: misc changes
+58ae74143c4  Anay Wadhera  cgroup: replace out_idr_free with actual code
+9ac5dc3eb52  Cong Wang  cgroup: fix cgroup_sk_alloc() for sk_clone_lock()
+db34e6dfd8e  Daniel Borkmann  ktime: add ms_to_ktime() and ktime_add_ms() helpers
+0af1ebcf3fb  Yang Yingliang  cgroup: add missing skcd->no_refcnt check in cgroup_sk_clone()
+11d982b5abb  Shakeel Butt  cgroup: memcg: net: do not associate sock with unrelated cgroup
+e0f9b01c97e  Zefan Li  netprio_cgroup: Fix unlimited memory leak of v2 cgroups
+ff3db9fc6f6  Tejun Heo  UPSTREAM: cgroup add cftype->open/release() callbacks
+b2639b34020  Johannes Weiner  FROMLIST: kernel: cgroup: add poll file operation
+2a562de2d24  Daniel Bristot de Oliveira  cgroup: Disable IRQs while holding css_set_lock
+80582b015c4  Tejun Heo  cgroup: add tracepoints for basic operations
+36766db2432  Rom Lemarchand  cgroup: refactor allow_attach function into common code
+3f056da1902  Colin Cross  cgroup: Add generic cgroup subsystem permission checks
+0f9dc64b9b2  Anay Wadhera  Revert "cgroup: Disable IRQs while holding css_set_lock"
+1f0f2bf6093  Sargun Dhillon  cgroup: Add task_under_cgroup_hierarchy cgroup inline function to headers
+223b1aaa16f  Chenbo Feng  FROMLIST: Remove the redundant skb->dev initialization in ip6_fragment
+62629a13ec1  Derek  cgroup changes from 58761abdf3d30700
+9dbf205856b  Derek  Changes to cgroup from e7f13c458c563
+0a5b8dc2e2e  Yann Droneaud  perf: Introduce a flag to enable close-on-exec in perf_event_open()
+d04a661f919  Thomas Gleixner  timekeeping: Provide internal ktime_t based data
+ef0d5127457  Thomas Gleixner  timekeeping: Use ktime_t based data for ktime_get()
+29eba445db4  Yaroslav Zviezda  bpf: drop ktime hack
+cc3e8c0a0c9  Chenbo Feng  Missed additions from a4e86d997cb6c New getsockopt option to get socket cookie
+b5b02625645  Derek  Changes that should have been included in 33cf7c90fe2f97 net: add real socket cookies
+a8c9d99db00  Derek  Add ktime_get_mono_fast_ns to ktime header
+cfc4f1a56d7  Derek  Remove duplicate sk_mark from sock.h
+7501d0da132  Derek  Partial revert of 46cba759be9abc
+44ba60355cf  Derek  ci13xxx_udc: Remove trace code
+7f5b386585b  Derek  Include lockref.h in nsfs.c
+e4a4baed063  Derek  bpf_trace: Change trace_event_call to ftrace_event_call
+d79284873e9  Derek  Rearrange bpf_func_id enum to match upstream
+90ff82bbf97  Derek  Another trace_event_call to ftrace_event_call
+9d19bd6dd54  Yonghong Song  Changes that should have been included in bpf: permit multiple bpf attachments for a single perf event
+1bfe5d55104  WANG Cong  net: rename local_df to ignore_df
+2118711adf8  Derek  Rename sk parameter in BPF_CGROUP_RUN_PROG_INET_EGRESS macro to sock
+ec100245f71  Derek  Add strncpy_from_unsafe definition to uaccess.h
+be261671590  Shmulik Ladkani  net/sched: act_vlan: Push skb->data to mac_header prior calling skb_vlan_*() functions
+0de2760ec51  Jamal Hadi Salim  net: simplify and make pkt_type_ok() available for other users
+9097435051b  Tom Herbert  net: Add utility functions to clear rxhash
+1376a60d2e3  Jeff Vander Stoep  selinux: restrict kernel module loading
+f1d3818c701  Alex Yakavenka  security: Extend SELinux to support CAN sockets
+078dbaf5804  Stephen Smalley  selinux: Remove unused permission definitions
+d328adf0cb7  Stephen Smalley  selinux: update netlink socket classes
+7a8009684a8  Jeff Vander Stoep  ANDROID: selinux: modify RTM_GETLINK permission
+079627dba32  Bram Bonné  ANDROID: selinux: modify RTM_GETNEIGH{TBL}
+20f4a3054be  Derek  skbuff: rename make_writable to skb_ensure_writable and remove the static modifier
+c9aa3cf66a7  Derek  filter: Remove tunnel set and get code
+c943b70b9ac  Derek  Delete some functions that are introduced in bpf: Fix bpf_redirect to an ipip/ip6tnl dev
+824c9bad67d  Derek  filter: A few miscellaneous fixes
+497b0c02ded  Peter Zijlstra  perf: Fix arch_perf_out_copy_user default
+e9cc397a55e  Daniel Borkmann  bpf, events: fix offset in skb copy handler
+7c010d2c36e  Derek  trace_event_perf: Replace usage of NOKPROBE_SYMBOL with __kprobes annotation
+eab594b33f3  Derek  Remove a couple unused variables
+a815abd03e0  Ben Dooks  ARM: net: fix arm instruction endian-ness in bpf_jit_32.c
+89731b2c1f1  Nicolas Schichan  ARM: net: fix condition for load_order > 0 when translating load instructions.
+551fa806f9a  Derek  bpf syscall: Replace f_mode checks with checking for aio_read / write presence
+ca272fb6b17  Derek  Return 0 in bpf_map_show_fdinfo
+9f055916468  Chenbo Feng  BACKPORT: security: bpf: Add LSM hooks for bpf object related syscall
+86fbd297224  Chenbo Feng  UPSTREAM: selinux: bpf: Add selinux check for eBPF syscall operations
+18bff7a0c54  Chenbo Feng  UPSTREAM: selinux: bpf: Add addtional check for bpf object file receive
+e8bf8063eca  Greg Kroah-Hartman  bpf: Explicitly memset the bpf_attr structure
+9bab372a5ef  Daniel Borkmann  bpf: fix map not being uncharged during map creation failure
+cbf050bbd39  Tejun Heo  percpu_ref: implement percpu_ref_is_dying()
+b3c93eeb708  Will Deacon  ARM: 7928/1: kconfig: select HAVE_EFFICIENT_UNALIGNED_ACCESS for CPUv6+ && MMU
+7aeeace0bf8  Derek  Missed cgroup and kernfs changes
+788418856b1  Derek  nsfs: Remove duplicate always_delete_dentry
+3a85fd712cb  Derek  net dst.c: Fix some warnings
+abebd60aa22  Jason A. Donenfeld  random: always use batched entropy for get_random_u{32,64}
+601c17f0a6c  Yaroslav Zviezda  REVERTME: drop hacks from bpf_jit_32.c
+31088a8c06a  Shubham Bansal  arm: eBPF JIT compiler
+f3ff010f792  Yaroslav Zviezda  bpf: include linux/err.h in linux/bpf.h
+7feb2913473  Yaroslav Zviezda  security/bpf: fix hooks backport
+73b8d87a8a4  Yaroslav Zviezda  cgroup: dedup cgroup_on_dfl
+f59b68ee8d4  Yaroslav Zviezda  ipv4: replace residual local_df with ignore_df
+8ead9881086  Yaroslav Zviezda  cgroup: drop CANFORK_START
+57166181e52  Yaroslav Zviezda  net/sched: act_ipt: define TCA_ACT_XT
+6afa9eff0d1  Yaroslav Zviezda  net: misc fixes
+a0f11a3db22  Al Viro  allow build_open_flags() to return an error
+9f96f748125  Al Viro  drop bogus check in file_open_root()
+1d07d6e9135  Daniel Borkmann  bpf: allow for mount options to specify permissions
+f80abf5dd89  David Howells  bpf: Implement show_options
+d12f9b621e0  Quentin Monnet  bpf: comment why dots in filenames under BPF virtual FS are not allowed
+415ad895bdf  Daniel Borkmann  bpf: implement dummy fops for bpf objects
+ea6d785e786  Yaroslav Zviezda  Revert "nsfs: Remove duplicate always_delete_dentry"
+6cc604e5a8d  Yaroslav Zviezda  Revert "Include lockref.h in nsfs.c"
+00d3c72133f  Yaroslav Zviezda  Revert "take the targets of /proc/*/ns/* symlinks to separate fs"
+8d897a38b0c  Daniel Borkmann  bpf: Add kconfig knob for disabling unpriv bpf by default
+ae601a78c6d  Roman Gushchin  UPSTREAM: bpf: fix rcu annotations in compute_effective_progs()
+de19ac2707c  Lorenz Bauer  bpf: Prevent increasing bpf_jit_limit above max
+5472f3c9bec  Roman Gushchin  UPSTREAM: bpf: bpf_prog_array_alloc() should return a generic non-rcu pointer
+6d17c3f0610  Tatsuhiko Yasumatsu  bpf: Fix integer overflow in prealloc_elems_and_freelist()
+88643b50879  David Ahern  bpf: Add new cgroup attach type to enable sock modifications
+6e759253a3e  Eric Dumazet  bpf: Make sure mac_header was set before using it
+c3c24693e1c  Daniel Borkmann  bpf: fix overflow in prog accounting
+3a2abc4bb36  Daniel Borkmann  bpf: fix truncated jump targets on heavy expansions
+d1c023ab542  Yaroslav Zviezda  bpf/Kconfig: unbreak BPF_JIT_ALWAYS_ON
+e2703a44a91  Yaroslav Zviezda  cfq-iosched: unbreak
+4439fd3f14d  Yaroslav Zviezda  HACK: net: ipv4: avoid kernel panic in ip_queue_xmit/__sk_dst_check
+b3d4a64b5ad  Linus Torvalds  selinux: remove 'flags' parameter from inode_has_perm
+f8b9d804871  John Stultz  net: Explicitly initialize u64_stats_sync structures for  lockdep
+662f0bdbc37  WANG Cong  openvswitch: rename ->sync to ->syncp
+cdb3b57f386  Chris Metcalf  tile: handle 64-bit statistics in tilepro network driver
+d2c2054ac04  Eric W. Biederman  net: Replace u64_stats_fetch_begin_bh to  u64_stats_fetch_begin_irq
+4ae2d9997db  Daniel Borkmann  net: dev: move inline skb_needs_linearize helper to header
+9acc77e0440  Yaroslav Zviezda  arm64: align jump_label with arm32
+635f929762b  Yaroslav Zviezda  arm64: align perf_event with arm32
+3b2810f6dd0  Yaroslav Zviezda  fixup arch/arm64/kernel/ptrace.c
+95e29ee4296  Yaroslav Zviezda  fs: add d_inode helpers
+d642ffaba04  Yaroslav Zviezda  f2fs: dedup d_inode
+81eecd7d88f  Yaroslav Zviezda  add seq_show_option
+612c2de1f57  Yaroslav Zviezda  mm: drop 'static inline' from mem_cgroup_from_css
+be0696ccca8  Yaroslav Zviezda  moduleloader: comment broken printk()
+e418fbcd03e  Yaroslav Zviezda  sched: fixup HMP
+3c949e1a693  Yaroslav Zviezda  mdss: fix sysfs usage #2
+6970a7c0ba2  Yaroslav Zviezda  msm_dba: fix up include
+25869bf1b50  Yaroslav Zviezda  ftrace/bpf: fix build with !KPROBES

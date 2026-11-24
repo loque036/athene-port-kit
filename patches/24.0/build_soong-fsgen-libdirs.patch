@@ -1,0 +1,57 @@
+diff --git a/etc/prebuilt_etc.go b/etc/prebuilt_etc.go
+index 5681d93..1cb044a 100644
+--- a/etc/prebuilt_etc.go
++++ b/etc/prebuilt_etc.go
+@@ -93,6 +93,8 @@ func RegisterPrebuiltEtcBuildComponents(ctx android.RegistrationContext) {
+ 	ctx.RegisterModuleType("prebuilt_first_stage_ramdisk", PrebuiltFirstStageRamdiskFactory)
+ 	ctx.RegisterModuleType("prebuilt_any", PrebuiltAnyFactory)
+ 	ctx.RegisterModuleType("prebuilt_lib", PrebuiltLibFactory)
++	// local (athene 74/87)
++	ctx.RegisterModuleType("prebuilt_copyfiles_lib64", PrebuiltCopyFilesLib64Factory)
+ 	ctx.RegisterModuleType("prebuilt_addon_d", PrebuiltAddonDFactory)
+ 
+ 	ctx.RegisterModuleType("prebuilt_defaults", defaultsFactory)
+@@ -907,6 +909,17 @@ func PrebuiltLibFactory() android.Module {
+ 	return module
+ }
+ 
++// local (athene 74/87): PRODUCT_COPY_FILES blobs under lib64/ converted by fsgen. The renderscript
++// factory is MultilibBoth and maps lib/ to lib64/, so lib/ and lib64/ copies of one blob collided.
++func PrebuiltCopyFilesLib64Factory() android.Module {
++	module := &PrebuiltEtc{}
++	module.socInstallDirBase = "lib64"
++	InitPrebuiltEtcModule(module, "lib64")
++	android.InitAndroidArchModule(module, android.DeviceSupported, android.MultilibFirst)
++	android.InitDefaultableModule(module)
++	return module
++}
++
+ // prebuilt_gpu is for a prebuilt artifact in <partition>/gpu directory.
+ func PrebuiltGPUFactory() android.Module {
+ 	module := &PrebuiltEtc{}
+diff --git a/filesystem/filesystem.go b/filesystem/filesystem.go
+index 6c887a0..82755e4 100644
+--- a/filesystem/filesystem.go
++++ b/filesystem/filesystem.go
+@@ -1211,6 +1211,8 @@ func (f *filesystem) verifyGenericConfig(ctx android.ModuleContext) {
+ 		"build_flag_system",
+ 		// system_ext may have bootjars that are non-generic.
+ 		"dex_bootjars",
++		// local (athene 88): device IMS boot jar wraps the product-specific ims-ext-common
++		"ims-ext-common_system",
+ 		// microdroid_ramdisk is an android_filesystem included in the system image.
+ 		"microdroid_ramdisk",
+ 		// notice_xml_system collects information from the metadata for each product.
+diff --git a/fsgen/prebuilt_etc_modules_gen.go b/fsgen/prebuilt_etc_modules_gen.go
+index 6fb2658..7817703 100644
+--- a/fsgen/prebuilt_etc_modules_gen.go
++++ b/fsgen/prebuilt_etc_modules_gen.go
+@@ -223,7 +223,7 @@ var (
+ 		"fonts":               etc.PrebuiltFontFactory,
+ 		"framework":           etc.PrebuiltFrameworkFactory,
+ 		"lib":                 etc.PrebuiltLibFactory,
+-		"lib64":               etc.PrebuiltRenderScriptBitcodeFactory,
++		"lib64":               etc.PrebuiltCopyFilesLib64Factory, // local (athene 74/87)
+ 		"lib/rfsa":            etc.PrebuiltRFSAFactory,
+ 		"media":               etc.PrebuiltMediaFactory,
+ 		"odm":                 etc.PrebuiltOdmFactory,

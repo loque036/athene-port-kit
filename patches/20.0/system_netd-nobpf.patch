@@ -1,0 +1,14 @@
+diff --git a/server/main.cpp b/server/main.cpp
+index 0e81d4e..a64fbe5 100644
+--- a/server/main.cpp
++++ b/server/main.cpp
+@@ -134,7 +134,8 @@ int main() {
+ 
+     if (libnetd_updatable_init(cg2_path.c_str())) {
+         ALOGE("libnetd_updatable_init failed");
+-        exit(1);
++        // local (athene, 3.10 kernel): continue without eBPF instead of crash looping netd + zygote
++        gLog.error("continuing without libnetd_updatable (legacy kernel)");
+     }
+     gLog.info("libnetd_updatable_init success");
+ 

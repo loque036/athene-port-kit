@@ -1,0 +1,18 @@
+diff --git a/libprocessgroup/setup/cgroup_map_write.cpp b/libprocessgroup/setup/cgroup_map_write.cpp
+index 3831ef2..db55f4c 100644
+--- a/libprocessgroup/setup/cgroup_map_write.cpp
++++ b/libprocessgroup/setup/cgroup_map_write.cpp
+@@ -278,6 +278,13 @@ static bool SetupCgroup(const CgroupDescriptor& descriptor) {
+                 if (mount("none", controller->path(), "cgroup2", MS_NODEV | MS_NOEXEC | MS_NOSUID,
+                           nullptr) < 0) {
+                     PLOG(ERROR) << "Failed to mount cgroup v2";
++                    // local (athene, legacy kernel without cgroup2): fall back to a cgroup v1
++                    // cpuacct hierarchy at the same path (uid_X/pid_Y + cgroup.procs work the same)
++                    if (errno == ENODEV &&
++                        mount("none", controller->path(), "cgroup",
++                              MS_NODEV | MS_NOEXEC | MS_NOSUID, "cpuacct") == 0) {
++                        LOG(WARNING) << "mounted cgroup v1 cpuacct at " << controller->path();
++                    }
+                 }
+             }
+ 

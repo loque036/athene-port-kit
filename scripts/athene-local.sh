@@ -1,0 +1,15 @@
+#!/bin/bash
+PV=19.1; [[ -f .repo/.is-20.0 ]] && PV=20.0; [[ -f .repo/.is-21.0 ]] && PV=21.0; [[ -f .repo/.is-22.2 ]] && PV=22.2 ; [[ -f .repo/.is-23.2 ]] && PV=23.2 ; [[ -f .repo/.is-24.0 ]] && PV=24.0
+# Local fixes on top of Moto-G4-Plus-CAF lineage-18.1/19.1 (idempotent). Run from /src.
+set -e
+# recovery.img was 17410048 > 17408000: 18.1+ ignores LZMA_RAMDISK_TARGETS, ramdisk was gzip.
+# -> XZ-compress ramdisks, and enable XZ initramfs support in the kernel.
+B=device/motorola/athene/BoardConfig.mk
+grep -q "^# local: xz ramdisk" $B || cat >> $B <<'M'
+
+# local: xz ramdisk (recovery.img size limit), see /build/jobs/athene-local.sh
+BOARD_RAMDISK_USE_XZ := true
+TARGET_KERNEL_ADDITIONAL_CONFIG := athene_local.config
+M
+KC=kernel/motorola/athene/arch/arm64/configs
+{ printf 'CONFIG_RD_XZ=y\nCONFIG_XZ_DEC=y\n'; cat /jobs/overlay/athene_bpf.config; [[ -f /jobs/overlay/athene_debug.config ]] && cat /jobs/overlay/athene_debug.config; true; } > $KC/athene_local.config

@@ -1,0 +1,96 @@
+From d09172bf51fa25cf9f11cb2338938dc696bbfe97 Mon Sep 17 00:00:00 2001
+From: local <local@localhost>
+Date: Thu, 12 Nov 2026 22:53:52 +0000
+Subject: [PATCH 8/9] local: add minimal renameat2 syscall (arm64 276, compat
+ 382)
+
+Android 14 arm64 bionic implements rename()/renameat() on top of
+renameat2, which this 3.10 kernel lacks (ENOSYS). That breaks every
+rename from 64-bit userspace, e.g. derive_classpath can not publish
+/data/system/environ/classpath, so BOOTCLASSPATH stays empty and
+zygote aborts.
+
+Only flags == 0 is supported and is forwarded to sys_renameat();
+RENAME_NOREPLACE/EXCHANGE/WHITEOUT return -EINVAL.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ arch/arm64/include/asm/unistd32.h |  4 ++--
+ fs/namei.c                        | 12 ++++++++++++
+ include/linux/syscalls.h          |  3 +++
+ include/uapi/asm-generic/unistd.h |  7 +++----
+ 4 files changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/arch/arm64/include/asm/unistd32.h b/arch/arm64/include/asm/unistd32.h
+index e808ad1682c..18f2ae9f08e 100644
+--- a/arch/arm64/include/asm/unistd32.h
++++ b/arch/arm64/include/asm/unistd32.h
+@@ -785,8 +785,8 @@ __SYSCALL(__NR_finit_module, sys_finit_module)
+ __SYSCALL(__NR_sys_sched_setattr, sys_sched_setattr)
+ #define __NR_sys_sched_getattr 381
+ __SYSCALL(__NR_sys_sched_getattr, sys_sched_getattr)
+-/* #define __NR_renameat2 382 */
+-__SYSCALL(382, sys_ni_syscall)
++#define __NR_renameat2 382
++__SYSCALL(__NR_renameat2, sys_renameat2)
+ #define __NR_seccomp 383
+ __SYSCALL(__NR_seccomp, sys_seccomp)
+ #define __NR_getrandom 384
+diff --git a/fs/namei.c b/fs/namei.c
+index b9fba49fcf4..732e1672730 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -4303,6 +4303,18 @@ SYSCALL_DEFINE2(rename, const char __user *, oldname, const char __user *, newna
+ 	return sys_renameat(AT_FDCWD, oldname, AT_FDCWD, newname);
+ }
+ 
++/*
++ * local (athene): minimal renameat2 for Android 14+ bionic, whose arm64 rename()/renameat()
++ * call renameat2. Only flags == 0 is supported (RENAME_NOREPLACE/EXCHANGE/WHITEOUT -> EINVAL).
++ */
++SYSCALL_DEFINE5(renameat2, int, olddfd, const char __user *, oldname,
++		int, newdfd, const char __user *, newname, unsigned int, flags)
++{
++	if (flags)
++		return -EINVAL;
++	return sys_renameat(olddfd, oldname, newdfd, newname);
++}
++
+ int vfs_readlink(struct dentry *dentry, char __user *buffer, int buflen, const char *link)
+ {
+ 	int len;
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 78e53cc836d..0632c149e77 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -757,6 +757,9 @@ asmlinkage long sys_symlinkat(const char __user * oldname,
+ 			      int newdfd, const char __user * newname);
+ asmlinkage long sys_linkat(int olddfd, const char __user *oldname,
+ 			   int newdfd, const char __user *newname, int flags);
++asmlinkage long sys_renameat2(int olddfd, const char __user *oldname,
++			      int newdfd, const char __user *newname,
++			      unsigned int flags);
+ asmlinkage long sys_renameat(int olddfd, const char __user * oldname,
+ 			     int newdfd, const char __user * newname);
+ asmlinkage long sys_futimesat(int dfd, const char __user *filename,
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index c23d18a3392..adcb9a07806 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -697,10 +697,9 @@ __SYSCALL(__NR_finit_module, sys_finit_module)
+ __SYSCALL(__NR_sched_setattr, sys_sched_setattr)
+ #define __NR_sched_getattr 275
+ __SYSCALL(__NR_sched_getattr, sys_sched_getattr)
+-/* Backporting seccomp, stub renameat2
+- * #define __NR_renameat2 276
+- * __SYSCALL(__NR_renameat2, sys_renameat2)
+- */
++/* local (athene): minimal renameat2 (flags == 0 only) - A14 arm64 bionic implements rename() with it */
++#define __NR_renameat2 276
++__SYSCALL(__NR_renameat2, sys_renameat2)
+ 
+ #define __NR_seccomp 277
+ __SYSCALL(__NR_seccomp, sys_seccomp)
+-- 
+2.43.0
+

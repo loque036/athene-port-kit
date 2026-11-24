@@ -1,0 +1,26 @@
+diff --git a/bpfloader/BpfLoader.cpp b/bpfloader/BpfLoader.cpp
+index 7a68894..6d812ef 100644
+--- a/bpfloader/BpfLoader.cpp
++++ b/bpfloader/BpfLoader.cpp
+@@ -47,6 +47,7 @@
+ #include <netdutils/Misc.h>
+ #include <netdutils/Slice.h>
+ #include "bpf/BpfUtils.h"
++#include <sys/syscall.h>
+ 
+ using android::base::EndsWith;
+ using std::string;
+@@ -112,6 +113,13 @@ void createSysFsBpfSubDir(const char* const prefix) {
+ }
+ 
+ int main() {
++    // local (athene, 3.10 kernel without eBPF): if the bpf() syscall does not exist,
++    // skip loading and report success so init does not reboot and netd does not block.
++    if (syscall(__NR_bpf, -1, nullptr, 0) < 0 && errno == ENOSYS) {
++        ALOGW("bpf() syscall not supported by kernel: skipping BPF program loading");
++        android::base::SetProperty("bpf.progs_loaded", "1");
++        return 0;
++    }
+     // Load all ELF objects, create programs and maps, and pin them
+     for (const auto location : locations) {
+         createSysFsBpfSubDir(location.prefix);

@@ -1,0 +1,78 @@
+From 54905d43c24138fcd42abe0208de253833e621c0 Mon Sep 17 00:00:00 2001
+From: local <local@localhost>
+Date: Wed, 11 Nov 2026 22:34:08 +0000
+Subject: [PATCH 7/9] local: wire up bpf() syscall (arm64 280, compat 386) and
+ compat memfd_create (385)
+
+The eBPF backport compiled kernel/bpf but never added the syscall table
+entries: asm-generic/unistd.h stopped at memfd_create (279) with
+__NR_syscalls 280, so bpf() returned ENOSYS and Android 13 bpfloader /
+netd / iptables xt_bpf could not work. Also add the missing compat
+memfd_create and bpf entries and the sys_bpf prototype.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ arch/arm64/include/asm/unistd.h   | 2 +-
+ arch/arm64/include/asm/unistd32.h | 4 ++++
+ include/linux/syscalls.h          | 2 ++
+ include/uapi/asm-generic/unistd.h | 4 +++-
+ 4 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/include/asm/unistd.h b/arch/arm64/include/asm/unistd.h
+index 09d927b3109..b780c6c76ee 100644
+--- a/arch/arm64/include/asm/unistd.h
++++ b/arch/arm64/include/asm/unistd.h
+@@ -44,7 +44,7 @@
+ #define __ARM_NR_compat_cacheflush	(__ARM_NR_COMPAT_BASE+2)
+ #define __ARM_NR_compat_set_tls		(__ARM_NR_COMPAT_BASE+5)
+ 
+-#define __NR_compat_syscalls		385
++#define __NR_compat_syscalls		387
+ #endif
+ 
+ #define __ARCH_WANT_SYS_CLONE
+diff --git a/arch/arm64/include/asm/unistd32.h b/arch/arm64/include/asm/unistd32.h
+index 863865c3e33..e808ad1682c 100644
+--- a/arch/arm64/include/asm/unistd32.h
++++ b/arch/arm64/include/asm/unistd32.h
+@@ -791,3 +791,7 @@ __SYSCALL(382, sys_ni_syscall)
+ __SYSCALL(__NR_seccomp, sys_seccomp)
+ #define __NR_getrandom 384
+ __SYSCALL(__NR_getrandom, sys_getrandom)
++#define __NR_memfd_create 385
++__SYSCALL(__NR_memfd_create, sys_memfd_create)
++#define __NR_bpf 386
++__SYSCALL(__NR_bpf, sys_bpf)
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 55c8c64fe99..78e53cc836d 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -807,6 +807,8 @@ asmlinkage long sys_timerfd_gettime(int ufd, struct itimerspec __user *otmr);
+ asmlinkage long sys_eventfd(unsigned int count);
+ asmlinkage long sys_eventfd2(unsigned int count, int flags);
+ asmlinkage long sys_memfd_create(const char __user *uname_ptr, unsigned int flags);
++union bpf_attr;
++asmlinkage long sys_bpf(int cmd, union bpf_attr __user *attr, unsigned int size);
+ asmlinkage long sys_fallocate(int fd, int mode, loff_t offset, loff_t len);
+ asmlinkage long sys_old_readdir(unsigned int, struct old_linux_dirent __user *, unsigned int);
+ asmlinkage long sys_pselect6(int, fd_set __user *, fd_set __user *,
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index 42b8763a596..c23d18a3392 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -708,9 +708,11 @@ __SYSCALL(__NR_seccomp, sys_seccomp)
+ __SYSCALL(__NR_getrandom, sys_getrandom)
+ #define __NR_memfd_create 279
+ __SYSCALL(__NR_memfd_create, sys_memfd_create)
++#define __NR_bpf 280
++__SYSCALL(__NR_bpf, sys_bpf)
+ 
+ #undef __NR_syscalls
+-#define __NR_syscalls 280
++#define __NR_syscalls 281
+ 
+ /*
+  * All syscalls below here should go away really,
+-- 
+2.43.0
+

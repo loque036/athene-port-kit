@@ -1,0 +1,17 @@
+diff --git a/fs_mgr_format.cpp b/fs_mgr_format.cpp
+index ae7821f..2a9c89b 100644
+--- a/fs_mgr_format.cpp
++++ b/fs_mgr_format.cpp
+@@ -142,6 +142,12 @@ static int format_f2fs(const std::string& fs_blkdev, uint64_t dev_sz, bool needs
+     std::string block_size = std::to_string(getpagesize());
+ 
+     std::vector<const char*> args = {"/system/bin/make_f2fs", "-g", "android"};
++    // local (athene): the 3.10 f2fs driver only knows the encrypt feature; newer on-disk
++    // features (extra_attr, quota, verity, ...) crash it -> plain f2fs when requested
++    if (android::base::GetBoolProperty("ro.fs_mgr.f2fs_legacy", false)) {
++        args = {"/system/bin/make_f2fs"};
++        needs_projid = needs_casefold = fs_compress = false;
++    }
+     if (needs_projid) {
+         args.push_back("-O");
+         args.push_back("project_quota,extra_attr");

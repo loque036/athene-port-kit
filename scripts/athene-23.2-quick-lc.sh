@@ -1,0 +1,12 @@
+#!/bin/bash
+# Quick target: rebuild precompiled_sepolicy only (fix 98/99 test). Runs inside rom-build:athene.
+set -eo pipefail
+export PATH=/opt/py2:$PATH
+cd /src
+bash /jobs/athene-local.sh
+source build/envsetup.sh
+source vendor/lineage/vars/aosp_target_release
+lunch lineage_athene-$aosp_target_release-userdebug
+export OVERRIDE_PRODUCT_COMPRESSED_APEX=false
+m -j4 linkerconfig
+cd out/target/product/athene; ls -la --time-style=+%H:%M system/bin/linkerconfig

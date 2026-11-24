@@ -1,0 +1,14 @@
+diff --git a/audio/common/all-versions/default/service/service.cpp b/audio/common/all-versions/default/service/service.cpp
+index 1557a950..69352019 100644
+--- a/audio/common/all-versions/default/service/service.cpp
++++ b/audio/common/all-versions/default/service/service.cpp
+@@ -80,7 +80,8 @@ int main(int /* argc */, char* /* argv */ []) {
+         ::android::ProcessState::self()->startThreadPool();
+     }
+ 
+-    ABinderProcess_setThreadPoolMaxThreadCount(1);
++    // local (athene): A13+ libbinder aborts when a started threadpool is shrunk (same ProcessState as
++    // vndbinder above) -> keep the default size
+     ABinderProcess_startThreadPool();
+ 
+     const int32_t defaultValue = -1;

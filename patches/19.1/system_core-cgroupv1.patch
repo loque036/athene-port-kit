@@ -1,0 +1,19 @@
+diff --git a/libprocessgroup/setup/cgroup_map_write.cpp b/libprocessgroup/setup/cgroup_map_write.cpp
+index 3121d24..5a1ec06 100644
+--- a/libprocessgroup/setup/cgroup_map_write.cpp
++++ b/libprocessgroup/setup/cgroup_map_write.cpp
+@@ -265,6 +265,14 @@ static bool SetupCgroup(const CgroupDescriptor& descriptor) {
+ 
+             result = mount("none", controller->path(), "cgroup2", MS_NODEV | MS_NOEXEC | MS_NOSUID,
+                            nullptr);
++            // local (athene, 3.10 kernel without cgroup2): fall back to a cgroup v1 cpuacct
++            // hierarchy at the same path; uid_X/pid_Y + cgroup.procs work the same (A11 layout).
++            if (result < 0 && errno == ENODEV) {
++                LOG(WARNING) << "cgroup2 not supported by kernel, mounting cgroup v1 cpuacct at "
++                             << controller->path();
++                result = mount("none", controller->path(), "cgroup",
++                               MS_NODEV | MS_NOEXEC | MS_NOSUID, "cpuacct");
++            }
+ 
+             // selinux permissions change after mounting, so it's ok to change mode and owner now
+             if (!ChangeDirModeAndOwner(controller->path(), descriptor.mode(), descriptor.uid(),

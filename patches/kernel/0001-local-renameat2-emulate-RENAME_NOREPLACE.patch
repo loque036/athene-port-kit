@@ -1,0 +1,60 @@
+From bbae16b9fcab82dfb14142937a12e9ccdb280fd3 Mon Sep 17 00:00:00 2001
+From: local <local@localhost>
+Date: Fri, 13 Nov 2026 11:22:25 +0000
+Subject: [PATCH] local: renameat2: emulate RENAME_NOREPLACE
+
+Android 14 netbpfload pins every map/prog under a selinux-labelled
+directory and moves it into place with renameat2(..., RENAME_NOREPLACE).
+The minimal renameat2 rejected all flags with EINVAL, so whole objects
+(netd.o) failed to create their maps and system_server aborted on the
+missing netd configuration map.
+
+Emulate RENAME_NOREPLACE by looking up the target first (-EEXIST if it
+exists). Not atomic against a concurrent creator, which is fine for the
+callers on this device. RENAME_EXCHANGE/WHITEOUT still return -EINVAL.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ fs/namei.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/fs/namei.c b/fs/namei.c
+index 732e1672730..a8759f6c795 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -4305,13 +4305,30 @@ SYSCALL_DEFINE2(rename, const char __user *, oldname, const char __user *, newna
+ 
+ /*
+  * local (athene): minimal renameat2 for Android 14+ bionic, whose arm64 rename()/renameat()
+- * call renameat2. Only flags == 0 is supported (RENAME_NOREPLACE/EXCHANGE/WHITEOUT -> EINVAL).
++ * call renameat2, and for netbpfload which pins with RENAME_NOREPLACE.
++ * flags == 0 -> sys_renameat(); RENAME_NOREPLACE is emulated with a lookup of the target first
++ * (not atomic against a concurrent creator - acceptable for this backport);
++ * RENAME_EXCHANGE / RENAME_WHITEOUT -> EINVAL.
+  */
++#ifndef RENAME_NOREPLACE
++#define RENAME_NOREPLACE	(1 << 0)
++#endif
+ SYSCALL_DEFINE5(renameat2, int, olddfd, const char __user *, oldname,
+ 		int, newdfd, const char __user *, newname, unsigned int, flags)
+ {
+-	if (flags)
++	if (flags & ~RENAME_NOREPLACE)
+ 		return -EINVAL;
++	if (flags & RENAME_NOREPLACE) {
++		struct path p;
++		int err = user_path_at(newdfd, newname, 0, &p);
++
++		if (!err) {
++			path_put(&p);
++			return -EEXIST;
++		}
++		if (err != -ENOENT)
++			return err;
++	}
+ 	return sys_renameat(olddfd, oldname, newdfd, newname);
+ }
+ 
+-- 
+2.43.0
+

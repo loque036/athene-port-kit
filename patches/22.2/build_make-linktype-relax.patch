@@ -1,0 +1,18 @@
+diff --git a/core/main.mk b/core/main.mk
+index 0f0c97f..4464b70 100644
+--- a/core/main.mk
++++ b/core/main.mk
+@@ -1165,11 +1165,12 @@ else
+ endif
+ 
+ # Verify that $(1) can link against $(2)
++# local (athene, non-Treble legacy HALs): BOARD_LOCAL_RELAXED_LINK_TYPES turns link-type errors into warnings
+ # Both $(1) and $(2) are the link type prefix defined above
+ define verify-link-type
+ $(foreach t,$($(2).TYPE),\
+   $(if $(filter-out $($(1).ALLOWED),$(t)),\
+-    $(if $(filter $(t),$($(1).WARN)),\
++    $(if $(or $(filter true,$(BOARD_LOCAL_RELAXED_LINK_TYPES)),$(filter $(t),$($(1).WARN))),\
+       $(call link-type-warning,$(1),$(2),$(t)),\
+       $(call link-type-error,$(1),$(2),$(t)))))
+ endef

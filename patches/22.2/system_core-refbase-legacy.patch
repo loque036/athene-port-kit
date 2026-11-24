@@ -1,0 +1,31 @@
+diff --git a/fs_mgr/fs_mgr_format.cpp b/fs_mgr/fs_mgr_format.cpp
+index 8e76150..960cfec 100644
+--- a/fs_mgr/fs_mgr_format.cpp
++++ b/fs_mgr/fs_mgr_format.cpp
+@@ -139,6 +139,12 @@ static int format_f2fs(const std::string& fs_blkdev, uint64_t dev_sz, bool needs
+     std::string block_size = std::to_string(getpagesize());
+ 
+     std::vector<const char*> args = {"/system/bin/make_f2fs", "-g", "android"};
++    // local (athene): the 3.10 f2fs driver only knows the encrypt feature; newer on-disk
++    // features (extra_attr, quota, verity, ...) crash it -> plain f2fs when requested
++    if (android::base::GetBoolProperty("ro.fs_mgr.f2fs_legacy", false)) {
++        args = {"/system/bin/make_f2fs"};
++        needs_projid = needs_casefold = fs_compress = false;
++    }
+     if (needs_projid) {
+         args.push_back("-O");
+         args.push_back("project_quota,extra_attr");
+diff --git a/libutils/binder/RefBase.cpp b/libutils/binder/RefBase.cpp
+index 2d2e40b..54fd344 100644
+--- a/libutils/binder/RefBase.cpp
++++ b/libutils/binder/RefBase.cpp
+@@ -175,7 +175,8 @@ static void check_not_on_stack(const void* ptr) {
+     uintptr_t my_frame_address =
+             reinterpret_cast<uintptr_t>(__builtin_frame_address(0 /* this frame */));
+     if (((reinterpret_cast<uintptr_t>(ptr) ^ my_frame_address) & MIN_PAGE_MASK) == 0) {
+-        sp_report_stack_pointer();
++        // local (athene): 2016 vendor blobs do this; only warn
++        ALOGW("RefBase used with stack pointer argument (ignored)");
+     }
+ }
+ 
