@@ -487,3 +487,5 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix130.py; fi
 # local (131): legacy HIDL constructor maps shared with libhidlbase (overlay/fix131.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix131.py; fi
+# local (132): Wi-Fi HAL writes fwpath=sta in chip mode 3 so built-in prima starts (overlay/fix132.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix132.py; fi
