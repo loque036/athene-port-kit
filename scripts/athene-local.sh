@@ -28,3 +28,9 @@ if [[ -f $HM ]]; then grep -q "libbase_headers" $HM || sed -i 's/^\(LOCAL_HEADER
 # 19.1 (12): prebuilt framework jars have no manifest; manifest_check feeds the .jar to aapt -> "not well-formed" -> skip check for jar prebuilts
 VM=vendor/motorola/athene/Android.mk
 grep -q "LOCAL_ENFORCE_USES_LIBRARIES := false" $VM || sed -i 's/^LOCAL_MODULE_CLASS := JAVA_LIBRARIES$/&\nLOCAL_ENFORCE_USES_LIBRARIES := false/' $VM
+# 19.1 (14): 3.10 kernel has no bpf() syscall -> bpfloader fails -> init reboots "bpfloader-failed".
+# bpfloader skips on ENOSYS; netd continues without eBPF traffic control (framework uses xt_qtaguid).
+for pr in system/bpf:system_bpf-nobpf system/netd:system_netd-nobpf packages/modules/Connectivity:packages_modules_Connectivity-nobpf; do
+  R=${pr%%:*}; F=/jobs/patches/$PV/${pr##*:}.patch
+  if [[ -f $F ]] && ! git -C $R apply --check -R $F 2>/dev/null; then git -C $R apply $F || echo "!!! PATCH FAILED: $F"; fi
+done
