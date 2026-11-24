@@ -25,3 +25,6 @@ DZ=device/motorola/athene/doze/res/values/strings_local.xml
 # 19.1 (11): libhdmi includes binder -> needs android-base headers
 HM=hardware/qcom-caf/msm8952/display/libhdmi/Android.mk
 if [[ -f $HM ]]; then grep -q "libbase_headers" $HM || sed -i 's/^\(LOCAL_HEADER_LIBRARIES *:= display_headers generated_kernel_headers\)$/\1 libbase_headers/' $HM; fi
+# 19.1 (12): prebuilt framework jars have no manifest; manifest_check feeds the .jar to aapt -> "not well-formed" -> skip check for jar prebuilts
+VM=vendor/motorola/athene/Android.mk
+grep -q "LOCAL_ENFORCE_USES_LIBRARIES := false" $VM || sed -i 's/^LOCAL_MODULE_CLASS := JAVA_LIBRARIES$/&\nLOCAL_ENFORCE_USES_LIBRARIES := false/' $VM
