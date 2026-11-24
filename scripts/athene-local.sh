@@ -274,3 +274,12 @@ PYEOF
   grep -q "android.hardware.broadcastradio" device/motorola/athene/configs/hidl/manifest.xml && echo "!!! PATCH FAILED: (56)"
   true
 fi
+# 21.0 (57): A14 needs a shipping FCM level (no matrices < 5 left) -> target-level=5, plus a device framework
+# matrix for the vendor HALs no AOSP/Lineage FCM lists (list from checkvintf --check-compat: /jobs/overlay/fcm-21.txt)
+if [[ ${PV%%.*} -ge 21 ]]; then
+  M=device/motorola/athene/configs/hidl/manifest.xml
+  grep -q 'target-level=' $M || sed -i '0,/<manifest version="1.0" type="device">/s//<manifest version="1.0" type="device" target-level="5">/' $M
+  python3 /jobs/overlay/gen-fcm.py /jobs/overlay/fcm-21.txt device/motorola/athene/configs/hidl/athene_framework_matrix.xml
+  grep -q "athene_framework_matrix.xml" device/motorola/athene/BoardConfig.mk || printf '\n# local (57)\nDEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/configs/hidl/athene_framework_matrix.xml\n' >> device/motorola/athene/BoardConfig.mk
+  grep -q 'target-level="5"' $M || echo "!!! PATCH FAILED: (57)"
+fi
