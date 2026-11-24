@@ -416,3 +416,5 @@ if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix96.py; fi
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix97.py; fi
 # local (98): libsepol drops NLMSG xperm rules for policy version <= 30 (3.10 kernel) (overlay/fix98.py)
 if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix98.py; fi
+# local (99): libprocessgroup A15 behaviour on 3.10 (blkio optional, non-fatal setup, cpuset mount, no v2 isolation) (overlay/fix99.py)
+if [[ ${PV%%.*} -ge 23 ]]; then python3 /jobs/overlay/fix99.py; fi
