@@ -36,3 +36,9 @@ Manual restore from a backup: `sgdisk --load-backup=athene-gpt-before-resize-<st
 
 Test on a disk image: `TEST=1 DISK=disk.img sh update-binary.sh 3 1 x.zip` (with `@MODE@`
 replaced). `test.sh` builds a copy of the athene GPT and runs both directions.
+
+Tested 2026-11-25 in TWRP 14.1 on the phone against an exact copy of its GPT (loaded from
+`sgdisk --backup` into a sparse file in /tmp): resize, resize again, restore, restore again,
+all OK. The real disk was not touched. Notes from the phone: the GPT holds only 48 entries,
+the partitions carry Motorola attribute flags (oem 100000000000C648, cache 0058, system
+100000000000C6C8), and the AOSP sgdisk in TWRP only takes long options (`--info=N`, not `-i N`).

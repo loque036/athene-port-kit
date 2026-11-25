@@ -4,6 +4,7 @@
 #   resize : oem 656 MB + cache 256 MB + system 2560 MB  ->  oem 16 MB + cache 64 MB + system 3392 MB
 #   restore: back to the stock layout
 #
+# Long sgdisk options only: the AOSP sgdisk in TWRP has no short ones.
 # Only GPT entries 45 (oem), 46 (cache) and 47 (system) change. They are contiguous and sit just
 # before userdata (48), which is NOT touched: no data wipe. Partition numbers, names, type GUIDs,
 # unique GUIDs and attributes are kept, so /dev/block/by-name/* keeps working.
@@ -42,7 +43,7 @@ if [ "$TEST" != 1 ]; then
 fi
 SGDISK=$(command -v sgdisk) || die "sgdisk not found in this recovery (use TWRP 14.1 for athene)"
 
-info() { "$SGDISK" -i "$1" "$DISK" 2>/dev/null; }
+info() { "$SGDISK" --info="$1" "$DISK" 2>/dev/null; }
 field() { sed -n "s/^$1: *//p" | head -1; }
 cur_layout() {
   for n in 45 46 47; do
@@ -51,8 +52,8 @@ cur_layout() {
                     "$(echo "$i" | field 'Last sector' | cut -d' ' -f1)"
   done
 }
-"$SGDISK" -p "$DISK" 2>/dev/null | grep -q 'Sector size (logical): 512 bytes' || die "cannot read the GPT of $DISK (or sector size is not 512)"
-"$SGDISK" -v "$DISK" 2>&1 | grep -q 'No problems found' || die "GPT verification failed, not touching it"
+"$SGDISK" --print "$DISK" 2>/dev/null | grep -q 'Sector size (logical[^:]*): 512' || die "cannot read the GPT of $DISK (or sector size is not 512)"
+"$SGDISK" --verify "$DISK" 2>&1 | grep -q 'No problems found' || die "GPT verification failed, not touching it"
 
 k=1
 for want in $NAMES; do
@@ -65,6 +66,7 @@ got=$(info 48 | field 'Partition name' | tr -d "'")
 [ "$got" = userdata ] || die "partition 48 is '$got', expected 'userdata'"
 [ "$(info 48 | field 'First sector' | cut -d' ' -f1)" = $DATA_FIRST ] || die "userdata does not start at sector $DATA_FIRST"
 
+sig() { for n in 45 46 47 48; do info $n | grep -vE "^(First|Last) sector|^Partition size"; done; "$SGDISK" --print "$DISK" 2>/dev/null | grep "table holds"; }
 now=$(cur_layout)
 if [ "$now" = "$TO " ]; then [ "$MODE" = resize ] && ui "Already done: system is already 3392 MB." || ui "Already done: the layout is already stock."; exit 0; fi
 [ "$now" = "$FROM " ] || die "unknown layout ($now), expected ($FROM)"
@@ -89,6 +91,7 @@ done
 [ -n "$saved" ] || die "could not save a GPT backup"
 ui "GPT backup:"; for f in $saved; do ui "  $f"; done
 
+before=$(sig)
 # ---- rewrite 45..47 -------------------------------------------------------------------------
 set -- $TO
 args=""
@@ -100,16 +103,16 @@ for name in $NAMES; do
   uuid=$(echo "$i" | field 'Partition unique GUID')
   attr=$(echo "$i" | field 'Attribute flags')
   first=$1; last=$2; shift 2
-  args="$args -n $n:$first:$last -t $n:$type -u $n:$uuid -c $n:$name"
-  [ "$attr" != 0000000000000000 ] && args="$args -A $n:=:$attr"
+  args="$args --new=$n:$first:$last --typecode=$n:$type --partition-guid=$n:$uuid --change-name=$n:$name"
+  [ "$attr" != 0000000000000000 ] && args="$args --attributes=$n:=:$attr"
   k=$((k + 1))
 done
 ui "Writing the new partition table..."
-"$SGDISK" -a 1 -d 45 -d 46 -d 47 $args "$DISK" >/tmp/athene-sgdisk.log 2>&1 \
+"$SGDISK" --set-alignment=1 --delete=45 --delete=46 --delete=47 $args "$DISK" >/tmp/athene-sgdisk.log 2>&1 \
   || { ui "sgdisk failed, see /tmp/athene-sgdisk.log"; ui "Restore: sgdisk --load-backup=<backup> $DISK"; exit 1; }
 
 now=$(cur_layout)
-if [ "$now" != "$TO " ] || ! "$SGDISK" -v "$DISK" 2>&1 | grep -q 'No problems found'; then
+if [ "$now" != "$TO " ] || [ "$(sig)" != "$before" ] || ! "$SGDISK" --verify "$DISK" 2>&1 | grep -q 'No problems found'; then
   ui "ERROR: the result does not look right ($now). Putting the backup back..."
   set -- $saved
   "$SGDISK" --load-backup="$1" "$DISK" >/dev/null 2>&1 && ui "Backup restored, layout unchanged." \
