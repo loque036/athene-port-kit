@@ -519,4 +519,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix147.py; fi
 # local (148): Bluetooth Audio HAL + bluetooth audio module for A2DP (audio stayed on the speaker) (overlay/fix148.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix148.py; fi
+# local (149): camera: libfastcvopt + libmmcamera_imglib also in /system/lib for the JustShoot libs (overlay/fix149.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix149.py; fi
 echo "local patches applied"

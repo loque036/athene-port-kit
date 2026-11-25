@@ -12,6 +12,8 @@ no device tree and does not boot.
 
 - Bluetooth headphones and speakers play audio: A2DP now goes through the Bluetooth Audio HAL
   that Android 17 requires; before, audio stayed on the phone speaker (148).
+- Camera: the next missing piece for the camera HAL (two Qualcomm libraries the Motorola camera
+  engine needs) is in place (149). Whether cameras show up after this is not known yet.
 
 ## LineageOS 24 (Android 17)
 
