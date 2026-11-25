@@ -2,8 +2,8 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_15)-brightgreen)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--11--24-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_17)-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--11--25-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 Unofficial LineageOS builds for the **Motorola Moto G4 (athene, XT1622)**, from LineageOS 17.1 up to
@@ -36,28 +36,29 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 ### What works on LineageOS 24
 
 From the LineageOS 24 on-device test report (build 2026-11-23) and the runtime tests of build
-2026-11-24 run 15 (fixes up to 139). Numbers in brackets are fixes.
+2026-11-25 run 17 (fixes up to 147). Numbers in brackets are fixes.
 
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; baseband version empty (modem firmware not loaded) |
-| **Touch**: 10 points, ~170 Hz, whole screen | **Camera**: no cameras detected; the camera HAL does not load yet (139 done, 140 in the next build) |
-| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Display color daemon** (mm-pp-daemon): crash loop, missing symbol |
-| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **Deep sleep**: 0 % deep sleep, battery drains |
+| **Touch**: 10 points, ~170 Hz, whole screen | **Camera**: no cameras detected; the camera HAL does not load yet (139, 140 done; next: missing libfastcvopt.so) |
+| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Bluetooth audio**: headphones pair but audio plays through the speaker (Bluetooth audio HAL not built yet) |
+| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID) start at boot, file transfer to a PC, "Bluetooth" in the share menu (130, 133, 134, 136, 137) | **FM radio**: tester reported a problem |
 | **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume | **Headset button**: not detected (headphone playback and headset mic work) |
 | **Headphone jack**: playback and headset mic | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) | **SELinux**: permissive |
 | **Video**: hardware H.264, VP8, MPEG-4, H.263, MPEG-2; software HEVC, VP9, AV1; screen capture | **USB**: switching USB mode drops adb until reboot |
 | **Storage**: internal storage, SD card (read, write, eject, remount) | **GPU stress test**: 5.5 FPS average (warning) |
-| **Battery**: charging, charging while off, battery saver, CPU scaling, thermal sensors | |
-| **Buttons**: power, volume, navigation gestures | |
+| **Battery**: charging, charging while off, battery saver, CPU scaling, thermal sensors, deep sleep (146) | |
+| **Buttons**: power, volume, navigation gestures; Moto Actions gestures in Settings (142) | |
 | **Vibration** and **notification LED** | |
 | **Alarms** (also when powered off), notifications, WebView | |
 | **Widevine DRM**: L3, standard definition streaming (138) | |
 | **USB**: MTP and PTP file transfer, adb | |
+| **Wi-Fi hotspot** (147) | |
 
-Not tested on 24 yet: GPS, Wi-Fi hotspot, Bluetooth audio and calls, USB tethering, Doze.
+Not tested on 24 yet: GPS, Bluetooth calls, USB tethering, Doze.
 The XT1622 has no fingerprint sensor, NFC or compass.
 
 ## Layout

@@ -8,20 +8,20 @@ counter for that LineageOS version.
 Flash **boot and system only** on every LineageOS 23.2 and 24 build: their recovery image has
 no device tree and does not boot.
 
-## Unreleased: LineageOS 24, run 16 (building)
+## LineageOS 24 (Android 17)
 
-- Camera: the camera HAL no longer depends on a Motorola JNI library that needs system-only
-  libraries (140). Whether cameras show up after this is not known yet.
-- DRM: the unused drm@1.0 service, which crashed and restarted every few seconds after 138, is no
-  longer shipped (141).
+### 2026-11-25, run 17 (fixes up to 147)
 
-## Unreleased: LineageOS 24, run 17 (after run 16)
-
-- Moto Actions: Ambient display and gesture screens in the current Settings style; the first row
-  is no longer hidden under the title bar (142).
+- Deep sleep works: a kernel bug left one wakelock held forever after boot, so the phone never
+  suspended (0 % deep sleep, about 8 % battery per hour with the screen off). New kernel (146).
+  Test with the screen off and unplugged: 69 % deep sleep, no battery used in 23 minutes.
+- Wi-Fi hotspot stays on: the hotspot's DHCP/DNS helper could not start on the 3.10 kernel
+  (missing close_range system call), so tethering switched the hotspot off again (147).
 - Moto Actions gestures (camera twist, chop-chop torch, hand wave silencer, flip to mute, lift to
   silence) are back in Settings → System → Gestures. LineageOS 24 removed the old link, so the
   screen could not be opened (142).
+- Moto Actions: Ambient display and gesture screens in the current Settings style; the first row
+  is no longer hidden under the title bar (142).
 - Display color daemon (mm-pp-daemon) is no longer started: it cannot run on Android 17 and
   restarted about once a minute, waking the CPU (143).
 - Apps no longer crash when they send large images to widgets or notifications (the music app
@@ -29,12 +29,13 @@ no device tree and does not boot.
   asks for, so an equivalent older one is used (144).
 - Darker notification shade in dark mode, like recent Pixels: a dark top behind the quick
   settings and a lighter notification card, both following the wallpaper colors (145).
-- Deep sleep works: a kernel bug left one wakelock held forever after boot, so the phone never
-  suspended (0 % deep sleep, about 8 % battery per hour with the screen off). New kernel (146).
-- Wi-Fi hotspot stays on: the hotspot's DHCP/DNS helper could not start on the 3.10 kernel
-  (missing close_range system call), so tethering switched the hotspot off again (147).
-
-## LineageOS 24 (Android 17)
+- DRM: the unused drm@1.0 service, which crashed and restarted every few seconds after 138, is no
+  longer shipped (141).
+- Camera: the camera HAL no longer depends on a Motorola JNI library (140). It now stops at the
+  next missing library (libfastcvopt.so); cameras are still not detected.
+- Known issues: Bluetooth audio plays through the speaker (the Bluetooth audio HAL is not built
+  yet); the home wallpaper was reset to the default after flashing (cause not known yet).
+- Run 16 (fixes up to 141) compiled but was never flashed: run 17 was started right after it.
 
 ### 2026-11-24, run 15 (fixes up to 139)
 
