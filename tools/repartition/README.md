@@ -1,0 +1,38 @@
+# athene system partition resize
+
+Two recovery zips that grow `/system` without touching your data.
+
+| Partition | Stock | Resized |
+|-----------|------:|--------:|
+| oem (45)    |   656 MB |   16 MB |
+| cache (46)  |   256 MB |   64 MB |
+| system (47) |  2560 MB | 3392 MB |
+| userdata (48) | unchanged | unchanged |
+
+`oem` is Motorola's carrier-config partition. LineageOS never mounts it. `cache` only holds
+recovery logs on these builds (no OTA). The three partitions are next to each other, right
+before `userdata`, so only their GPT entries change. Numbers, names, type and unique GUIDs and
+attributes are kept, so `/dev/block/by-name/*` keeps working.
+
+## Use
+
+1. Boot TWRP 14.1 for athene (it has `sgdisk`). Put the zip on internal storage or the SD card,
+   not on `/cache`.
+2. Flash `athene-system-resize-<date>.zip`. It checks that the phone is athene with exactly the
+   stock layout and stops otherwise, saves a GPT backup (`athene-gpt-before-resize-*.bin`, next
+   to the zip and in `/tmp`), rewrites the three entries, and checks the result (it puts the
+   backup back if something looks wrong).
+3. If the zip says so: **Reboot > Recovery**, then **Wipe > Advanced > Cache + System**.
+4. Flash the ROM. ROMs built for the 2560 MB system also still install.
+
+`athene-system-restore-<date>.zip` does the opposite. After it, flash a ROM for the stock
+layout or stock firmware (stock firmware also restores the `oem` contents).
+
+Manual restore from a backup: `sgdisk --load-backup=athene-gpt-before-resize-<stamp>.bin /dev/block/mmcblk0`.
+
+## Build
+
+    python3 pack.py <outdir> [YYYYMMDD]
+
+Test on a disk image: `TEST=1 DISK=disk.img sh update-binary.sh 3 1 x.zip` (with `@MODE@`
+replaced). `test.sh` builds a copy of the athene GPT and runs both directions.
