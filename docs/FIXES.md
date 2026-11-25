@@ -125,3 +125,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 145 | darker Pixel-like notification shade in dark mode (palette colors, lighter notification card) |
 | 146 | kernel: kernfs write errors no longer corrupt the file position (deep sleep: userspace-abort stuck) |
 | 147 | bionic posix_spawn CLOEXEC_DEFAULT works without close_range (Wi-Fi hotspot turned itself off) |
+| 148 | Bluetooth Audio HAL (AOSP software A2DP) and bluetooth audio module: headphone audio no longer stays on the speaker |

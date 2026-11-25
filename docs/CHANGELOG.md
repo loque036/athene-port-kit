@@ -8,6 +8,11 @@ counter for that LineageOS version.
 Flash **boot and system only** on every LineageOS 23.2 and 24 build: their recovery image has
 no device tree and does not boot.
 
+## Unreleased: LineageOS 24, run 18
+
+- Bluetooth headphones and speakers play audio: A2DP now goes through the Bluetooth Audio HAL
+  that Android 17 requires; before, audio stayed on the phone speaker (148).
+
 ## LineageOS 24 (Android 17)
 
 ### 2026-11-25, run 17 (fixes up to 147)

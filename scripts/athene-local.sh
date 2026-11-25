@@ -517,4 +517,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix145.py; fi
 # local (147): bionic posix_spawn CLOEXEC_DEFAULT fallback without close_range (hotspot/dnsmasq) (overlay/fix147.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix147.py; fi
+# local (148): Bluetooth Audio HAL + bluetooth audio module for A2DP (audio stayed on the speaker) (overlay/fix148.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix148.py; fi
 echo "local patches applied"
