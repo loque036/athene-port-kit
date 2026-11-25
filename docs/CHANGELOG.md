@@ -14,6 +14,8 @@ no device tree and does not boot.
   that Android 17 requires; before, audio stayed on the phone speaker (148).
 - Camera: the next missing piece for the camera HAL (two Qualcomm libraries the Motorola camera
   engine needs) is in place (149). Whether cameras show up after this is not known yet.
+- GPS: the Qualcomm location launcher no longer restarts every few seconds; it starts its
+  helper daemons again (150).
 
 ## LineageOS 24 (Android 17)
 

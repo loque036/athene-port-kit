@@ -127,3 +127,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 147 | bionic posix_spawn CLOEXEC_DEFAULT works without close_range (Wi-Fi hotspot turned itself off) |
 | 148 | Bluetooth Audio HAL (AOSP software A2DP) and bluetooth audio module: headphone audio no longer stays on the speaker |
 | 149 | camera: libfastcvopt and libmmcamera_imglib also in /system/lib, so the Motorola JustShoot camera libs load |
+| 150 | GPS: loc_launcher started as root like the stock ROM (it drops to the gps user itself; it crash looped) |

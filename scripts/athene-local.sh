@@ -521,4 +521,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix148.py; fi
 # local (149): camera: libfastcvopt + libmmcamera_imglib also in /system/lib for the JustShoot libs (overlay/fix149.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix149.py; fi
+# local (150): loc_launcher started as root like stock (drops to gps itself; as user gps it exited 255) (overlay/fix150.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix150.py; fi
 echo "local patches applied"
