@@ -16,6 +16,9 @@ no device tree and does not boot.
   engine needs) is in place (149). Whether cameras show up after this is not known yet.
 - GPS: the Qualcomm location launcher no longer restarts every few seconds; it starts its
   helper daemons again (150).
+- Space: the system partition was full, so the build failed after 148 and 149. The LineageOS
+  Updater (no update server for unofficial builds) and the carrier VoLTE sign-up app (this
+  phone has no VoLTE) are left out, freeing about 12 MB (151).
 
 ## LineageOS 24 (Android 17)
 

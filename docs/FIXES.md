@@ -128,3 +128,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 148 | Bluetooth Audio HAL (AOSP software A2DP) and bluetooth audio module: headphone audio no longer stays on the speaker |
 | 149 | camera: libfastcvopt and libmmcamera_imglib also in /system/lib, so the Motorola JustShoot camera libs load |
 | 150 | GPS: loc_launcher started as root like the stock ROM (it drops to the gps user itself; it crash looped) |
+| 151 | /system full: Updater (no OTA server for unofficial builds) and ImsServiceEntitlement (no IMS) left out, ~12 MB |

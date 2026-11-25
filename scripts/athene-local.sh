@@ -523,4 +523,7 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix149.py; fi
 # local (150): loc_launcher started as root like stock (drops to gps itself; as user gps it exited 255) (overlay/fix150.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix150.py; fi
+# local (151): /system full (2560 MB): drop Updater (no OTA server for unofficial builds) and
+# ImsServiceEntitlement (no IMS on athene) from the inherited product lists, ~12 MB (overlay/drop-151.txt)
+if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/drop-packages.py /jobs/overlay/drop-151.txt vendor/lineage/config/common.mk build/make/target/product/telephony_product.mk; fi
 echo "local patches applied"
