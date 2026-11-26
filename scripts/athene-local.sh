@@ -529,4 +529,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/drop-packages.py /jobs/ove
 # local (153): camera services stop crash looping: no motcamera provider rc, libhwbinder NEEDED dropped,
 # 32-bit system camera.device@1.0 (overlay/fix153.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix153.py; fi
+# local (154): no compass on athene: unavailable-feature in a vendor permissions file (overlay/fix154.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix154.py; fi
 echo "local patches applied"

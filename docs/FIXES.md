@@ -130,3 +130,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 150 | GPS: loc_launcher started as root like the stock ROM (it drops to the gps user itself; it crash looped) |
 | 151 | /system full: Updater (no OTA server for unofficial builds) and ImsServiceEntitlement (no IMS) left out, ~12 MB |
 | 153 | camera: motcamera provider rc not installed (its restart loop killed the camera daemon every 5 s, SystemUI froze); AOSP provider: libhwbinder NEEDED dropped, 32-bit system camera.device@1.0 installed |
+| 154 | no compass: android.hardware.sensor.compass marked unavailable (the XT1622 has no magnetometer; AOSP handheld_core_hardware.xml declares it) |

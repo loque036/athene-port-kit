@@ -15,6 +15,7 @@ no device tree and does not boot.
   shade and SystemUI for seconds at a time; its startup file is no longer installed. The
   standard camera service gets past its first missing library (153). Cameras still do not
   show up.
+- Apps no longer think the phone has a compass (the Moto G4 has no magnetometer) (154).
 
 ## LineageOS 24 (Android 17)
 
