@@ -526,4 +526,7 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 # local (151): /system full (2560 MB): drop Updater (no OTA server for unofficial builds) and
 # ImsServiceEntitlement (no IMS on athene) from the inherited product lists, ~12 MB (overlay/drop-151.txt)
 if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/drop-packages.py /jobs/overlay/drop-151.txt vendor/lineage/config/common.mk build/make/target/product/telephony_product.mk; fi
+# local (153): camera services stop crash looping: no motcamera provider rc, libhwbinder NEEDED dropped,
+# 32-bit system camera.device@1.0 (overlay/fix153.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix153.py; fi
 echo "local patches applied"

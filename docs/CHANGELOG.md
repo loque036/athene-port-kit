@@ -8,6 +8,14 @@ counter for that LineageOS version.
 Flash **boot and system only** on every LineageOS 23.2 and 24 build: their recovery image has
 no device tree and does not boot.
 
+## Unreleased: LineageOS 24, run 19
+
+- Camera services no longer crash loop. The Motorola camera service restarted every 5 seconds
+  and killed the camera daemon each time, which stalled the GPU and froze the notification
+  shade and SystemUI for seconds at a time; its startup file is no longer installed. The
+  standard camera service gets past its first missing library (153). Cameras still do not
+  show up.
+
 ## LineageOS 24 (Android 17)
 
 ### 2026-11-25, run 18 (fixes up to 151)

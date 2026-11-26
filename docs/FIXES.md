@@ -129,3 +129,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 149 | camera: libfastcvopt and libmmcamera_imglib also in /system/lib, so the Motorola JustShoot camera libs load |
 | 150 | GPS: loc_launcher started as root like the stock ROM (it drops to the gps user itself; it crash looped) |
 | 151 | /system full: Updater (no OTA server for unofficial builds) and ImsServiceEntitlement (no IMS) left out, ~12 MB |
+| 153 | camera: motcamera provider rc not installed (its restart loop killed the camera daemon every 5 s, SystemUI froze); AOSP provider: libhwbinder NEEDED dropped, 32-bit system camera.device@1.0 installed |
