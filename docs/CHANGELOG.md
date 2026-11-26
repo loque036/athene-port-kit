@@ -8,19 +8,26 @@ counter for that LineageOS version.
 Flash **boot and system only** on every LineageOS 23.2 and 24 build: their recovery image has
 no device tree and does not boot.
 
-## Unreleased: LineageOS 24, run 18
+## LineageOS 24 (Android 17)
+
+### 2026-11-25, run 18 (fixes up to 151)
 
 - Bluetooth headphones and speakers play audio: A2DP now goes through the Bluetooth Audio HAL
-  that Android 17 requires; before, audio stayed on the phone speaker (148).
+  that Android 17 requires; before, audio stayed on the phone speaker (148). Tested with
+  headphones: aptX, good quality, the LineageOS equalizer works, headphone buttons work.
 - Camera: the next missing piece for the camera HAL (two Qualcomm libraries the Motorola camera
-  engine needs) is in place (149). Whether cameras show up after this is not known yet.
+  engine needs) is in place (149). Cameras still do not show up.
 - GPS: the Qualcomm location launcher no longer restarts every few seconds; it starts its
   helper daemons again (150).
 - Space: the system partition was full, so the build failed after 148 and 149. The LineageOS
   Updater (no update server for unofficial builds) and the carrier VoLTE sign-up app (this
   phone has no VoLTE) are left out, freeing about 12 MB (151).
-
-## LineageOS 24 (Android 17)
+- Device test report: 95 pass, 5 fail. DRM re-tested: Widevine (L3) and ClearKey work; the
+  DRM hang from run 13 is gone.
+- Known issue: SystemUI can freeze for seconds and the shade blur tint can be missing after
+  boot. Cause: the Motorola camera service restart loop (fixed in run 19). Workaround: remove
+  `/vendor/etc/init/motorola.hardware.camera.provider@2.4-service_delayed.rc` (moving it out
+  of that folder; renaming it inside the folder is not enough).
 
 ### 2026-11-25, run 17 (fixes up to 147)
 
