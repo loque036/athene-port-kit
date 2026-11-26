@@ -16,6 +16,8 @@ no device tree and does not boot.
   standard camera service gets past its first missing library (153). Cameras still do not
   show up.
 - Apps no longer think the phone has a compass (the Moto G4 has no magnetometer) (154).
+- Battery apps show the right current: discharging is negative and charging positive, as
+  Android expects; the Qualcomm fuel gauge reports it the other way round (155).
 
 ## LineageOS 24 (Android 17)
 

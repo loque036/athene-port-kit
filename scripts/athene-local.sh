@@ -531,4 +531,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then python3 /jobs/overlay/drop-packages.py /jobs/ove
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix153.py; fi
 # local (154): no compass on athene: unavailable-feature in a vendor permissions file (overlay/fix154.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix154.py; fi
+# local (155): health HAL with Android battery current sign (qpnp-fg reports discharge positive) (overlay/fix155.py, overlay/fix155/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix155.py; fi
 echo "local patches applied"
