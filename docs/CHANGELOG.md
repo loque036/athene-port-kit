@@ -24,8 +24,11 @@ no device tree and does not boot.
   roughly doubles the time each shade frame takes on this phone; turning it off makes the shade
   smoother. Takes effect right away (158).
 - Withdrawn: the bigger system partition (156). The resize zip works, but the Motorola
-  bootloader puts the stock partition table back on the next boot. This build uses the stock
-  2560 MB /system again.
+  bootloader puts the stock partition table back on the next boot.
+- More room on /system: /product (473 MB of apps and overlays) moves to its own partition,
+  the `oem` partition. On Motorola firmware that holds the carrier's customisation (carrier
+  apps, boot animation); LineageOS never used it. /system goes from full to about 470 MB free.
+  Flashing stock firmware puts the carrier contents back (159).
 
 ## LineageOS 24 (Android 17)
 

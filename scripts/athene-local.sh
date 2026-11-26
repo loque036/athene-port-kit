@@ -540,4 +540,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix157.py; fi
 # local (158): Blur effects switch in Moto Settings > Display (Settings.Global.DISABLE_WINDOW_BLURS) (overlay/fix158.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix158.py; fi
+# local (159): /product on the unused oem partition (p45, 656 MB); also undoes withdrawn 156 (overlay/fix159.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix159.py; fi
 echo "local patches applied"
