@@ -21,6 +21,8 @@ no device tree and does not boot.
 - **Needs the resized system partition.** /system was full (2560 MB). This build is made for
   3392 MB: flash `athene-system-resize-<date>.zip` (tools/repartition) once before it. The
   zip checks the partition size and stops with a message on the stock layout (156).
+- SELinux, first step: four vendor services (DRM, sensors, fingerprint, Motorola power) run in
+  their own security domains instead of init's. SELinux stays permissive in this build (157).
 
 ## LineageOS 24 (Android 17)
 

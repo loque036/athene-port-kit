@@ -535,4 +535,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix155.py; fi
 # local (156): /system built for the resized partition (3392 MB) + install refuses a stock-size partition (overlay/fix156.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix156.py; fi
+# local (157): SELinux step 1: four vendor services labeled into existing HAL domains (overlay/fix157.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix157.py; fi
 echo "local patches applied"
