@@ -23,6 +23,9 @@ no device tree and does not boot.
   zip checks the partition size and stops with a message on the stock layout (156).
 - SELinux, first step: four vendor services (DRM, sensors, fingerprint, Motorola power) run in
   their own security domains instead of init's. SELinux stays permissive in this build (157).
+- New "Blur effects" switch in Moto Settings > Display. Blur behind the notification shade
+  roughly doubles the time each shade frame takes on this phone; turning it off makes the shade
+  smoother. Takes effect right away (158).
 
 ## LineageOS 24 (Android 17)
 

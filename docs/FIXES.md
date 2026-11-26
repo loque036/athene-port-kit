@@ -134,3 +134,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 155 | battery current sign: own health HAL (AOSP example + sign flip); qpnp-fg reports discharge as positive, Android expects negative |
 | 156 | /system built for the resized partition (3392 MB, tools/repartition); the zip checks the partition size first and aborts on the stock layout |
 | 157 | SELinux step 1: widevine, Moto sensors, fingerprint and Moto power services get their HAL domains instead of running as init (still permissive) |
+| 158 | "Blur effects" switch in Moto Settings > Display (writes Settings.Global.DISABLE_WINDOW_BLURS, live) |
