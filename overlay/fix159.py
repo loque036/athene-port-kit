@@ -9,7 +9,7 @@
 # - recovery.fstab: /product -> oem, so the flashable zip writes product.img to p45.
 # Also undoes the withdrawn fix 156 in trees where it was applied.
 # Run from /src.
-import re, sys
+import os, re, shutil, sys
 sys.path.insert(0, "/jobs/overlay")
 from fixlib24 import edit
 
@@ -57,3 +57,14 @@ add_after_system("159b", D + "rootdir/etc/fstab.qcom",
 add_after_system("159c", D + "rootdir/etc/recovery.fstab",
     "/dev/block/bootdevice/by-name/oem            /product                  ext4    ro,barrier=1"
     "                                                       wait\n")
+
+# An out/ from before 159 has system/product as a real directory. The build removes the stale
+# files but leaves empty folders, and then refuses to replace them with the /product symlink
+# ("Non-symlink .../system/product detected"). Remove it only when no files are left in it.
+op = "out/target/product/athene/system/product"
+if os.path.isdir(op) and not os.path.islink(op):
+    if not any(files for _, _, files in os.walk(op)):
+        shutil.rmtree(op)
+        print("(159d): removed empty stale %s" % op)
+    else:
+        print("(159d): %s still has files; run 'm installclean' first" % op)
