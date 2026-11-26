@@ -136,3 +136,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 157 | SELinux step 1: widevine, Moto sensors, fingerprint and Moto power services get their HAL domains instead of running as init (still permissive) |
 | 158 | "Blur effects" switch in Moto Settings > Display (writes Settings.Global.DISABLE_WINDOW_BLURS, live) |
 | 159 | /product on its own partition: the unused oem partition (p45, 656 MB, stock carrier customisation) gets product.img, mounted in first stage; frees 473 MB on /system |
+| 160 | notification shade keeps its colors after screen off/on: ScrimState.UNLOCKED skipped the shade blur colors after display blanking (config_displayBlanksAfterDoze), leaving alpha 0 / black |

@@ -542,4 +542,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix158.py; fi
 # local (159): /product on the unused oem partition (p45, 656 MB); also undoes withdrawn 156 (overlay/fix159.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix159.py; fi
+# local (160): shade keeps its colors after screen off/on (ScrimState UNLOCKED after display blanking) (overlay/fix160.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix160.py; fi
 echo "local patches applied"

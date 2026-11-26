@@ -9,6 +9,13 @@ Flash **boot and system only** on every LineageOS 23.2 and 24 build (from 24 run
 **product**, which goes to the `oem` partition; the zip does all three): their recovery image
 has no device tree and does not boot.
 
+## Unreleased: LineageOS 24, run 20
+
+- The notification shade keeps its look after the screen turns off and on. Before, the
+  two-tone shade (dark top, lighter notification card) was gone after every screen off with blur
+  on, leaving only the raw blur, and with blur off the shade turned black. Cause: this phone's
+  display is blanked when it wakes, and that path skipped the shade colors (160).
+
 ## LineageOS 24 (Android 17)
 
 ### 2026-11-26, run 19 (fixes up to 159)
