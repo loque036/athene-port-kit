@@ -60,11 +60,9 @@ add_after_system("159c", D + "rootdir/etc/recovery.fstab",
 
 # An out/ from before 159 has system/product as a real directory. The build removes the stale
 # files but leaves empty folders, and then refuses to replace them with the /product symlink
-# ("Non-symlink .../system/product detected"). Remove it only when no files are left in it.
+# ("Non-symlink .../system/product detected"). Everything in it is old build output that is no
+# longer installed there (product now goes to out/.../product), so remove the whole folder.
 op = "out/target/product/athene/system/product"
 if os.path.isdir(op) and not os.path.islink(op):
-    if not any(files for _, _, files in os.walk(op)):
-        shutil.rmtree(op)
-        print("(159d): removed empty stale %s" % op)
-    else:
-        print("(159d): %s still has files; run 'm installclean' first" % op)
+    shutil.rmtree(op)
+    print("(159d): removed stale %s" % op)
