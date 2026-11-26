@@ -18,14 +18,14 @@ no device tree and does not boot.
 - Apps no longer think the phone has a compass (the Moto G4 has no magnetometer) (154).
 - Battery apps show the right current: discharging is negative and charging positive, as
   Android expects; the Qualcomm fuel gauge reports it the other way round (155).
-- **Needs the resized system partition.** /system was full (2560 MB). This build is made for
-  3392 MB: flash `athene-system-resize-<date>.zip` (tools/repartition) once before it. The
-  zip checks the partition size and stops with a message on the stock layout (156).
 - SELinux, first step: four vendor services (DRM, sensors, fingerprint, Motorola power) run in
   their own security domains instead of init's. SELinux stays permissive in this build (157).
 - New "Blur effects" switch in Moto Settings > Display. Blur behind the notification shade
   roughly doubles the time each shade frame takes on this phone; turning it off makes the shade
   smoother. Takes effect right away (158).
+- Withdrawn: the bigger system partition (156). The resize zip works, but the Motorola
+  bootloader puts the stock partition table back on the next boot. This build uses the stock
+  2560 MB /system again.
 
 ## LineageOS 24 (Android 17)
 

@@ -534,7 +534,8 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 # local (155): health HAL with Android battery current sign (qpnp-fg reports discharge positive) (overlay/fix155.py, overlay/fix155/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix155.py; fi
 # local (156): /system built for the resized partition (3392 MB) + install refuses a stock-size partition (overlay/fix156.py)
-if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix156.py; fi
+# WITHDRAWN 2026-11-26: the Motorola bootloader restores the stock GPT on every boot, so the resize does not last
+# if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix156.py; fi
 # local (157): SELinux step 1: four vendor services labeled into existing HAL domains (overlay/fix157.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix157.py; fi
 # local (158): Blur effects switch in Moto Settings > Display (Settings.Global.DISABLE_WINDOW_BLURS) (overlay/fix158.py)

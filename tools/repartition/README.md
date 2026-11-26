@@ -1,5 +1,11 @@
 # athene system partition resize
 
+> **Does not work on the Moto G4: do not use.** Tested on the phone 2026-11-26: the zip writes
+> the new table correctly, but the Motorola bootloader writes the stock partition table back on
+> the next boot (the disk is byte-for-byte the pre-resize table again). Nothing is lost, because
+> userdata never moves and nothing is written into the moved partitions before the reboot, but the
+> resize does not last. Kept for reference.
+
 Two recovery zips that grow `/system` without touching your data.
 
 | Partition | Stock | Resized |
