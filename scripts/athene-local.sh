@@ -533,4 +533,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix154.py; fi
 # local (155): health HAL with Android battery current sign (qpnp-fg reports discharge positive) (overlay/fix155.py, overlay/fix155/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix155.py; fi
+# local (156): /system built for the resized partition (3392 MB) + install refuses a stock-size partition (overlay/fix156.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix156.py; fi
 echo "local patches applied"

@@ -18,6 +18,9 @@ no device tree and does not boot.
 - Apps no longer think the phone has a compass (the Moto G4 has no magnetometer) (154).
 - Battery apps show the right current: discharging is negative and charging positive, as
   Android expects; the Qualcomm fuel gauge reports it the other way round (155).
+- **Needs the resized system partition.** /system was full (2560 MB). This build is made for
+  3392 MB: flash `athene-system-resize-<date>.zip` (tools/repartition) once before it. The
+  zip checks the partition size and stops with a message on the stock layout (156).
 
 ## LineageOS 24 (Android 17)
 

@@ -132,3 +132,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 153 | camera: motcamera provider rc not installed (its restart loop killed the camera daemon every 5 s, SystemUI froze); AOSP provider: libhwbinder NEEDED dropped, 32-bit system camera.device@1.0 installed |
 | 154 | no compass: android.hardware.sensor.compass marked unavailable (the XT1622 has no magnetometer; AOSP handheld_core_hardware.xml declares it) |
 | 155 | battery current sign: own health HAL (AOSP example + sign flip); qpnp-fg reports discharge as positive, Android expects negative |
+| 156 | /system built for the resized partition (3392 MB, tools/repartition); the zip checks the partition size first and aborts on the stock layout |
