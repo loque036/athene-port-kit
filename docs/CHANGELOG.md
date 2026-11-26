@@ -5,32 +5,39 @@ compile or did not boot are left out, except where they explain a gap. Numbers i
 fixes: see [FIXES.md](FIXES.md) or `git log --grep='^fix N:'`. "Run N" is the build server's
 counter for that LineageOS version.
 
-Flash **boot and system only** on every LineageOS 23.2 and 24 build: their recovery image has
-no device tree and does not boot.
+Flash **boot and system only** on every LineageOS 23.2 and 24 build (from 24 run 19 also
+**product**, which goes to the `oem` partition; the zip does all three): their recovery image
+has no device tree and does not boot.
 
-## Unreleased: LineageOS 24, run 19
+## LineageOS 24 (Android 17)
 
+### 2026-11-26, run 19 (fixes up to 159)
+
+- More room on /system: /product (473 MB of apps and overlays) moved to its own partition,
+  the `oem` partition. On Motorola firmware that holds the carrier's customisation (carrier
+  apps, boot animation); LineageOS never used it. /system went from 11 MB to 483 MB free.
+  Flashing stock firmware puts the carrier contents back (159).
 - Camera services no longer crash loop. The Motorola camera service restarted every 5 seconds
   and killed the camera daemon each time, which stalled the GPU and froze the notification
-  shade and SystemUI for seconds at a time; its startup file is no longer installed. The
-  standard camera service gets past its first missing library (153). Cameras still do not
-  show up.
+  shade and SystemUI for seconds at a time; its startup file is no longer installed (153).
 - Apps no longer think the phone has a compass (the Moto G4 has no magnetometer) (154).
 - Battery apps show the right current: discharging is negative and charging positive, as
-  Android expects; the Qualcomm fuel gauge reports it the other way round (155).
+  Android expects; the Qualcomm fuel gauge reports it the other way round (155). Checked with
+  load: screen on reads about -700 mA, screen off about -130 mA.
 - SELinux, first step: four vendor services (DRM, sensors, fingerprint, Motorola power) run in
-  their own security domains instead of init's. SELinux stays permissive in this build (157).
+  their own security domains instead of init's. SELinux stays permissive (157).
 - New "Blur effects" switch in Moto Settings > Display. Blur behind the notification shade
   roughly doubles the time each shade frame takes on this phone; turning it off makes the shade
   smoother. Takes effect right away (158).
 - Withdrawn: the bigger system partition (156). The resize zip works, but the Motorola
-  bootloader puts the stock partition table back on the next boot.
-- More room on /system: /product (473 MB of apps and overlays) moves to its own partition,
-  the `oem` partition. On Motorola firmware that holds the carrier's customisation (carrier
-  apps, boot animation); LineageOS never used it. /system goes from full to about 470 MB free.
-  Flashing stock firmware puts the carrier contents back (159).
-
-## LineageOS 24 (Android 17)
+  bootloader writes the stock partition table back on the next boot.
+- Boots in about 100 s. Build1 of this run was not released: its system image still had an old
+  `/product` link from earlier builds and stopped in fastboot mode (fixed in 159, build2).
+- Known issues: the standard camera provider now restarts every 5 seconds
+  (`camera.msm8952.so` needs a libui symbol that Android 17 no longer has); it does not freeze
+  the UI. Cameras still do not show up. Installing with TWRP 14.1 build2 needs
+  `ln -s /dev/block/platform/soc.0/7824900.sdhci /dev/block/bootdevice` in the TWRP terminal
+  first (fixed in the next TWRP build).
 
 ### 2026-11-25, run 18 (fixes up to 151)
 
