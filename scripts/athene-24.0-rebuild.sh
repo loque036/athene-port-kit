@@ -21,6 +21,7 @@ P=out/target/product/athene
 Z=$(ls $P/lineage-24.0-*-UNOFFICIAL-athene.zip | sort | tail -1)
 D=/out-zips/athene/$(basename "$Z" | cut -d- -f3)-24.0-$(date +%H%M)
 mkdir -p "$D"; cp -v "$Z" $P/boot.img $P/recovery.img $P/system.img $P/dt.img "$D"/
+[ -f $P/product.img ] && cp -v $P/product.img "$D"/   # local (159): /product on oem
 (cd "$D" && sha256sum *.zip *.img > SHA256SUMS && cat SHA256SUMS)
 ls -l $P/recovery.img
 ccache -s | head -5
