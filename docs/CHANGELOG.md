@@ -38,6 +38,8 @@ has no device tree and does not boot.
   smoother. Takes effect right away (158).
 - Withdrawn: the bigger system partition (156). The resize zip works, but the Motorola
   bootloader writes the stock partition table back on the next boot.
+- Wired headsets work: mic and play/pause button tested with an over-ear headset. Older
+  OMTP-wired earphones (mic and ground swapped) show up as headphones without a mic.
 - Boots in about 100 s. Build1 of this run was not released: its system image still had an old
   `/product` link from earlier builds and stopped in fastboot mode (fixed in 159, build2).
 - Known issues: the standard camera provider now restarts every 5 seconds
