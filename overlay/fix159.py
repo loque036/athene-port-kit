@@ -66,3 +66,13 @@ op = "out/target/product/athene/system/product"
 if os.path.isdir(op) and not os.path.islink(op):
     shutil.rmtree(op)
     print("(159d): removed stale %s" % op)
+
+# Same for the root of the system image: an out/ from before 159 has root/product as a symlink to
+# /system/product. The build's `mkdir -p` for the /product mount point keeps the old symlink, and
+# first stage init then fails with "Failed to mount /product: File exists" and reboots to
+# fastboot (run 19, first boot). Replace it with the empty mount point folder.
+rp = "out/target/product/athene/root/product"
+if os.path.islink(rp):
+    os.remove(rp)
+    os.mkdir(rp, 0o755)
+    print("(159e): replaced stale symlink %s with a folder" % rp)
