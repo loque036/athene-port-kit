@@ -138,3 +138,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 159 | /product on its own partition: the unused oem partition (p45, 656 MB, stock carrier customisation) gets product.img, mounted in first stage; frees 473 MB on /system |
 | 160 | notification shade keeps its colors after screen off/on: ScrimState.UNLOCKED skipped the shade blur colors after display blanking (config_displayBlanksAfterDoze), leaving alpha 0 / black |
 | 161 | deep Doze never started: no significant motion sensor, so DeviceIdleController had no motion sensor; config_autoPowerModeAnyMotionSensor = 30 (Motorola Motion Detect, wake-up) |
+| 162 | XT1622 has no fingerprint sensor: init bind-mounts an unavailable-feature file over android.hardware.fingerprint.xml when ro.boot.hardware.sku=XT1622; other models keep it |

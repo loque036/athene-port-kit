@@ -546,4 +546,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix160.py; fi
 # local (161): deep Doze: motion sensor = Motorola Motion Detect (type 30) (overlay/fix161.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix161.py; fi
+# local (162): no fingerprint feature on the XT1622 (bootloader SKU) (overlay/fix162.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix162.py; fi
 echo "local patches applied"
