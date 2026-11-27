@@ -548,4 +548,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix161.py; fi
 # local (162): no fingerprint feature on the XT1622 (bootloader SKU) (overlay/fix162.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix162.py; fi
+# local (163): hotspot MAC randomization off (prima beacons with its fixed address) (overlay/fix163.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix163.py; fi
 echo "local patches applied"

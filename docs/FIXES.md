@@ -139,3 +139,4 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 160 | notification shade keeps its colors after screen off/on: ScrimState.UNLOCKED skipped the shade blur colors after display blanking (config_displayBlanksAfterDoze), leaving alpha 0 / black |
 | 161 | deep Doze never started: no significant motion sensor, so DeviceIdleController had no motion sensor; config_autoPowerModeAnyMotionSensor = 30 (Motorola Motion Detect, wake-up) |
 | 162 | XT1622 has no fingerprint sensor: init bind-mounts an unavailable-feature file over android.hardware.fingerprint.xml when ro.boot.hardware.sku=XT1622; other models keep it |
+| 163 | Wi-Fi hotspot authentication error: Android 17 randomizes the hotspot MAC, prima keeps its fixed BSSID, clients drop EAPOL msg 1 from the random address; RRO WifiOverlayAthene sets config_wifi_ap_mac_randomization_supported=false (WIFI_HIDL_FEATURE_DISABLE_AP_MAC_RANDOMIZATION is no longer read) |
