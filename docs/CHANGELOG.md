@@ -11,6 +11,7 @@ has no device tree and does not boot.
 
 ## Unreleased: LineageOS 24, run 20
 
+- Deep Doze works: Android needs a motion sensor to confirm the phone is lying still and did not find one, so only light Doze ran. It now uses the sensor hub's Motion Detect sensor (161).
 - The notification shade keeps its look after the screen turns off and on. Before, the
   two-tone shade (dark top, lighter notification card) was gone after every screen off with blur
   on, leaving only the raw blur, and with blur off the shade turned black. Cause: this phone's

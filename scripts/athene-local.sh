@@ -544,4 +544,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix159.py; fi
 # local (160): shade keeps its colors after screen off/on (ScrimState UNLOCKED after display blanking) (overlay/fix160.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix160.py; fi
+# local (161): deep Doze: motion sensor = Motorola Motion Detect (type 30) (overlay/fix161.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix161.py; fi
 echo "local patches applied"
