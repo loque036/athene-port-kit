@@ -47,6 +47,6 @@ if "local (163)" in s:
     print("(163): already")
 else:
     open(p, "w").write(s + "\n# local (163): hotspot MAC randomization off (prima)\n"
-                       "PRODUCT_PACKAGES += \\n"
+                       "PRODUCT_PACKAGES += \\\n"
                        "    WifiOverlayAthene\n")
     print("(163): ok")

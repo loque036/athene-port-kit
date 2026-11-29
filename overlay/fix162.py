@@ -29,9 +29,9 @@ if "local (162)" in s:
     print("(162): already")
 else:
     open(p, "w").write(s + "\n# local (162): no fingerprint feature on the XT1622\n"
-                       "PRODUCT_COPY_FILES += \\n"
+                       "PRODUCT_COPY_FILES += \\\n"
                        "    device/motorola/athene/configs/permissions/athene_no_fingerprint.xml:"
-                       "$(TARGET_COPY_OUT_VENDOR)/etc/athene/no_fingerprint.xml \\n"
+                       "$(TARGET_COPY_OUT_VENDOR)/etc/athene/no_fingerprint.xml \\\n"
                        "    device/motorola/athene/rootdir/etc/init.athene.sku.rc:"
                        "$(TARGET_COPY_OUT_VENDOR)/etc/init/init.athene.sku.rc\n")
     print("(162): ok")
