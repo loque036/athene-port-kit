@@ -1,0 +1,39 @@
+From d39434cc058758b1d2516a60eab1dd69b4de9743 Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 03:27:55 +0100
+Subject: [PATCH] local: usb: f_fs: drop the cancel reference on aio requests
+
+The f_fs AIO support was backported from a newer kernel, where
+kiocb_cancel() takes no reference. On 3.10 it does, and the cancel
+hook has to drop it (see ep_aio_cancel in gadgetfs). ffs_aio_cancel
+did not, so when adbd cancels its pending reads (switching from
+mtp,adb to adb) the requests keep the endpoint file open forever:
+ffs->opened stays at 1 and the next adbd gets EBUSY on ep0 until a
+reboot.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/usb/gadget/f_fs.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/usb/gadget/f_fs.c b/drivers/usb/gadget/f_fs.c
+index 5fd0827c966..09a280ac3c8 100644
+--- a/drivers/usb/gadget/f_fs.c
++++ b/drivers/usb/gadget/f_fs.c
+@@ -1122,6 +1122,13 @@ static int ffs_aio_cancel(struct kiocb *kiocb)
+ 	else
+ 		value = -EINVAL;
+ 	spin_unlock_irq(&epfile->ffs->eps_lock);
++	/*
++	 * kiocb_cancel() on 3.10 takes a reference on the kiocb before calling
++	 * the cancel hook and leaves it to the hook to drop it (gadgetfs does
++	 * the same). Without this every cancelled request keeps its file, so
++	 * the epfile is never released and ep0 stays EBUSY for the next adbd.
++	 */
++	aio_put_req(kiocb);
+ 	return value;
+ }
+ static ssize_t ffs_epfile_aio_write(struct kiocb *kiocb,
+-- 
+2.43.0
+
