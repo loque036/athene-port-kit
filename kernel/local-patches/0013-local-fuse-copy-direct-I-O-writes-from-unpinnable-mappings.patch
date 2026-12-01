@@ -1,0 +1,86 @@
+(167): camera.msm8952.so NEEDED libadsprpc.so
+(167): camera.msm8952.so already
+c75e272081e0ac3a7e1b9a281052e154d2d58ff36991cc8a9ea24f33982464f7  vendor/motorola/athene/proprietary/vendor/lib/hw/camera.msm8952.so
+c75e272081e0ac3a7e1b9a281052e154d2d58ff36991cc8a9ea24f33982464f7  /fast/athene/tmp/cam167.so
+From 09668b82f33577bccb9722ac448e7319ff670107 Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 00:36:29 +0100
+Subject: [PATCH] local: fuse: copy direct-I/O writes from unpinnable mappings
+
+get_user_pages cannot pin a VM_PFNMAP/VM_IO mapping, such as an ion
+buffer a media codec hands to an app. A direct-I/O write from one to a
+FUSE file (/sdcard) failed with -EFAULT, so video recording stopped
+after the first audio sample. Copy such writes into new pages instead.
+---
+ fs/fuse/file.c | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index 024ac1989cb..380c26b38be 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -1362,6 +1362,50 @@ static inline size_t fuse_get_frag_size(const struct iov_iter *ii,
+ 	return min(iov_iter_single_seg_count(ii), max_size);
+ }
+ 
++/*
++ * local (167): get_user_pages cannot pin a VM_PFNMAP/VM_IO mapping, such as an
++ * ion buffer that a media codec hands to an app, so a direct-I/O write from one
++ * failed with -EFAULT (video recording to /sdcard stopped after the first audio
++ * sample). For writes, copy the data into new pages instead; copy_from_user works
++ * on any mapping. fuse_release_user_pages() frees them with put_page().
++ */
++static int fuse_bounce_user_pages(struct page **pages, unsigned long user_addr,
++				  unsigned offset, size_t frag_size,
++				  unsigned npages)
++{
++	size_t done = 0;
++	unsigned i;
++	int err;
++
++	frag_size = min_t(size_t, frag_size, (npages << PAGE_SHIFT) - offset);
++	for (i = 0; i < npages; i++) {
++		size_t start = i ? 0 : offset;
++		size_t len = min_t(size_t, PAGE_SIZE - start, frag_size - done);
++		void *kaddr;
++
++		pages[i] = alloc_page(GFP_KERNEL);
++		if (!pages[i]) {
++			err = -ENOMEM;
++			goto fail;
++		}
++		kaddr = kmap(pages[i]);
++		err = copy_from_user(kaddr + start,
++				     (const void __user *)(user_addr + done),
++				     len) ? -EFAULT : 0;
++		kunmap(pages[i]);
++		if (err) {
++			__free_page(pages[i]);
++			goto fail;
++		}
++		done += len;
++	}
++	return npages;
++fail:
++	while (i--)
++		put_page(pages[i]);
++	return err;
++}
++
+ static int fuse_get_user_pages(struct fuse_req *req, struct iov_iter *ii,
+ 			       size_t *nbytesp, int write)
+ {
+@@ -1397,6 +1441,10 @@ static int fuse_get_user_pages(struct fuse_req *req, struct iov_iter *ii,
+ 
+ 		ret = get_user_pages_fast(user_addr, npages, !write,
+ 					  &req->pages[req->num_pages]);
++		if (ret == -EFAULT && write)
++			ret = fuse_bounce_user_pages(&req->pages[req->num_pages],
++						     user_addr, offset, frag_size,
++						     npages);
+ 		if (ret < 0)
+ 			return ret;
+ 
+-- 
+2.43.0
+

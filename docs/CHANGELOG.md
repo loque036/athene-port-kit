@@ -9,6 +9,10 @@ Flash **boot and system only** on every LineageOS 23.2 and 24 build (from 24 run
 **product**, which goes to the `oem` partition; the zip does all three): their recovery image
 has no device tree and does not boot.
 
+## Unreleased: LineageOS 24, next build
+
+- Video recording works (167). Two causes: the camera service crashed when Aperture switched to video (a Qualcomm DSP library was unloaded while a thread still needed it; it now stays loaded), and saving the video failed with "Bad address" (the kernel could not write data straight from the encoder's memory to internal storage; it now copies it first). New kernel. Tested by patching the running phone and booting the new kernel without flashing: a 10 s 1080p video with sound was saved (H.264 and AAC, complete file).
+
 ## LineageOS 24 (Android 17)
 
 ### 2026-12-01, run 21 (fixes up to 166)

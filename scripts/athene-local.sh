@@ -554,4 +554,7 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 # imports in camera.msm8952 and libmmcamera2_isp_modules), libshims_justshoot for libjustshoot,
 # camera provider as hwbinder in VINTF (overlay/fix166.py, overlay/fix166/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix166.py; fi
+# local (167): video recording: libadsprpc NEEDED by the camera HAL (its pthread key destructor
+# outlived the library); kernel FUSE copies direct-I/O writes from ion mappings (local-patches/0013)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix167.py; fi
 echo "local patches applied"
