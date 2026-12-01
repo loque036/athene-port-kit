@@ -11,7 +11,7 @@ has no device tree and does not boot.
 
 ## Unreleased: LineageOS 24, next build
 
-- Battery in Doze (not yet tested on the phone): the kernel sent a dummy input event to every button and touch device each time the phone woke briefly from sleep, which kept waking the system again. In two hours of deep Doze the phone was awake a third of the time and used 13%. The event is now only sent when a button really was released (165). New kernel.
+- The kernel no longer sends a dummy input event to every button and touch device each time the phone wakes briefly from sleep; it is now only sent when a button really was released (165). New kernel. Tested: the input wakeups are gone (about 11,400 per device in 2 h before, none after), but the battery drain in Doze is not fixed yet. The phone still wakes about once a second without a reported wakeup interrupt, so it is awake about a third of the time with the screen off. Under investigation.
 
 ## Unreleased: LineageOS 24, run 20
 
