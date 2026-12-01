@@ -9,12 +9,12 @@ Flash **boot and system only** on every LineageOS 23.2 and 24 build (from 24 run
 **product**, which goes to the `oem` partition; the zip does all three): their recovery image
 has no device tree and does not boot.
 
-## Unreleased: LineageOS 24, next build
-
-- The kernel no longer sends a dummy input event to every button and touch device each time the phone wakes briefly from sleep; it is now only sent when a button really was released (165). New kernel. Tested: the input wakeups are gone (about 11,400 per device in 2 h before, none after). The battery drain seen in that Doze test was caused by the test itself: an open wireless adb connection wakes the phone about once a second. Without it the phone woke 5 times in 10 minutes and was awake 2% of the time with the screen off. A 2 h Doze test without adb then used no measurable battery (57% to 57%): 26 wakeups, awake 0.7% of the time, deep idle the whole time.
-- Cameras work (166). Both cameras show up, the preview runs and photos are taken (the hardware JPEG encoder ran at the full 4160x3120). The Motorola camera driver was built for Android 7 and needed several fixes: a small compatibility library for code Android 17 changed, a fix for a crash when the camera closes, and a corrected service declaration. Tested so far by patching the running phone; still to check on the build: what the preview shows and that photos are saved.
-
 ## LineageOS 24 (Android 17)
+
+### 2026-12-01, run 21 (fixes up to 166)
+
+- Cameras work (166). Both cameras show up in Aperture, the preview is correct (sharp, right way up, normal colours), photos are saved at the full 4160x3120, and the flash works. Aperture stayed open for minutes without crashing. The Motorola camera driver was built for Android 7 and needed several fixes: a small compatibility library for code Android 17 changed, a fix for a crash when the camera closes, and a corrected service declaration. Still broken: video recording stops with a crash after about 1 s, and the flashlight toggle does nothing.
+- The kernel no longer sends a dummy input event to every button and touch device each time the phone wakes briefly from sleep; it is now only sent when a button really was released (165). New kernel. Tested: the input wakeups are gone (about 11,400 per device in 2 h before, none after). The battery drain seen in that Doze test was caused by the test itself: an open wireless adb connection wakes the phone about once a second. Without it the phone woke 5 times in 10 minutes and was awake 2% of the time with the screen off. A 2 h Doze test without adb then used no measurable battery (57% to 57%): 26 wakeups, awake 0.7% of the time, deep idle the whole time.
 
 ### 2026-11-29, run 20 (fixes up to 164)
 
