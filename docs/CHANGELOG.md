@@ -11,9 +11,11 @@ has no device tree and does not boot.
 
 ## Unreleased: LineageOS 24, next build
 
-- The kernel no longer sends a dummy input event to every button and touch device each time the phone wakes briefly from sleep; it is now only sent when a button really was released (165). New kernel. Tested: the input wakeups are gone (about 11,400 per device in 2 h before, none after). The battery drain seen in that Doze test was caused by the test itself: an open wireless adb connection wakes the phone about once a second. Without it the phone woke 5 times in 10 minutes and was awake 2% of the time with the screen off.
+- The kernel no longer sends a dummy input event to every button and touch device each time the phone wakes briefly from sleep; it is now only sent when a button really was released (165). New kernel. Tested: the input wakeups are gone (about 11,400 per device in 2 h before, none after). The battery drain seen in that Doze test was caused by the test itself: an open wireless adb connection wakes the phone about once a second. Without it the phone woke 5 times in 10 minutes and was awake 2% of the time with the screen off. A 2 h Doze test without adb then used no measurable battery (57% to 57%): 26 wakeups, awake 0.7% of the time, deep idle the whole time.
 
-## Unreleased: LineageOS 24, run 20
+## LineageOS 24 (Android 17)
+
+### 2026-11-29, run 20 (fixes up to 164)
 
 - USB: switching from File transfer back to charging no longer drops adb until a reboot. The kernel kept a USB endpoint open after adb cancelled its pending reads, so the restarted adb could not open the USB connection (164). New kernel. Tested: six File transfer and charging round trips, adb stayed connected.
 - Wi-Fi hotspot: clients connect again instead of failing with an authentication error. The hotspot used a random address that the Wi-Fi chip does not use, so connecting phones rejected the handshake as a wrong password (163).
@@ -23,8 +25,6 @@ has no device tree and does not boot.
   two-tone shade (dark top, lighter notification card) was gone after every screen off with blur
   on, leaving only the raw blur, and with blur off the shade turned black. Cause: this phone's
   display is blanked when it wakes, and that path skipped the shade colors (160).
-
-## LineageOS 24 (Android 17)
 
 ### 2026-11-26, run 19 (fixes up to 159)
 
