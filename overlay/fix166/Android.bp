@@ -1,0 +1,19 @@
+// local (166): camera shims, replace the old libshims/camera (Android.mk + camera.cpp, loaded
+// through TARGET_LD_SHIM_LIBS, which the Android 17 linker no longer has).
+
+// Old-ABI android::Fence and a tolerant pthread_mutex_destroy for the vendor camera blobs.
+cc_library_shared {
+    name: "libshims_camera",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["camera_vendor.c"],
+    cflags: ["-Wall", "-Werror"],
+}
+
+// sensorservice V1_0 toString(Result) for /system/lib/libjustshoot.so.
+cc_library_shared {
+    name: "libshims_justshoot",
+    compile_multilib: "32",
+    srcs: ["justshoot.cpp"],
+    cflags: ["-Wall", "-Werror"],
+}

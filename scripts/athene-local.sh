@@ -550,4 +550,8 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix162.py; fi
 # local (163): hotspot MAC randomization off (prima beacons with its fixed address) (overlay/fix163.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix163.py; fi
+# local (166): cameras work: vendor libshims_camera with old-ABI Fence + tolerant mutex destroy (renamed
+# imports in camera.msm8952 and libmmcamera2_isp_modules), libshims_justshoot for libjustshoot,
+# camera provider as hwbinder in VINTF (overlay/fix166.py, overlay/fix166/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix166.py; fi
 echo "local patches applied"
