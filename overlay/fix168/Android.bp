@@ -1,0 +1,12 @@
+// local (168): camera HAL wrapper with torch support (camera_wrapper.c). Selected by
+// ro.hardware.camera=athene; loads Motorola's camera.msm8952.so.
+cc_library_shared {
+    name: "camera.athene",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "32",
+    srcs: ["camera_wrapper.c"],
+    header_libs: ["libhardware_headers"],
+    shared_libs: ["liblog"],
+    cflags: ["-Wall", "-Werror", "-fvisibility=hidden"],
+}

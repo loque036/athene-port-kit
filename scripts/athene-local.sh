@@ -557,4 +557,7 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 # local (167): video recording: libadsprpc NEEDED by the camera HAL (its pthread key destructor
 # outlived the library); kernel FUSE copies direct-I/O writes from ion mappings (local-patches/0013)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix167.py; fi
+# local (168): flashlight: camera.athene HAL wrapper adds set_torch_mode (msm torch LED), ro.hardware.camera=athene
+# (overlay/fix168.py, overlay/fix168/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix168.py; fi
 echo "local patches applied"
