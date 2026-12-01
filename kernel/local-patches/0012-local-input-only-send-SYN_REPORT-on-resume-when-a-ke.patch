@@ -1,0 +1,44 @@
+From 8c0d6a4283a68332b6bcd461b94b4ee4bf9b500b Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 09:43:58 +0100
+Subject: [PATCH] local: input: only send SYN_REPORT on resume when a key was
+ released
+
+---
+ drivers/input/input.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/input/input.c b/drivers/input/input.c
+index 73177835a4f..34e71343061 100644
+--- a/drivers/input/input.c
++++ b/drivers/input/input.c
+@@ -669,6 +669,7 @@ EXPORT_SYMBOL(input_close_device);
+  */
+ static void input_dev_release_keys(struct input_dev *dev)
+ {
++	bool need_sync = false;
+ 	int code;
+ 
+ 	if (is_event_supported(EV_KEY, dev->evbit, EV_MAX)) {
+@@ -676,9 +677,17 @@ static void input_dev_release_keys(struct input_dev *dev)
+ 			if (is_event_supported(code, dev->keybit, KEY_MAX) &&
+ 			    __test_and_clear_bit(code, dev->key)) {
+ 				input_pass_event(dev, EV_KEY, code, 0);
++				need_sync = true;
+ 			}
+ 		}
+-		input_pass_event(dev, EV_SYN, SYN_REPORT, 1);
++		/*
++		 * Only report when a key was really released. An empty
++		 * SYN_REPORT on every resume wakes every evdev reader (and
++		 * takes its wakelock), which keeps the phone from staying
++		 * suspended in Doze.
++		 */
++		if (need_sync)
++			input_pass_event(dev, EV_SYN, SYN_REPORT, 1);
+ 	}
+ }
+ 
+-- 
+2.43.0
+

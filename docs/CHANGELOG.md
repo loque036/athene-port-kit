@@ -9,6 +9,10 @@ Flash **boot and system only** on every LineageOS 23.2 and 24 build (from 24 run
 **product**, which goes to the `oem` partition; the zip does all three): their recovery image
 has no device tree and does not boot.
 
+## Unreleased: LineageOS 24, next build
+
+- Battery in Doze (not yet tested on the phone): the kernel sent a dummy input event to every button and touch device each time the phone woke briefly from sleep, which kept waking the system again. In two hours of deep Doze the phone was awake a third of the time and used 13%. The event is now only sent when a button really was released (165). New kernel.
+
 ## Unreleased: LineageOS 24, run 20
 
 - USB: switching from File transfer back to charging no longer drops adb until a reboot. The kernel kept a USB endpoint open after adb cancelled its pending reads, so the restarted adb could not open the USB connection (164). New kernel. Tested: six File transfer and charging round trips, adb stayed connected.
