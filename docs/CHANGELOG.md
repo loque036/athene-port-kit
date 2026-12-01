@@ -12,6 +12,8 @@ has no device tree and does not boot.
 ## Unreleased: LineageOS 24, next build
 
 - Video recording works (167). Two causes: the camera service crashed when Aperture switched to video (a Qualcomm DSP library was unloaded while a thread still needed it; it now stays loaded), and saving the video failed with "Bad address" (the kernel could not write data straight from the encoder's memory to internal storage; it now copies it first). New kernel. Tested by patching the running phone and booting the new kernel without flashing: a 10 s 1080p video with sound was saved (H.264 and AAC, complete file).
+- The flashlight tile works (168). Motorola's camera driver is older than Android's torch support, and Android 17 no longer has the old workaround, so the tile was never available. A small wrapper around the driver now adds the torch and switches the flash LED. Tested so far: the tile is available, and it turns unavailable while the camera is in use. Still to check on the build: that the LED lights.
+- Videos play (169). Every video stayed black at 0:00 in the gallery: the display memory allocator sent video decoder buffers to a memory area for the camera that this kernel does not have, so the decoder never got its buffers. Those buffers now use the normal memory area. Still to check on the build.
 
 ## LineageOS 24 (Android 17)
 
