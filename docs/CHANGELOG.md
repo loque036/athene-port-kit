@@ -12,6 +12,7 @@ has no device tree and does not boot.
 ## Unreleased: LineageOS 24, next build
 
 - The camera no longer crashes after taking a photo (170). Each time the camera closed after a photo, the camera service crashed and restarted, which made apps that opened the camera right after wait or fail (the ROM test app hung, and the system showed "isn't responding"). A library used by the JPEG encoder was unloaded while a camera thread still needed it; it now stays loaded. Tested by patching the running phone: photo, close, no crash.
+- The camera no longer crashes when switching modes (172). Going from photo to video and between the front and back cameras crashed the camera service, because each mode unloaded the previous mode's tuning data while autofocus still used it. All tuning data now stays loaded (3.3 MB). Tested by patching the running phone: repeated switches in Aperture and the ROM test app's camera tests, no crash.
 
 ## LineageOS 24 (Android 17)
 

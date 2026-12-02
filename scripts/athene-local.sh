@@ -565,4 +565,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix169.py; fi
 # local (170): camera provider crash after a photo: keep libcrypto loaded (overlay/fix170.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix170.py; fi
+# local (172): camera daemon crash on mode switch: keep all chromatix tuning libs loaded (overlay/fix172.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix172.py; fi
 echo "local patches applied"
