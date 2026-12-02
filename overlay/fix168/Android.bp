@@ -9,6 +9,7 @@ cc_library_shared {
     // camera_common.h includes system/camera_vendor_tags.h; no header-only library exports it
     include_dirs: ["system/media/camera/include"],
     header_libs: ["libhardware_headers"],
-    shared_libs: ["liblog"],
+    // libcamera_metadata: 173 edits camera 1's static metadata (no RAW)
+    shared_libs: ["liblog", "libcamera_metadata"],
     cflags: ["-Wall", "-Werror", "-fvisibility=hidden"],
 }
