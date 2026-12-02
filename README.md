@@ -2,8 +2,8 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_21)-brightgreen)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--12--01-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_22)-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--12--02-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 Unofficial LineageOS builds for the **Motorola Moto G4 (athene, XT1622)**, from LineageOS 17.1 up to
@@ -35,31 +35,32 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-01 run 21 (fixes up to 166), from on-device tests. Numbers in brackets
+Status of build 2026-12-02 run 22 (fixes up to 169), from on-device tests. Numbers in brackets
 are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; baseband version empty (modem firmware not loaded) |
 | **Touch**: 10 points, ~170 Hz, whole screen | **GPS**: no position; the GNSS engine runs on the modem, so it waits for the modem |
-| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Video recording and playback**: fixed for the next build (167, 169) |
-| **Cameras**: rear and front, preview, photos at 4160x3120, flash (153, 166) | **Flashlight tile**: fixed for the next build (168) |
-| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **FM radio**: the Wi-Fi/Bluetooth chip never opens its FM channel |
-| **Wi-Fi hotspot**: clients connect and get internet (147, 163) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
-| **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer (130, 133, 134, 136, 137) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
-| **Bluetooth audio**: headphones and speakers, aptX, equalizer, headphone buttons (148) | **SELinux**: permissive (first services moved to their own domains: 157) |
-| **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume | **GPU stress test**: 5.5 FPS average (warning) |
-| **Headphone jack**: playback, headset mic and play/pause button | |
-| **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) | |
-| **Hardware video codecs**: H.264, VP8, MPEG-4, H.263, MPEG-2; software HEVC, VP9, AV1; screen capture | |
-| **Storage**: internal storage, SD card (read, write, eject, remount) | |
-| **Battery**: charging, charging while off, battery saver, CPU scaling, thermal sensors, correct current readings (155) | |
-| **Sleep**: deep sleep (146), deep Doze (161); 2 h of Doze screen off used no measurable battery (165) | |
-| **Buttons**: power, volume, navigation gestures | |
-| **Vibration** and **notification LED** | |
-| **Alarms** (also when powered off), notifications, WebView | |
-| **Widevine DRM**: L3, standard definition streaming (138); ClearKey | |
-| **USB**: MTP and PTP file transfer, adb, switching modes without losing adb (164) | |
+| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **FM radio**: the Wi-Fi/Bluetooth chip never opens its FM channel |
+| **Cameras**: rear and front, preview, photos at 4160x3120, flash, video recording (153, 166, 167) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
+| **Flashlight tile** (168) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
+| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **SELinux**: permissive (first services moved to their own domains: 157) |
+| **Wi-Fi hotspot**: clients connect and get internet (147, 163) | **GPU stress test**: 5.5 FPS average (warning) |
+| **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer (130, 133, 134, 136, 137) |  |
+| **Bluetooth audio**: headphones and speakers, aptX, equalizer, headphone buttons (148) |  |
+| **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume |  |
+| **Headphone jack**: playback, headset mic and play/pause button |  |
+| **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) |  |
+| **Hardware video codecs**: H.264, VP8, MPEG-4, H.263, MPEG-2; software HEVC, VP9, AV1; video playback in the gallery (169); screen capture |  |
+| **Storage**: internal storage, SD card (read, write, eject, remount) |  |
+| **Battery**: charging, charging while off, battery saver, CPU scaling, thermal sensors, correct current readings (155) |  |
+| **Sleep**: deep sleep (146), deep Doze (161); 2 h of Doze screen off used no measurable battery (165) |  |
+| **Buttons**: power, volume, navigation gestures |  |
+| **Vibration** and **notification LED** |  |
+| **Alarms** (also when powered off), notifications, WebView |  |
+| **Widevine DRM**: L3, standard definition streaming (138); ClearKey |  |
+| **USB**: MTP and PTP file transfer, adb, switching modes without losing adb (164) |  |
 
 Not tested on 24 yet: Bluetooth calls, USB tethering.
 The XT1622 has no fingerprint sensor (162), NFC or compass (154).

@@ -11,11 +11,15 @@ has no device tree and does not boot.
 
 ## Unreleased: LineageOS 24, next build
 
-- Video recording works (167). Two causes: the camera service crashed when Aperture switched to video (a Qualcomm DSP library was unloaded while a thread still needed it; it now stays loaded), and saving the video failed with "Bad address" (the kernel could not write data straight from the encoder's memory to internal storage; it now copies it first). New kernel. Tested by patching the running phone and booting the new kernel without flashing: a 10 s 1080p video with sound was saved (H.264 and AAC, complete file).
-- The flashlight tile works (168). Motorola's camera driver is older than Android's torch support, and Android 17 no longer has the old workaround, so the tile was never available. A small wrapper around the driver now adds the torch and switches the flash LED. Tested by switching the LED by hand (it lights) and with the wrapper loaded on the phone: the tile turns the LED on and off, and is unavailable while the camera is in use.
-- Videos play (169). Every video stayed black at 0:00 in the gallery: the display memory allocator sent video decoder buffers to a memory area for the camera that this kernel does not have, so the decoder never got its buffers. Those buffers now use the normal memory area. Still to check on the build.
+Nothing yet.
 
 ## LineageOS 24 (Android 17)
+
+### 2026-12-02, run 22 (fixes up to 169)
+
+- Video recording works (167). Two causes: the camera service crashed when Aperture switched to video (a Qualcomm DSP library was unloaded while a thread still needed it; it now stays loaded), and saving the video failed with "Bad address" (the kernel could not write data straight from the encoder's memory to internal storage; it now copies it first). New kernel. Tested on the build: an 8 s 1080p video was saved as a complete file.
+- The flashlight tile works (168). Motorola's camera driver is older than Android's torch support, and Android 17 no longer has the old workaround, so the tile was never available. A small wrapper around the driver now adds the torch and switches the flash LED. Tested on the build: the tile turns the LED on and off.
+- Videos play (169). Every video stayed black at 0:00 in the gallery: the display memory allocator sent video decoder buffers to a memory area for the camera that this kernel does not have, so the decoder never got its buffers. Those buffers now use the normal memory area. Tested on the build: the new video plays in the gallery with picture and progress, no decoder errors.
 
 ### 2026-12-01, run 21 (fixes up to 166)
 
