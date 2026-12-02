@@ -567,4 +567,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix170.py; fi
 # local (172): camera daemon crash on mode switch: keep all chromatix tuning libs loaded (overlay/fix172.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix172.py; fi
+# local (174): kernel leaves eMMC command queueing off (UI freezes on an incomplete read under memory pressure);
+# shipped in the prebuilt kernel installed by fix113 (local-patches/0014)
 echo "local patches applied"
