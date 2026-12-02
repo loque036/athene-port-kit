@@ -3,8 +3,9 @@
 # is never available (Android 13 dropped the camera service's fallback that opened the camera
 # with FLASH_MODE_TORCH). New vendor HAL module camera.athene (overlay/fix168/camera_wrapper.c),
 # picked by ro.hardware.camera=athene: it passes everything through to camera.msm8952.so,
-# reports API 2.4 and switches the flash LED through the msm camera-flash torch LED
-# (/sys/class/leds/torch-light0), which the camera provider (cameraserver) may now write.
+# reports API 2.4 and switches the flash LED through the qpnp flash LED driver (led:torch_0
+# for the current, led:switch to fire it). Those nodes now belong to group camera, which the
+# camera provider (user cameraserver) is in.
 # Run from /src.
 import os, shutil, sys
 sys.path.insert(0, "/jobs/overlay")
@@ -27,9 +28,8 @@ edit(TAG, "device/motorola/athene/device.mk",
      "PRODUCT_PACKAGES += camera.athene\n"
      "PRODUCT_VENDOR_PROPERTIES += ro.hardware.camera=athene\n")
 
-edit(TAG, "device/motorola/athene/rootdir/etc/init.qcom.rc",
-     "    chmod 0664 /sys/class/leds/led:torch_1/brightness\n",
-     "    chmod 0664 /sys/class/leds/led:torch_1/brightness\n"
-     "    # local (168): flashlight, written by the camera HAL wrapper (camera.athene)\n"
-     "    chown cameraserver cameraserver /sys/class/leds/torch-light0/brightness\n"
-     "    chmod 0664 /sys/class/leds/torch-light0/brightness\n")
+for led in ("led:switch", "led:torch_0"):
+    edit(TAG, "device/motorola/athene/rootdir/etc/init.qcom.rc",
+         "    chown system system /sys/class/leds/%s/brightness\n" % led,
+         "    # local (168): group camera for the flashlight in the camera HAL wrapper\n"
+         "    chown system camera /sys/class/leds/%s/brightness\n" % led)

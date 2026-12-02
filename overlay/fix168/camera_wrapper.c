@@ -6,7 +6,9 @@
  * (Before Android 13, the camera service could fall back to opening the camera with
  * FLASH_MODE_TORCH; that fallback is gone.) This module (camera.athene, selected by
  * ro.hardware.camera=athene) loads the Motorola module, passes everything through, reports
- * API 2.4 and drives the flash LED through the msm camera-flash torch LED in sysfs.
+ * API 2.4 and drives the flash LED through the qpnp flash LED driver in sysfs: the torch
+ * current (led:torch_0) and the switch LED that fires it (led:switch). (The msm camera-flash
+ * torch LED, torch-light0, only sets the torch current and leaves the switch off.)
  * While a camera is open the torch is off and reported as not available.
  */
 #include <dlfcn.h>
@@ -25,7 +27,8 @@
 #define LOG_TAG "CameraWrapper"
 
 #define VENDOR_MODULE "camera.msm8952.so"
-#define TORCH_PATH "/sys/class/leds/torch-light0/brightness"
+#define TORCH_PATH "/sys/class/leds/led:torch_0/brightness"
+#define SWITCH_PATH "/sys/class/leds/led:switch/brightness"
 #define TORCH_ON "100"
 #define TORCH_CAMERA 0
 #define MAX_OPEN 4
@@ -59,18 +62,27 @@ static int load_vendor(void) {
     return 0;
 }
 
-static int write_torch(int on) {
-    int fd = open(TORCH_PATH, O_WRONLY | O_CLOEXEC);
+static int write_node(const char* path, const char* v) {
+    int fd = open(path, O_WRONLY | O_CLOEXEC);
     if (fd < 0) {
-        ALOGE("open %s: %s", TORCH_PATH, strerror(errno));
+        ALOGE("open %s: %s", path, strerror(errno));
         return -errno;
     }
-    const char* v = on ? TORCH_ON : "0";
     ssize_t n = write(fd, v, strlen(v));
     int err = n < 0 ? -errno : 0;
     close(fd);
-    if (err) ALOGE("write %s: %s", TORCH_PATH, strerror(-err));
+    if (err) ALOGE("write %s: %s", path, strerror(-err));
     return err;
+}
+
+static int write_torch(int on) {
+    if (on) {
+        int err = write_node(TORCH_PATH, TORCH_ON);
+        return err ? err : write_node(SWITCH_PATH, "1");
+    }
+    int err = write_node(SWITCH_PATH, "0");
+    int err2 = write_node(TORCH_PATH, "0");
+    return err ? err : err2;
 }
 
 static void torch_status(int status) {
