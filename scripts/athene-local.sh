@@ -563,4 +563,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 # local (169): video playback: gralloc no longer maps usage 0x00400000 (now VIDEO_DECODER) to the
 # missing ION camera heap (overlay/fix169.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix169.py; fi
+# local (170): camera provider crash after a photo: keep libcrypto loaded (overlay/fix170.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix170.py; fi
 echo "local patches applied"
