@@ -580,4 +580,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix179.py; fi
 # local (182): SELinux step 2: device/athene-local policy dir (labels, motosh + panel HAL domains, rules) + modem fs context (overlay/fix182.py, overlay/fix182/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix182.py || echo "!!! PATCH FAILED: (182)"; fi
+# local (183): SELinux step 3: more labels and rules (vendor dir athene-local3), system_ext domains for perfservice, qtelephony, dataservice_app (overlay/fix183.py, overlay/fix183/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix183.py || echo "!!! PATCH FAILED: (183)"; fi
 echo "local patches applied"

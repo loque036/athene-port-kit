@@ -1,0 +1,23 @@
+# local (183): SELinux step 3 (system_ext policy).
+# perfservice (QTI perf boost, registers vendor.perfservice) ran in init's domain; domain from
+# device/qcom/sepolicy generic, which this tree does not include.
+type vendor_perfservice, domain, coredomain;
+type vendor_perfservice_exec, exec_type, system_file_type, file_type;
+type vendor_perf_service, service_manager_type;
+init_daemon_domain(vendor_perfservice)
+add_service(vendor_perfservice, vendor_perf_service)
+binder_use(vendor_perfservice)
+binder_call(vendor_perfservice, system_server)
+binder_service(vendor_perfservice)
+allow { system_server surfaceflinger bootanim } vendor_perf_service:service_manager find;
+
+# QTI telephony service and data service (system_ext apps)
+allow qtelephony radio_service:service_manager find;
+get_prop(dataservice_app, vendor_default_prop)
+
+# Core domains (types only visible to platform-side policy)
+# eMMC stats: the 3.10 block sysfs path has no label of its own
+allow storaged sysfs:file r_file_perms;
+# 3.10: bpf fs and cgroup2 objects get no per-path labels
+allow network_stack fs_bpf:file { read write };
+allow zygote unlabeled:file w_file_perms;

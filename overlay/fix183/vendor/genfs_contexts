@@ -1,0 +1,7 @@
+# local (183): 3.10 sysfs/proc paths
+genfscon sysfs /devices/soc.0/qcom,gpubw.39/devfreq          u:object_r:sysfs_devfreq:s0
+genfscon sysfs /devices/platform/kcal_ctrl.0                 u:object_r:sysfs_kcal:s0
+# prefix match: every HMP scheduler tunable written by init.qcom.power.rc
+genfscon proc /sys/kernel/sched_                              u:object_r:proc_sched:s0
+genfscon proc /sys/kernel/printk                              u:object_r:proc_athene_kernel:s0
+genfscon proc /sys/kernel/power_aware_timer_migration         u:object_r:proc_athene_kernel:s0

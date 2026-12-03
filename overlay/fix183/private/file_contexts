@@ -1,0 +1,2 @@
+# local (183): Moto's QTI perf service blob lives in /system/bin, not system_ext
+/system/bin/perfservice     u:object_r:vendor_perfservice_exec:s0

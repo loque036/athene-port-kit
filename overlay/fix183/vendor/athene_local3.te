@@ -1,0 +1,31 @@
+# local (183): SELinux step 3 (vendor policy). Rules from the run 25 denials.
+
+# camera HAL maps gralloc/ion buffers (182 covered the other ion users)
+allow hal_camera_default ion_device:chr_file r_file_perms;
+
+# Lookups of properties nobody set end in the default_prop area; the old blobs probe many
+get_prop({ adsprpcd hal_graphics_allocator_default hal_graphics_composer_default mediacodec mm-qcamerad netmgrd }, default_prop)
+get_prop(hal_motpanel_default, hwservicemanager_prop)
+
+# Display color calibration (kcal), written by the Moto settings app
+type sysfs_kcal, sysfs_type, fs_type;
+allow system_app sysfs_kcal:dir r_dir_perms;
+allow system_app sysfs_kcal:file rw_file_perms;
+
+r_dir_file(thermal-engine, sysfs_batteryinfo)
+
+# discard tuning (init): the 3.10 block sysfs path has no label of its own (storaged: private policy)
+allow init sysfs:file w_file_perms;
+
+# Widevine L3
+type mediadrm_vendor_data_file, file_type, data_file_type;
+allow hal_drm_widevine mediadrm_vendor_data_file:dir create_dir_perms;
+allow hal_drm_widevine mediadrm_vendor_data_file:file create_file_perms;
+
+# legacy wpa_supplicant drops privileges itself
+allow hal_wifi_supplicant_default self:capability { setuid setgid };
+
+# init.qcom*.rc tunables
+type proc_athene_kernel, fs_type, proc_type;
+allow vendor_init { proc_sched proc_athene_kernel }:file w_file_perms;
+set_prop(vendor_init, { bluetooth_prop camera_prop persist_dpm_prop vendor_system_prop })

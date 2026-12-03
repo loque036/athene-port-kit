@@ -1,0 +1,5 @@
+# local (183): SELinux step 3, labels
+# Motorola audio extension HAL (does not start yet: missing library, see audio/FM work); runs in the audio HAL domain
+/(vendor|system/vendor)/bin/hw/motorola\.hardware\.audio@2\.0-service   u:object_r:hal_audio_default_exec:s0
+# Widevine L3 storage (no label in sepolicy-legacy, so it was plain vendor_data_file)
+/data/vendor/mediadrm(/.*)?                                              u:object_r:mediadrm_vendor_data_file:s0
