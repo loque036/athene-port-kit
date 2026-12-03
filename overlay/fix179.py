@@ -38,3 +38,12 @@ edit("179", P,
      "    /**\n"
      "     * Requires one of input or output to be a pipe.\n",
      mark="private static boolean isUnixSocket(")
+# Trees patched by the first version of this fix use OsConstants.SO_DOMAIN, which does not compile
+# (hidden from the framework); switch them to the literal.
+edit("179", P,
+     "            return Os.getsockoptInt(fd, android.system.OsConstants.SOL_SOCKET,\n"
+     "                    android.system.OsConstants.SO_DOMAIN) == android.system.OsConstants.AF_UNIX;\n",
+     "            // SO_DOMAIN (39 on Linux) is not in the framework's OsConstants API surface.\n"
+     "            return Os.getsockoptInt(fd, android.system.OsConstants.SOL_SOCKET, 39 /* SO_DOMAIN */)\n"
+     "                    == android.system.OsConstants.AF_UNIX;\n",
+     mark="39 /* SO_DOMAIN */")
