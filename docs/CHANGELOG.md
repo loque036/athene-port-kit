@@ -12,11 +12,16 @@ has no device tree and does not boot.
 ## Unreleased: LineageOS 24, next build
 
 - The kernel now reports SELinux denials (181). Groundwork for SELinux enforcing: until now the kernel was built without audit support, so most problems were invisible. New kernel.
+
+## LineageOS 24 (Android 17)
+
+### 2026-12-03, run 24 (fixes up to 180)
+
+Tested on the build: `adb install` without `--no-streaming` installs ("Performing Streamed Install", Success), the boot logger no longer starts, the patched camera library is in place and the back camera records at 480p, 720p and 1080p with no camera crash. The camera daemon did not abort on this first boot after flashing either.
+
 - A debug logger from the early bring-up no longer runs on every boot (180). It wrote all system logs to internal storage the whole time the phone was on, which costs battery and wears the storage for nothing. It can still be switched on for debugging (`setprop persist.athene.bootlog 1`).
 - `adb install` works without `--no-streaming` (179). Installing an app over adb failed with "splice failed: EINVAL": Android copies the app from adb's connection with a kernel shortcut that this phone's older kernel does not support for that kind of connection, and there was no fallback. It now copies it the normal way.
 - Fixed a rare camera crash when an app opens a camera (178). The camera service sometimes crashed as a new camera session started, for example when the ROM test app opened the back camera right after the flash test; apps saw a short camera error and had to reopen it. Qualcomm's autofocus code checked a message after handing it to another thread, which may already have freed it; Android 7 kept freed memory around, Android 17 gives it back at once. It now checks the message before handing it over. Tested by patching the running phone: repeated camera open, reopen and video tests, no crash.
-
-## LineageOS 24 (Android 17)
 
 ### 2026-12-03, run 23 (fixes up to 177)
 
