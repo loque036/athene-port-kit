@@ -574,4 +574,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 # local (176): camera wrapper removes RAW from the back camera too (daemon crash on RAW); built by fix168
 # local (177): camcorder profiles: no 4K (encoder max 1920x1920), 480p = 640x480 (overlay/fix177.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix177.py || echo "!!! PATCH FAILED: (177)"; fi
+# local (178): camera daemon use-after-free in AF (msg->type read after queueing): libmmcamera2_stats_modules.so byte patch (overlay/fix178.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix178.py || echo "!!! PATCH FAILED: (178)"; fi
 echo "local patches applied"

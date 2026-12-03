@@ -9,6 +9,10 @@ Flash **boot and system only** on every LineageOS 23.2 and 24 build (from 24 run
 **product**, which goes to the `oem` partition; the zip does all three): their recovery image
 has no device tree and does not boot.
 
+## Unreleased: LineageOS 24, next build
+
+- Fixed a rare camera crash when an app opens a camera (178). The camera service sometimes crashed as a new camera session started, for example when the ROM test app opened the back camera right after the flash test; apps saw a short camera error and had to reopen it. Qualcomm's autofocus code checked a message after handing it to another thread, which may already have freed it; Android 7 kept freed memory around, Android 17 gives it back at once. It now checks the message before handing it over. Tested by patching the running phone: repeated camera open, reopen and video tests, no crash.
+
 ## LineageOS 24 (Android 17)
 
 ### 2026-12-03, run 23 (fixes up to 177)
