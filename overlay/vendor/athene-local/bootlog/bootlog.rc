@@ -1,4 +1,8 @@
-# local debug: dump full logcat to /data during boot (remove after debugging)
+# local debug (17, 180): full logcat to /data/bootlog.txt (3 x 8 MB, rotating), userdebug only.
+# Off by default since 180: it wrote logcat to /data all the time. Turn on for boot or
+# hang debugging with `setprop persist.athene.bootlog 1` (starts now and on every boot),
+# off with `setprop persist.athene.bootlog 0`. f2fs keeps only checkpointed data after a
+# forced reset, so run `sync` from time to time while chasing a hang.
 service bootlog /system/bin/logcat -b all -v threadtime -f /data/bootlog.txt -r 8192 -n 3
     user root
     group root
@@ -6,5 +10,8 @@ service bootlog /system/bin/logcat -b all -v threadtime -f /data/bootlog.txt -r 
     oneshot
     disabled
 
-on post-fs-data
+on property:persist.athene.bootlog=1
     start bootlog
+
+on property:persist.athene.bootlog=0
+    stop bootlog
