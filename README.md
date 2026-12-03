@@ -9,6 +9,12 @@
 Unofficial LineageOS builds for the **Motorola Moto G4 (athene, XT1622)**, from LineageOS 17.1 up to
 **LineageOS 24 (Android 17)**, on the original 2016 hardware and its 3.10 kernel.
 
+**64-bit.** Every version here (17.1 to 24) is an arm64 build: a 64-bit kernel and a 64-bit Android
+(`arm64-v8a`, `zygote64_32`) that still runs 32-bit code (`armeabi-v7a`). Motorola's stock firmware for
+this phone is 32-bit only. The 32-bit side stays because many of the old Qualcomm and Motorola
+vendor binaries (camera daemon, parts of audio) only exist as 32-bit, and some apps only ship
+32-bit code.
+
 This repository is the kit that produces them: per-version build scripts, every device and platform
 fix as its own commit, the kernel patch series, and the tools used to debug the phone.
 It does **not** contain Motorola's proprietary blobs or any built images.
