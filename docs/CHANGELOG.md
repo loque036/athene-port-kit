@@ -9,7 +9,11 @@ Flash **boot and system only** on every LineageOS 23.2 and 24 build (from 24 run
 **product**, which goes to the `oem` partition; the zip does all three): their recovery image
 has no device tree and does not boot.
 
-## Unreleased: LineageOS 24, next build
+## LineageOS 24 (Android 17)
+
+### 2026-12-03, run 23 (fixes up to 177)
+
+Tested on the build: boots in about 80 s, the kernel reports eMMC command queueing off (174), neither camera offers RAW (173, 176), the ROM test app records video at 480p, 720p and 1080p on both cameras (175, 177) with no camera crash. Known issue (also on run 22): the camera daemon aborts once about 15 s after boot because the kernel sensor probe is still running; it restarts by itself and the cameras work.
 
 - The camera no longer crashes after taking a photo (170). Each time the camera closed after a photo, the camera service crashed and restarted, which made apps that opened the camera right after wait or fail (the ROM test app hung, and the system showed "isn't responding"). A library used by the JPEG encoder was unloaded while a camera thread still needed it; it now stays loaded. Tested by patching the running phone: photo, close, no crash.
 - The camera no longer crashes when switching modes (172). Going from photo to video and between the front and back cameras crashed the camera service, because each mode unloaded the previous mode's tuning data while autofocus still used it. All tuning data now stays loaded (3.3 MB). Tested by patching the running phone: repeated switches in Aperture and the ROM test app's camera tests, no crash.
@@ -18,8 +22,6 @@ has no device tree and does not boot.
 - Fixed back camera video recording and mode switches in apps that use the standard Android camera API (175). When an app stopped the preview to start a video or RAW session, the camera driver held on to the last preview frame, so Android waited 5 seconds and then gave up with a camera error. The camera wrapper now notices a stuck frame after 1 second and cancels it (never a photo or RAW capture in progress). Tested by patching the running phone: the ROM test app records back camera video at 480p, 720p and 1080p, which failed before; switching takes about 1 second longer than in Aperture.
 - The back camera no longer offers RAW photos either (176). Like the front camera (173), asking it for a RAW photo stopped the sensor after two frames and crashed the camera service. Neither camera reports RAW support now; normal photos and video are not affected.
 - Video recording profiles now match the hardware (177). The phone told apps it could record 4K, which its video encoder can't do, so apps that pick the "best" quality failed to start recording; that is now 1080p. The 480p profile asked for a size neither camera has and now uses 640x480.
-
-## LineageOS 24 (Android 17)
 
 ### 2026-12-02, run 22 (fixes up to 169)
 

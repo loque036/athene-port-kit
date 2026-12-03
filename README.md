@@ -2,8 +2,8 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-building_(run_23)-yellow)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--12--02-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_23)-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--12--03-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 Unofficial LineageOS builds for the **Motorola Moto G4 (athene, XT1622)**, from LineageOS 17.1 up to
@@ -35,9 +35,8 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-02 run 22 (fixes up to 169), from on-device tests, plus fixes 170 to 177,
-which were tested on the phone and are in run 23 (building now). Numbers in brackets are fixes;
-see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-03 run 23 (fixes up to 177), from on-device tests. Numbers in brackets
+are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
