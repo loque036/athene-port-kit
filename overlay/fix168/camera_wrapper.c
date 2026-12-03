@@ -144,8 +144,12 @@ static int get_number_of_cameras(void) {
  * mm-qcamera-daemon (NULL read in mct_bus_handler_thread_run), which takes every open camera
  * down. Stock 8.1 (HAL1, LEGACY) never offered RAW. Report camera 1 without RAW so apps don't
  * ask for it.
+ *
+ * local (176): the back sensor fails the same way. With preview + RAW16 4160x3120 the RDI path
+ * delivers two frames, the sensor stops sending start-of-frame, and after ~2.5 s the daemon
+ * forces a tombstone in mct_bus_handler_thread_run (same NULL read). RAW is removed from every
+ * camera.
  */
-#define NO_RAW_CAMERA 1
 #define MAX_CAMERAS 4
 static camera_metadata_t* fixed_info[MAX_CAMERAS];
 
@@ -212,7 +216,7 @@ static camera_metadata_t* without_raw(const camera_metadata_t* src) {
 static int get_camera_info(int id, struct camera_info* info) {
     if (load_vendor()) return -EINVAL;
     int ret = vendor->get_camera_info(id, info);
-    if (ret || id != NO_RAW_CAMERA || id >= MAX_CAMERAS || !info->static_camera_characteristics)
+    if (ret || id >= MAX_CAMERAS || !info->static_camera_characteristics)
         return ret;
     pthread_mutex_lock(&lock);
     if (!fixed_info[id]) {

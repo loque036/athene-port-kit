@@ -571,4 +571,5 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 # shipped in the prebuilt kernel installed by fix113 (local-patches/0014)
 # local (175): camera wrapper flushes a preview request the HAL never finishes (drain timeout on session switch);
 # built with the wrapper by fix168 (overlay/fix168/camera_wrapper.c)
+# local (176): camera wrapper removes RAW from the back camera too (daemon crash on RAW); built by fix168
 echo "local patches applied"
