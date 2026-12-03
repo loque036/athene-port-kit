@@ -569,4 +569,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix172.py; fi
 # local (174): kernel leaves eMMC command queueing off (UI freezes on an incomplete read under memory pressure);
 # shipped in the prebuilt kernel installed by fix113 (local-patches/0014)
+# local (175): camera wrapper flushes a preview request the HAL never finishes (drain timeout on session switch);
+# built with the wrapper by fix168 (overlay/fix168/camera_wrapper.c)
 echo "local patches applied"

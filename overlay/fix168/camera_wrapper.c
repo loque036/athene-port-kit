@@ -19,6 +19,9 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <time.h>
+
+#include <hardware/camera3.h>
 #include <hardware/camera_common.h>
 #include <hardware/hardware.h>
 #include <log/log.h>
@@ -40,10 +43,50 @@ static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 static int torch_on;
 static int open_count;
 
+/*
+ * local (175): when an app stops its repeating request and then reconfigures the session (a
+ * new capture session, without abortCaptures), the camera service waits for every request
+ * to finish. Motorola's HAL keeps the buffer of the last preview frame inside the ISP until
+ * another request arrives, so that request never finishes; after 5 s the service fails with
+ * "Error waiting to drain: Connection timed out" and the session switch fails (test app back
+ * camera video and RAW). The wrapper tracks the outstanding buffers of each request. When
+ * no new request came for 1 s, nothing completed for 1 s and no outstanding request has a
+ * still capture (JPEG/RAW) or reprocess buffer, it calls the HAL's flush, which returns the
+ * stuck buffers as errors.
+ */
+#define MAX_PENDING 64
+#define STALL_MS 1000
+
+struct pending {
+    uint32_t frame;
+    int bufs;
+    int still;
+    int used;
+};
+
+struct cb_wrap {
+    camera3_callback_ops_t ops; /* first: the HAL passes this pointer back */
+    int slot;
+};
+
 static struct {
     hw_device_t* dev;
     int (*close)(hw_device_t*);
+    int closing;
+    int flushing;
+    const camera3_device_ops_t* vops;
+    camera3_device_ops_t ops;
+    const camera3_callback_ops_t* fwk_cb;
+    struct cb_wrap cb;
+    struct pending pend[MAX_PENDING];
+    int npend;
+    int64_t last_req;
+    int64_t last_progress;
 } opened[MAX_OPEN];
+
+static pthread_cond_t flush_done = PTHREAD_COND_INITIALIZER;
+static pthread_t watchdog;
+static int watchdog_started;
 
 static int load_vendor(void) {
     if (vendor) return 0;
@@ -208,19 +251,171 @@ static int set_torch_mode(const char* camera_id, bool enabled) {
     return ret;
 }
 
+static int64_t now_ms(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
+
+/* called with lock held */
+static int slot_of(const camera3_device_t* dev) {
+    for (int i = 0; i < MAX_OPEN; i++)
+        if (opened[i].dev == (const hw_device_t*)dev) return i;
+    return -1;
+}
+
+static int is_still_format(int f) {
+    return f == HAL_PIXEL_FORMAT_BLOB || is_raw_format(f);
+}
+
+static void pend_drop(int s, int idx) {
+    opened[s].pend[idx] = opened[s].pend[--opened[s].npend];
+}
+
+static int pend_find(int s, uint32_t frame) {
+    for (int i = 0; i < opened[s].npend; i++)
+        if (opened[s].pend[i].frame == frame) return i;
+    return -1;
+}
+
+static void cb_result(const camera3_callback_ops_t* ops, const camera3_capture_result_t* r) {
+    const struct cb_wrap* w = (const struct cb_wrap*)ops;
+    int s = w->slot;
+    pthread_mutex_lock(&lock);
+    const camera3_callback_ops_t* fwk = opened[s].fwk_cb;
+    int n = (int)r->num_output_buffers + (r->input_buffer ? 1 : 0);
+    if (n > 0) {
+        opened[s].last_progress = now_ms();
+        int i = pend_find(s, r->frame_number);
+        if (i >= 0 && (opened[s].pend[i].bufs -= n) <= 0) pend_drop(s, i);
+    }
+    pthread_mutex_unlock(&lock);
+    fwk->process_capture_result(fwk, r);
+}
+
+static void cb_notify(const camera3_callback_ops_t* ops, const camera3_notify_msg_t* m) {
+    const struct cb_wrap* w = (const struct cb_wrap*)ops;
+    int s = w->slot;
+    pthread_mutex_lock(&lock);
+    const camera3_callback_ops_t* fwk = opened[s].fwk_cb;
+    if (m->type == CAMERA3_MSG_ERROR && m->message.error.error_code == CAMERA3_MSG_ERROR_DEVICE)
+        opened[s].npend = 0;
+    pthread_mutex_unlock(&lock);
+    fwk->notify(fwk, m);
+}
+
+static int dev_initialize(const camera3_device_t* dev, const camera3_callback_ops_t* cb) {
+    pthread_mutex_lock(&lock);
+    int s = slot_of(dev);
+    const camera3_device_ops_t* vops = s >= 0 ? opened[s].vops : NULL;
+    if (s >= 0) {
+        opened[s].fwk_cb = cb;
+        opened[s].cb.ops = *cb;
+        opened[s].cb.ops.process_capture_result = cb_result;
+        opened[s].cb.ops.notify = cb_notify;
+        opened[s].cb.slot = s;
+    }
+    pthread_mutex_unlock(&lock);
+    if (!vops) return -ENODEV;
+    return vops->initialize(dev, &opened[s].cb.ops);
+}
+
+static int dev_configure_streams(const camera3_device_t* dev, camera3_stream_configuration_t* c) {
+    pthread_mutex_lock(&lock);
+    int s = slot_of(dev);
+    const camera3_device_ops_t* vops = s >= 0 ? opened[s].vops : NULL;
+    if (s >= 0) opened[s].npend = 0;
+    pthread_mutex_unlock(&lock);
+    return vops ? vops->configure_streams(dev, c) : -ENODEV;
+}
+
+static int dev_process_capture_request(const camera3_device_t* dev, camera3_capture_request_t* r) {
+    pthread_mutex_lock(&lock);
+    int s = slot_of(dev);
+    const camera3_device_ops_t* vops = s >= 0 ? opened[s].vops : NULL;
+    int tracked = 0;
+    if (s >= 0) {
+        int64_t t = now_ms();
+        opened[s].last_req = t;
+        opened[s].last_progress = t;
+        if (opened[s].npend < MAX_PENDING) {
+            struct pending* p = &opened[s].pend[opened[s].npend++];
+            p->frame = r->frame_number;
+            p->bufs = (int)r->num_output_buffers + (r->input_buffer ? 1 : 0);
+            p->still = r->input_buffer != NULL;
+            for (uint32_t i = 0; i < r->num_output_buffers; i++)
+                if (is_still_format(r->output_buffers[i].stream->format)) p->still = 1;
+            tracked = 1;
+        }
+    }
+    pthread_mutex_unlock(&lock);
+    if (!vops) return -ENODEV;
+    int ret = vops->process_capture_request(dev, r);
+    if (ret && tracked) {
+        pthread_mutex_lock(&lock);
+        int i = pend_find(s, r->frame_number);
+        if (i >= 0) pend_drop(s, i);
+        pthread_mutex_unlock(&lock);
+    }
+    return ret;
+}
+
+static void* watchdog_loop(void* arg) {
+    (void)arg;
+    for (;;) {
+        usleep(100 * 1000);
+        pthread_mutex_lock(&lock);
+        int64_t t = now_ms();
+        for (int s = 0; s < MAX_OPEN; s++) {
+            if (!opened[s].dev || opened[s].closing || opened[s].flushing || !opened[s].npend ||
+                t - opened[s].last_req < STALL_MS || t - opened[s].last_progress < STALL_MS)
+                continue;
+            int still = 0;
+            for (int i = 0; i < opened[s].npend; i++) still |= opened[s].pend[i].still;
+            if (still) continue;
+            int n = opened[s].npend;
+            uint32_t first = opened[s].pend[0].frame;
+            const camera3_device_t* dev = (const camera3_device_t*)opened[s].dev;
+            const camera3_device_ops_t* vops = opened[s].vops;
+            opened[s].flushing = 1;
+            pthread_mutex_unlock(&lock);
+            ALOGW("%d request(s) stuck (frame %u, no new request for %d ms): flushing", n, first,
+                  (int)(t - opened[s].last_req));
+            int ret = vops->flush(dev);
+            pthread_mutex_lock(&lock);
+            ALOGI("flush: %d, %d request(s) left", ret, opened[s].npend);
+            opened[s].npend = 0;
+            opened[s].flushing = 0;
+            opened[s].last_progress = now_ms();
+            pthread_cond_broadcast(&flush_done);
+        }
+        pthread_mutex_unlock(&lock);
+    }
+    return NULL;
+}
+
 static int device_close(hw_device_t* dev) {
     int (*orig)(hw_device_t*) = NULL;
+    int slot = -1;
     pthread_mutex_lock(&lock);
     for (int i = 0; i < MAX_OPEN; i++) {
         if (opened[i].dev == dev) {
             orig = opened[i].close;
-            opened[i].dev = NULL;
+            opened[i].closing = 1;
+            slot = i;
             break;
         }
     }
+    while (slot >= 0 && opened[slot].flushing) pthread_cond_wait(&flush_done, &lock);
     pthread_mutex_unlock(&lock);
     int ret = orig ? orig(dev) : -EINVAL;
     pthread_mutex_lock(&lock);
+    if (slot >= 0) {
+        opened[slot].dev = NULL;
+        opened[slot].closing = 0;
+        opened[slot].npend = 0;
+        opened[slot].fwk_cb = NULL;
+    }
     if (orig && --open_count == 0) torch_status(TORCH_MODE_STATUS_AVAILABLE_OFF);
     pthread_mutex_unlock(&lock);
     return ret;
@@ -249,7 +444,24 @@ static int device_open(const hw_module_t* module, const char* name, hw_device_t*
     if (ret == 0 && slot >= 0) {
         opened[slot].dev = *device;
         opened[slot].close = (*device)->close;
+        opened[slot].closing = 0;
+        opened[slot].flushing = 0;
+        opened[slot].npend = 0;
+        opened[slot].vops = NULL;
         (*device)->close = device_close;
+        camera3_device_t* d3 = (camera3_device_t*)*device;
+        if ((*device)->version >= CAMERA_DEVICE_API_VERSION_3_0 && d3->ops && d3->ops->flush) {
+            opened[slot].vops = d3->ops;
+            opened[slot].ops = *d3->ops;
+            opened[slot].ops.initialize = dev_initialize;
+            opened[slot].ops.configure_streams = dev_configure_streams;
+            opened[slot].ops.process_capture_request = dev_process_capture_request;
+            d3->ops = &opened[slot].ops;
+            if (!watchdog_started && !pthread_create(&watchdog, NULL, watchdog_loop, NULL)) {
+                pthread_detach(watchdog);
+                watchdog_started = 1;
+            }
+        }
     } else {
         if (ret == 0) ALOGE("too many open cameras, torch state may be wrong");
         if (--open_count == 0) torch_status(TORCH_MODE_STATUS_AVAILABLE_OFF);
