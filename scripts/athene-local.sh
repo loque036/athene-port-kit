@@ -576,4 +576,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix177.py || echo "!!! PATCH FAILED: (177)"; fi
 # local (178): camera daemon use-after-free in AF (msg->type read after queueing): libmmcamera2_stats_modules.so byte patch (overlay/fix178.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix178.py || echo "!!! PATCH FAILED: (178)"; fi
+# local (179): streamed adb install: FileUtils.copy uses a userspace copy for AF_UNIX sockets (3.10 cannot splice from them) (overlay/fix179.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix179.py; fi
 echo "local patches applied"

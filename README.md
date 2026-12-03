@@ -35,8 +35,8 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-03 run 23 (fixes up to 177), from on-device tests, plus fix 178 (tested on
-the phone, in the next build). Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-03 run 23 (fixes up to 177), from on-device tests, plus fixes 178 and 179 (in
+the next build). Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
@@ -61,7 +61,7 @@ the phone, in the next build). Numbers in brackets are fixes; see [docs/CHANGELO
 | **Vibration** and **notification LED** |  |
 | **Alarms** (also when powered off), notifications, WebView |  |
 | **Widevine DRM**: L3, standard definition streaming (138); ClearKey |  |
-| **USB**: MTP and PTP file transfer, adb, switching modes without losing adb (164) |  |
+| **USB**: MTP and PTP file transfer, adb, `adb install` (179), switching modes without losing adb (164) |  |
 
 Not tested on 24 yet: Bluetooth calls, USB tethering.
 The XT1622 has no fingerprint sensor (162), NFC or compass (154).
