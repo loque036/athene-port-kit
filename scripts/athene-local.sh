@@ -572,4 +572,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 # local (175): camera wrapper flushes a preview request the HAL never finishes (drain timeout on session switch);
 # built with the wrapper by fix168 (overlay/fix168/camera_wrapper.c)
 # local (176): camera wrapper removes RAW from the back camera too (daemon crash on RAW); built by fix168
+# local (177): camcorder profiles: no 4K (encoder max 1920x1920), 480p = 640x480 (overlay/fix177.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix177.py || echo "!!! PATCH FAILED: (177)"; fi
 echo "local patches applied"
