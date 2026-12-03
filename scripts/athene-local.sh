@@ -92,7 +92,7 @@ sed -i -e '/<name>android.hardware.audio<\/name>/,/<\/hal>/ s#<version>2.0</vers
 # 19.1 (16): SurfaceFlinger SkiaGL RenderEngine aborts on old Adreno 405 blobs ("Unable to generate SkImage") -> GLES
 D=device/motorola/athene/device.mk
 grep -q "debug.renderengine.backend" $D || printf '\n# local: A12 skiagl RenderEngine broken on legacy Adreno blobs\nPRODUCT_SYSTEM_PROPERTIES += debug.renderengine.backend=threaded\n' >> $D
-# 19.1 (17): debug boot logger (logcat -> /data/bootlog.txt), userdebug only; remove once 19.1 boots
+# 19.1 (17): debug boot logger (logcat -> /data/bootlog.txt), userdebug only; off by default since 180 (persist.athene.bootlog=1)
 grep -q "athene_bootlog" $D || printf '\n# local: debug boot logger\nPRODUCT_PACKAGES_DEBUG += athene_bootlog\n' >> $D
 # 19.1 (18): bake the PC adb public key in (debuggable builds only) so adb works while the ROM boot-loops
 grep -q "^PRODUCT_ADB_KEYS" device/motorola/athene/device.mk || printf "\n# local: PC adb key (debug)\nPRODUCT_ADB_KEYS := vendor/athene-local/bootlog/pc_adbkey.pub\n" >> device/motorola/athene/device.mk
