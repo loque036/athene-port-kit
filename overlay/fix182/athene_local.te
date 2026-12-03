@@ -1,0 +1,76 @@
+# local (182): SELinux step 2 for athene (still permissive). Built from the denials of run 23/24
+# with the audit kernel (181). Each block names what it fixes; anything not covered here is
+# collected again on run 25 (step 3), then enforcing is tried.
+
+### new types ###########################################################################
+type sysfs_homebutton, sysfs_type, fs_type;
+type hal_datafactory_hwservice, hwservice_manager_type;
+vendor_public_prop(vendor_athene_prop)
+
+### vendor configuration properties (property_contexts): everyone may read, vendor_init sets
+get_prop(domain, vendor_athene_prop)
+set_prop(vendor_init, vendor_athene_prop)
+
+### Motorola display panel HAL (com.motorola.hardware.display.panel@1.0), ran as init #####
+type hal_motpanel_default, domain;
+type hal_motpanel_default_exec, exec_type, vendor_file_type, file_type;
+type hal_motpanel_hwservice, hwservice_manager_type;
+init_daemon_domain(hal_motpanel_default)
+hwbinder_use(hal_motpanel_default)
+add_hwservice(hal_motpanel_default, hal_motpanel_hwservice)
+allow hal_motpanel_default sysfs_livedisplay_tuneable:file rw_file_perms;
+allow hal_motpanel_default sysfs_graphics:dir r_dir_perms;
+allow hal_motpanel_default sysfs_graphics:file rw_file_perms;
+
+### motosh: sensor hub firmware/boot helper (/vendor/bin/motosh boot), ran as init #######
+type motosh, domain;
+type motosh_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(motosh)
+allow motosh sensors_device:chr_file rw_file_perms;
+allow motosh self:capability { dac_override dac_read_search };
+r_dir_file(motosh, firmware_file)
+set_prop(motosh, vendor_athene_prop)
+
+### /dev/ion: Android 17 removed every platform rule for ion_device (ION is gone upstream),
+### but gralloc0 on the 3.10 kernel still allocates from it (the old AOSP rule, restored)
+allow { hal_graphics_allocator_client hal_graphics_allocator hal_graphics_composer } ion_device:chr_file r_file_perms;
+allow { tee hal_gatekeeper_default hal_audio_default mm-qcamerad mediacodec } ion_device:chr_file r_file_perms;
+
+### sensors HAL: SAR/proximity controls under /sys/kernel/range
+allow hal_sensors_default sysfs_sensors:dir r_dir_perms;
+allow hal_sensors_default sysfs_sensors:file rw_file_perms;
+
+### LineageOS key settings (system_app) write the capacitive home button controls
+allow system_app sysfs_homebutton:dir r_dir_perms;
+allow system_app sysfs_homebutton:file rw_file_perms;
+
+### perf HAL: bus bandwidth devfreq, mpctl property
+allow hal_perf_default sysfs_devfreq:dir r_dir_perms;
+allow hal_perf_default sysfs_devfreq:file rw_file_perms;
+get_prop(hal_perf_default, vendor_mpctl_prop)
+set_prop(vendor_init, vendor_mpctl_prop)
+
+### hwservices that were default_android_hwservice (labels in hwservice_contexts)
+add_hwservice(cnd, hal_datafactory_hwservice)
+allow hal_bluetooth_qti hal_fm_hwservice:hwservice_manager find;
+
+### graphics: HIDL composer talks to the AIDL allocator
+allow hal_graphics_composer_default hal_graphics_allocator_service:service_manager find;
+
+### property reads seen while permissive
+get_prop(rild, vendor_rild_libpath_prop)
+get_prop({ cnd location }, wifi_hal_prop)
+get_prop(hal_audio_default, audio_prop)
+get_prop(surfaceflinger, boot_animation_prop)
+get_prop(surfaceflinger, vendor_default_prop)
+get_prop({ hal_gatekeeper_default hal_graphics_composer_default }, system_prop)
+set_prop(hal_bluetooth_qti, vendor_default_prop)
+vndbinder_use(mm-qcamerad)
+
+### misc
+allow hal_audio_default sysfs:dir r_dir_perms;
+allow cnd self:capability { chown dac_override dac_read_search fsetid net_raw };
+allow per_mgr self:capability net_raw;
+allow vold sysfs_mmc_host:file w_file_perms;
+allow init { mnt_vendor_file pstorefs }:dir mounton;
+allow init vendor_configs_file:file mounton;

@@ -1,0 +1,30 @@
+# local (182): SELinux step 2, labels for athene (Android 17 / 3.10 kernel). See docs/FIXES.md.
+
+# /dev nodes that only had the generic "device" label
+/dev/ion                                    u:object_r:ion_device:s0
+/dev/stml0xx(_as|_ms)?                      u:object_r:sensors_device:s0
+/dev/elan_(als|ps)                          u:object_r:sensors_device:s0
+
+# gralloc0 chain loaded into every graphics client (sphal namespace): must be same_process_hal_file
+/(vendor|system/vendor)/lib(64)?/hw/gralloc\.msm8952\.so                           u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/android\.hardware\.graphics\.allocator@[234]\.0\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libaconfig_storage_read_api_cc\.so                u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libbinder\.so                                     u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libmemalloc\.so                                   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libui\.so                                         u:object_r:same_process_hal_file:s0
+
+# no vendor partition: odm lives at /system/vendor/odm, which the plat rules (/(odm|vendor/odm)) miss
+/system/vendor/odm/etc(/.*)?                                    u:object_r:vendor_configs_file:s0
+/system/vendor/odm/etc/selinux/odm_file_contexts                u:object_r:file_contexts_file:s0
+/system/vendor/odm/etc/selinux/odm_seapp_contexts               u:object_r:seapp_contexts_file:s0
+/system/vendor/odm/etc/selinux/odm_property_contexts            u:object_r:property_contexts_file:s0
+/system/vendor/odm/etc/selinux/odm_service_contexts             u:object_r:vendor_service_contexts_file:s0
+/system/vendor/odm/etc/selinux/odm_hwservice_contexts           u:object_r:hwservice_contexts_file:s0
+/system/vendor/odm/etc/selinux/odm_keystore2_key_contexts       u:object_r:keystore2_key_contexts_file:s0
+/system/vendor/odm/etc/selinux/odm_mac_permissions\.xml         u:object_r:mac_perms_file:s0
+
+# services that ran in the init domain
+/(vendor|system/vendor)/bin/motosh                                                     u:object_r:motosh_exec:s0
+/(vendor|system/vendor)/bin/hw/com\.motorola\.hardware\.display\.panel@1\.0-service    u:object_r:hal_motpanel_default_exec:s0
+/(vendor|system/vendor)/etc/init\.oem\.hw\.sh                                          u:object_r:qti_init_shell_exec:s0
+/(vendor|system/vendor)/etc/init\.mmi\.laser\.sh                                       u:object_r:qti_init_shell_exec:s0

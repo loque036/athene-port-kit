@@ -1,0 +1,14 @@
+# local (182): 3.10 sysfs paths (/devices/soc.0/...); the qcom legacy policy only has /devices/platform/soc/...
+genfscon sysfs /devices/soc.0/leds-atc-20/leds                                    u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/soc.0/qpnp-wled-22/leds                                   u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/soc.0/qpnp-flash-led-23/leds                              u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/soc.0/qcom,camera-flash.96/leds                           u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/soc.0/1a00000.qcom,mdss_mdp/qcom,mdss_fb_primary.163/leds u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/soc.0/qpnp-smbcharger-17/power_supply                     u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/soc.0/qpnp-fg-18/power_supply                             u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/soc.0/msm-bcl-19/power_supply                             u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/soc.0/78db000.usb/power_supply                            u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/soc.0/qcom,cpubw.51/devfreq                               u:object_r:sysfs_devfreq:s0
+genfscon sysfs /devices/soc.0/qcom,mincpubw.52/devfreq                            u:object_r:sysfs_devfreq:s0
+genfscon sysfs /kernel/range                                                      u:object_r:sysfs_sensors:s0
+genfscon sysfs /homebutton                                                        u:object_r:sysfs_homebutton:s0

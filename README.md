@@ -51,7 +51,7 @@ Status of build 2026-12-03 run 24 (fixes up to 180), from on-device tests. Numbe
 | **Cameras** (153, 170, 172, 175, 178): rear and front, preview, photos at 4160x3120, flash, switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
 | **Flashlight tile** (168) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
-| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **SELinux**: permissive (first services moved to their own domains: 157; the kernel reports denials since 181, 223 left to fix) |
+| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **SELinux**: permissive (first services moved to their own domains: 157; the kernel reports denials since 181; own device policy with labels and domains since 182, enforcing is next) |
 | **Wi-Fi hotspot**: clients connect and get internet (147, 163) | **GPU stress test**: 5.5 FPS average (warning) |
 | **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer (130, 133, 134, 136, 137) |  |
 | **Bluetooth audio**: headphones and speakers, aptX, equalizer, headphone buttons (148) |  |

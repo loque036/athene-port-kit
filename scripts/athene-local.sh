@@ -578,4 +578,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix178.py || echo "!!! PATCH FAILED: (178)"; fi
 # local (179): streamed adb install: FileUtils.copy uses a userspace copy for AF_UNIX sockets (3.10 cannot splice from them) (overlay/fix179.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix179.py; fi
+# local (182): SELinux step 2: device/athene-local policy dir (labels, motosh + panel HAL domains, rules) + modem fs context (overlay/fix182.py, overlay/fix182/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix182.py || echo "!!! PATCH FAILED: (182)"; fi
 echo "local patches applied"
