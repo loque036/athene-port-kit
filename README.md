@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_24)-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_26)-brightgreen)
 ![Last good build](https://img.shields.io/badge/last_good_build-2026--12--03-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
@@ -41,7 +41,7 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-03 run 24 (fixes up to 180), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-03 run 26 (fixes up to 183), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|

@@ -9,13 +9,15 @@ Flash **boot and system only** on every LineageOS 23.2 and 24 build (from 24 run
 **product**, which goes to the `oem` partition; the zip does all three): their recovery image
 has no device tree and does not boot.
 
-## Unreleased: LineageOS 24, next build
+## LineageOS 24 (Android 17)
+
+### 2026-12-03, run 26 (fixes up to 183)
+
+Tested on the build: the owner used the phone normally and found nothing broken. Checked after flashing: boots in about 90 s, still permissive, SELinux denials down from 223 (run 24 with the audit kernel) to 10 (harmless duplicate property sets at boot, a lookup for a display service this phone does not have, and the debug-only dmesg setting the platform blocks on purpose); all 22 sensors running, both cameras listed, Wi-Fi on, no crash at boot. Run 25 (fixes up to 182) was only a checkpoint and was not released.
 
 - The kernel now reports SELinux denials (181). Groundwork for SELinux enforcing: until now the kernel was built without audit support, so most problems were invisible. New kernel.
 - SELinux step 2 (182): the phone now has its own SELinux policy. Hardware files, devices and settings get proper labels, and the sensor hub and the Motorola display panel service run in their own domains. Still permissive: nothing should change for you, but most of the denials logged since 181 should be gone.
 - SELinux step 3 (183): rules and labels for the denials left after 182 (camera, DRM, display calibration, Wi-Fi, scheduler tuning, the perf service). Still permissive; enforcing comes after an on-device test.
-
-## LineageOS 24 (Android 17)
 
 ### 2026-12-03, run 24 (fixes up to 180)
 
