@@ -11,6 +11,10 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
+### Unreleased: LineageOS 24, next build
+
+- Face detection works (188): camera apps never got face boxes because Qualcomm's face detection code threw away every camera frame (it marked them to be copied into buffers it never allocated). Fixed with a 2-byte patch to that library.
+
 ### 2026-12-04, run 29 (fixes up to 187)
 
 Tested on the build: boots enforcing in about 83 s; the kernel command line has the firmware path from 187 and no Wi-Fi/Bluetooth firmware went through the slow path; both cameras listed, Wi-Fi and Bluetooth on; the ROM test app's Wi-Fi, Bluetooth and camera auto tests pass. The full auto test run and the camera tests were done on run 28 (same as run 29 without 187): 238 tests, no new failures (the open ones are the modem, SIM, GPS, FM radio and encryption). Known: once in a while (seen in runs 25 and 29) the camera daemon times out a few seconds into the first boot while the system is still busy, and restarts by itself; the cameras work afterwards. Runs 27 and 28 were overnight test builds and were not released.
