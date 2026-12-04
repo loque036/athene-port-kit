@@ -588,4 +588,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix185.py || echo "!!! PATCH FAILED: (185)"; fi
 # local (186): camera HAL torch could not reach the LED sysfs nodes under enforcing (overlay/fix186.py, overlay/fix186/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix186.py || echo "!!! PATCH FAILED: (186)"; fi
+# local (187): kernel loads firmware directly, avoids the ueventd firmware race (Wi-Fi/BT/camera at boot) (overlay/fix187.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix187.py || echo "!!! PATCH FAILED: (187)"; fi
 echo "local patches applied"
