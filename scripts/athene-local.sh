@@ -584,4 +584,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix183.py || echo "!!! PATCH FAILED: (183)"; fi
 # local (184): SELinux enforcing by default (cmdline) + last rules from the runtime enforcing test (overlay/fix184.py, overlay/fix184/; fallback tools/pc/boot-permissive.sh)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix184.py || echo "!!! PATCH FAILED: (184)"; fi
+# local (185): cgroup2 root files are unlabeled on 3.10; system_server aborted on isolated process start under enforcing (overlay/fix185.py, overlay/fix185/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix185.py || echo "!!! PATCH FAILED: (185)"; fi
 echo "local patches applied"

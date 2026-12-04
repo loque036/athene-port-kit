@@ -1,0 +1,6 @@
+# local (185): 3.10 cgroup2 backport. The root cgroup.procs is created at mount time, before the
+# policy loads, so the kernel checks writes to it against "unlabeled" (ls -Z shows cgroup_v2).
+# system_server writes it when it creates the process group of an isolated process (WebView
+# sandbox, uid 99000+); under enforcing that failed with EACCES and system_server aborted
+# ("Unable to create process group ... errno: -13"). Same access for the other process starters.
+allow { system_server webview_zygote app_zygote } unlabeled:file w_file_perms;

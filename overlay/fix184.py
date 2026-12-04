@@ -3,7 +3,7 @@
 # test of run 26 (overlay/fix184/, BOARD_SEPOLICY_DIRS entry sepolicy/athene-local4).
 # Fallback: tools/pc/boot-permissive.sh writes a copy of boot.img with the permissive flag back in
 # the command line, to fastboot flash (or fastboot boot) if a build does not boot enforcing.
-# On a running userdebug build `adb shell setenforce 0` switches to permissive until reboot.
+# (`adb shell setenforce 0` does not work once enforcing: shell may not change the mode.)
 # Run from /src.
 import os
 import shutil

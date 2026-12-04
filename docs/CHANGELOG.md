@@ -14,6 +14,7 @@ has no device tree and does not boot.
 ### Unreleased: LineageOS 24, next build
 
 - SELinux enforcing (184): the phone now boots with SELinux enforcing, the normal Android security mode. The last rules (camera HAL, Wi-Fi HAL) come from a test where run 26 was switched to enforcing and used normally. If something breaks, `tools/pc/boot-permissive.sh boot.img` makes a permissive copy of the boot image: `fastboot boot` it to try once, or `fastboot flash boot` it to keep it. (`adb shell setenforce 0` does not work once enforcing: the shell is not allowed to change the mode.)
+- Fix for SELinux enforcing (185): opening web content in an app (WebView) could restart the whole system under enforcing. Fixed.
 
 ### 2026-12-03, run 26 (fixes up to 183)
 
