@@ -2,8 +2,9 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_26)-brightgreen)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--12--03-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_29)-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--12--04-brightgreen)
+![SELinux](https://img.shields.io/badge/SELinux-enforcing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 Unofficial LineageOS builds for the **Motorola Moto G4 (athene, XT1622)**, from LineageOS 17.1 up to
@@ -41,7 +42,7 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-03 run 26 (fixes up to 183), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-04 run 29 (fixes up to 187), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
@@ -50,9 +51,10 @@ Status of build 2026-12-03 run 26 (fixes up to 183), from on-device tests. Numbe
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **FM radio**: the Wi-Fi/Bluetooth chip never opens its FM channel |
 | **Cameras** (153, 170, 172, 175, 178): rear and front, preview, photos at 4160x3120, flash, switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
-| **Flashlight tile** (168) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
-| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135); no longer sometimes missing after boot together with Bluetooth and the cameras (187) | **SELinux**: enforcing since 184 (own device policy with labels and domains: 157, 181, 182, 183, 185, 186; fallback: flash a permissive boot image made with `tools/pc/boot-permissive.sh`) |
-| **Wi-Fi hotspot**: clients connect and get internet (147, 163) | **GPU stress test**: 5.5 FPS average (warning) |
+| **Flashlight tile** (168, 186) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
+| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135); no longer sometimes missing after boot together with Bluetooth and the cameras (187) | **GPU stress test**: 5.5 FPS average (warning) |
+| **Wi-Fi hotspot**: clients connect and get internet (147, 163) |  |
+| **SELinux enforcing** (184): own device policy with labels and domains (157, 181, 182, 183, 185, 186); fallback: flash a permissive boot image made with `tools/pc/boot-permissive.sh` |  |
 | **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer (130, 133, 134, 136, 137) |  |
 | **Bluetooth audio**: headphones and speakers, aptX, equalizer, headphone buttons (148) |  |
 | **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume |  |
@@ -64,7 +66,7 @@ Status of build 2026-12-03 run 26 (fixes up to 183), from on-device tests. Numbe
 | **Sleep**: deep sleep (146), deep Doze (161); 2 h of Doze screen off used no measurable battery (165) |  |
 | **Buttons**: power, volume, navigation gestures |  |
 | **Vibration** and **notification LED** |  |
-| **Alarms** (also when powered off), notifications, WebView |  |
+| **Alarms** (also when powered off), notifications, WebView (185) |  |
 | **Widevine DRM**: L3, standard definition streaming (138); ClearKey |  |
 | **USB**: MTP and PTP file transfer, adb, `adb install` (179), switching modes without losing adb (164) |  |
 

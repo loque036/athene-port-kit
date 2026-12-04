@@ -11,7 +11,9 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
-### Unreleased: LineageOS 24, next build
+### 2026-12-04, run 29 (fixes up to 187)
+
+Tested on the build: boots enforcing in about 83 s; the kernel command line has the firmware path from 187 and no Wi-Fi/Bluetooth firmware went through the slow path; both cameras listed, Wi-Fi and Bluetooth on; the ROM test app's Wi-Fi, Bluetooth and camera auto tests pass. The full auto test run and the camera tests were done on run 28 (same as run 29 without 187): 238 tests, no new failures (the open ones are the modem, SIM, GPS, FM radio and encryption). Known: once in a while (seen in runs 25 and 29) the camera daemon times out a few seconds into the first boot while the system is still busy, and restarts by itself; the cameras work afterwards. Runs 27 and 28 were overnight test builds and were not released.
 
 - SELinux enforcing (184): the phone now boots with SELinux enforcing, the normal Android security mode. The last rules (camera HAL, Wi-Fi HAL) come from a test where run 26 was switched to enforcing and used normally. If something breaks, `tools/pc/boot-permissive.sh boot.img` makes a permissive copy of the boot image: `fastboot boot` it to try once, or `fastboot flash boot` it to keep it. (`adb shell setenforce 0` does not work once enforcing: the shell is not allowed to change the mode.)
 - Fix for SELinux enforcing (185): opening web content in an app (WebView) could restart the whole system under enforcing. Fixed.
