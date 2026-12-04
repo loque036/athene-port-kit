@@ -11,6 +11,10 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
+### Unreleased: LineageOS 24, next build
+
+- SELinux enforcing (184): the phone now boots with SELinux enforcing, the normal Android security mode. The last rules (camera HAL, Wi-Fi HAL) come from a test where run 26 was switched to enforcing and used normally. If something breaks, `tools/pc/boot-permissive.sh boot.img` makes a permissive copy of the boot image: `fastboot boot` it to try once, or `fastboot flash boot` it to keep it. (`adb shell setenforce 0` does not work once enforcing: the shell is not allowed to change the mode.)
+
 ### 2026-12-03, run 26 (fixes up to 183)
 
 Tested on the build: the owner used the phone normally and found nothing broken. Checked after flashing: boots in about 90 s, still permissive, SELinux denials down from 223 (run 24 with the audit kernel) to 10 (harmless duplicate property sets at boot, a lookup for a display service this phone does not have, and the debug-only dmesg setting the platform blocks on purpose); all 22 sensors running, both cameras listed, Wi-Fi on, no crash at boot. Run 25 (fixes up to 182) was only a checkpoint and was not released.

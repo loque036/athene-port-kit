@@ -582,4 +582,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix182.py || echo "!!! PATCH FAILED: (182)"; fi
 # local (183): SELinux step 3: more labels and rules (vendor dir athene-local3), system_ext domains for perfservice, qtelephony, dataservice_app (overlay/fix183.py, overlay/fix183/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix183.py || echo "!!! PATCH FAILED: (183)"; fi
+# local (184): SELinux enforcing by default (cmdline) + last rules from the runtime enforcing test (overlay/fix184.py, overlay/fix184/; fallback tools/pc/boot-permissive.sh)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix184.py || echo "!!! PATCH FAILED: (184)"; fi
 echo "local patches applied"

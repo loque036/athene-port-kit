@@ -1,0 +1,8 @@
+# local (184): SELinux enforcing. Rules from the run 26 runtime enforcing test.
+
+# Camera HAL: looks up the graphics allocator and probes debug/unset properties
+allow hal_camera_default hal_graphics_allocator_service:service_manager find;
+get_prop(hal_camera_default, { default_prop persist_debug_prop bootanim_system_prop })
+
+# Wi-Fi HAL (legacy QCOM) sets TCP tunables when Wi-Fi comes up
+allow hal_wifi_default proc_net:file w_file_perms;
