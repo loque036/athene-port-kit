@@ -1,0 +1,7 @@
+# local (186): the camera provider's torch (CameraWrapper, setTorchMode) writes
+# /sys/class/leds/led:torch_0/brightness itself. Under enforcing it could not even search the LED
+# dirs (sysfs_leds, labeled in 182), so the framework reported 'Camera "0" has no flashlight'
+# and the torch (quick settings tile, apps) did not work.
+allow hal_camera_default sysfs_leds:dir r_dir_perms;
+allow hal_camera_default sysfs_leds:file rw_file_perms;
+allow hal_camera_default sysfs_leds:lnk_file read;

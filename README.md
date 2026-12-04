@@ -51,7 +51,7 @@ Status of build 2026-12-03 run 26 (fixes up to 183), from on-device tests. Numbe
 | **Cameras** (153, 170, 172, 175, 178): rear and front, preview, photos at 4160x3120, flash, switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
 | **Flashlight tile** (168) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
-| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **SELinux**: enforcing since 184 (own device policy with labels and domains: 157, 181, 182, 183, 185; fallback: flash a permissive boot image made with `tools/pc/boot-permissive.sh`) |
+| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135) | **SELinux**: enforcing since 184 (own device policy with labels and domains: 157, 181, 182, 183, 185, 186; fallback: flash a permissive boot image made with `tools/pc/boot-permissive.sh`) |
 | **Wi-Fi hotspot**: clients connect and get internet (147, 163) | **GPU stress test**: 5.5 FPS average (warning) |
 | **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer (130, 133, 134, 136, 137) |  |
 | **Bluetooth audio**: headphones and speakers, aptX, equalizer, headphone buttons (148) |  |
