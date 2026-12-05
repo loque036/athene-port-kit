@@ -596,4 +596,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix189.py || echo "!!! PATCH FAILED: (189)"; fi
 # local (190): FM radio: Qualcomm FM JNI backend, hw.fm.init triggers, FM tuner audio input (overlay/fix190.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix190.py || echo "!!! PATCH FAILED: (190)"; fi
+# local (191): FM radio handshake via system_ext init (hw.fm.init -> vendor.hw.fm.init), run 31 denials (overlay/fix191.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix191.py || echo "!!! PATCH FAILED: (191)"; fi
 echo "local patches applied"

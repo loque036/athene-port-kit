@@ -1,0 +1,6 @@
+# local (191): denials left on the run 31 enforcing boot.
+# init.qcom.rc boots the ADSP by writing /sys/kernel/boot_adsp/boot as vendor_init; the kernel
+# then loads adsp.mdt/adsp.bNN in the writer's context.
+allow vendor_init firmware_file:file r_file_perms;
+# Qualcomm power-off alarm app (uid system) reads the zygote config like other apps.
+get_prop(poweroffalarm_app, zygote_config_prop)

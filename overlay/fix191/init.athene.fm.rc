@@ -1,0 +1,10 @@
+# local (191): FM radio power-up handshake.
+# The FMRadio app's JNI (Qualcomm backend, no firmware step) sets hw.fm.init and waits for the
+# chip's FM channel to open. Android refuses property triggers on hw.fm.init in /vendor init
+# files ("unexported property trigger"), so this system_ext file forwards it to
+# vendor.hw.fm.init; init.qcom.rc then writes radio_iris_transport fmsmd_set (as vendor_init).
+on property:hw.fm.init=1
+    setprop vendor.hw.fm.init 1
+
+on property:hw.fm.init=0
+    setprop vendor.hw.fm.init 0
