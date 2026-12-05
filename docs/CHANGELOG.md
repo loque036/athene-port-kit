@@ -14,6 +14,7 @@ has no device tree and does not boot.
 ### Unreleased: LineageOS 24, next build
 
 - SELinux cleanup (189): the last denials of the enforcing boot are fixed (modem file server, Wi-Fi, the Qualcomm power-off alarm and telephony apps). A safety setting for formatting /data (fix 64) was being ignored since SELinux became enforcing, so a factory reset could have made /data unreadable for this kernel; it is applied again. Some debug settings that would have weakened adb security were removed (they were already blocked).
+- FM radio (190): the FM Radio app used code for a different chip and never found the radio, and Android never let it reach the FM audio input. Both fixed; needs headphones as the antenna. Not tested yet.
 
 ### 2026-12-04, run 30 (fixes up to 188)
 

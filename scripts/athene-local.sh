@@ -594,4 +594,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix188.py || echo "!!! PATCH FAILED: (188)"; fi
 # local (189): SELinux cleanup: last enforcing denials, f2fs_legacy as system property, vendor debug props removed (overlay/fix189.py, overlay/fix189/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix189.py || echo "!!! PATCH FAILED: (189)"; fi
+# local (190): FM radio: Qualcomm FM JNI backend, hw.fm.init triggers, FM tuner audio input (overlay/fix190.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix190.py || echo "!!! PATCH FAILED: (190)"; fi
 echo "local patches applied"

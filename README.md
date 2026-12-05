@@ -48,7 +48,7 @@ Status of build 2026-12-04 run 30 (fixes up to 188), from on-device tests. Numbe
 |---|---|
 | **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; baseband version empty (modem firmware not loaded) |
 | **Touch**: 10 points, ~170 Hz, whole screen | **GPS**: no position; the GNSS engine runs on the modem, so it waits for the modem |
-| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **FM radio**: the Wi-Fi/Bluetooth chip never opens its FM channel |
+| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **FM radio**: the app used code for another chip and the FM audio input was unavailable; fixed in the next build (190), not tested yet |
 | **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
 | **Flashlight tile** (168, 186) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
