@@ -1,0 +1,17 @@
+# local (189): last denials of the enforcing boot (run 30).
+
+# tftp_server (modem file server, rfs_access) looks up /mnt/vendor (persist/rfs for the modem)
+allow rfs_access mnt_vendor_file:dir search;
+
+# Wi-Fi HAL and vendor_init look up the firmware dir (/vendor/firmware_mnt, /firmware)
+allow hal_wifi_default firmware_file:dir search;
+allow vendor_init firmware_file:dir search;
+
+# Qualcomm power-off alarm app (uid system) could not reach its data under /data/user/0, which
+# carries per-user MLS categories (s0:c512,c768). AOSP's own system_app is mlstrustedsubject for
+# the same reason; this domain was written before per-user categories on /data/user.
+typeattribute poweroffalarm_app mlstrustedsubject;
+
+# The power HAL asks servicemanager for the Qualcomm display config service, which this phone
+# does not have (no such service is registered). The lookup failing is expected: do not log it.
+dontaudit hal_power_default default_android_service:service_manager find;

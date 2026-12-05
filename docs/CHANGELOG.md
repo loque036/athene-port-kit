@@ -11,6 +11,10 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
+### Unreleased: LineageOS 24, next build
+
+- SELinux cleanup (189): the last denials of the enforcing boot are fixed (modem file server, Wi-Fi, the Qualcomm power-off alarm and telephony apps). A safety setting for formatting /data (fix 64) was being ignored since SELinux became enforcing, so a factory reset could have made /data unreadable for this kernel; it is applied again. Some debug settings that would have weakened adb security were removed (they were already blocked).
+
 ### 2026-12-04, run 30 (fixes up to 188)
 
 Tested on the build: boots enforcing, both cameras, Wi-Fi and Bluetooth on. The face module now allocates its frame buffers and processes the preview frames (no frame dropped); the owner checked face detection on both cameras in the ROM test app and it finds faces. Also checked with the face detection settings back at their defaults.

@@ -592,4 +592,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix187.py || echo "!!! PATCH FAILED: (187)"; fi
 # local (188): face detection: allocate the face module's internal frame buffers (they were flagged but never allocated, every frame dropped) (overlay/fix188.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix188.py || echo "!!! PATCH FAILED: (188)"; fi
+# local (189): SELinux cleanup: last enforcing denials, f2fs_legacy as system property, vendor debug props removed (overlay/fix189.py, overlay/fix189/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix189.py || echo "!!! PATCH FAILED: (189)"; fi
 echo "local patches applied"
