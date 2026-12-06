@@ -1,0 +1,10 @@
+// local (192): open-source replacement for Qualcomm's libperipheral_client (peripheral manager client).
+cc_library_shared {
+    name: "libperipheral_client",
+    vendor: true,
+    srcs: ["pm_client.c"],
+    export_include_dirs: ["include"],
+    shared_libs: ["liblog"],
+    cflags: ["-Wall", "-Werror"],
+    compile_multilib: "64",
+}

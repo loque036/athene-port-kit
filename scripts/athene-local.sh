@@ -598,4 +598,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix190.py || echo "!!! PATCH FAILED: (190)"; fi
 # local (191): FM radio handshake via system_ext init (hw.fm.init -> vendor.hw.fm.init), run 31 denials (overlay/fix191.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix191.py || echo "!!! PATCH FAILED: (191)"; fi
+# local (192): modem start: open-source libperipheral_client, pm-proxy as core service, no pm-service (overlay/fix192.py, overlay/fix192/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix192.py || echo "!!! PATCH FAILED: (192)"; fi
 echo "local patches applied"

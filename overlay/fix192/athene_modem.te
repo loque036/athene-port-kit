@@ -1,0 +1,4 @@
+# local (192): GNSS clients vote for the modem through libperipheral_client (fix 192), which
+# opens /dev/subsys_modem from the client process (rild and per_mgr may already).
+allow hal_gnss_qti ssr_device:chr_file r_file_perms;
+allow location ssr_device:chr_file r_file_perms;

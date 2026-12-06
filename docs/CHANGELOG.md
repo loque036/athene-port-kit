@@ -11,6 +11,10 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
+### Unreleased: LineageOS 24, next build
+
+- Modem (192): the modem chip was never switched on, so there was no baseband, IMEI, mobile network or GPS. The part that switches it on crashed on Android 17 (an old Qualcomm library); it is replaced with an open-source version. First step towards GPS and mobile network. Not tested yet.
+
 ### 2026-12-05, run 32 (fixes up to 191)
 
 Tested on the build: boots enforcing; the FM radio powers up, tunes and receives RDS text, and the owner listened with headphones: sound, volume and changing stations all work. The SELinux denials from 189 and 191 are gone (left: two modem items, for the modem work). Run 31 (fixes up to 190) was a test build: FM did not power up there, which led to 191.
