@@ -11,10 +11,13 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
-### Unreleased: LineageOS 24, next build
+### 2026-12-06, run 35 (fixes up to 194)
 
-- Modem (192, 193, 194): the modem chip was never switched on, so there was no baseband, IMEI, mobile network or GPS. The part that switches it on crashed on Android 17 (an old Qualcomm library); it is replaced with an open-source version. Tested on run 33: the modem now boots, but crashed right after in a loop because SELinux blocked it from reading its carrier settings; fixed in 193 and 194 (in a permissive test boot the modem stayed up; run 34 showed the partition still was not mounted, 194). Mobile network still needs more work: Android 17 no longer accepts the old radio interface (RIL) of this phone.
-- GPS (193): the main GPS configuration files were never installed. Not tested yet.
+Tested on the build: boots enforcing; the modem boots and stays up (no restarts); the owner ran all GPS tests of a device test app outdoors: position within seconds, about 3 m accuracy, GPS and GLONASS satellites, no SIM in the phone. Cameras still open normally. Runs 33 and 34 were test builds: on 33 the modem booted but restarted in a loop, which led to 193; on 34 the partition fix was refused by SELinux, which led to 194.
+
+- Modem (192, 193, 194): the modem chip was never switched on, so there was no baseband, IMEI, mobile network or GPS. The part that switches it on crashed on Android 17 (an old Qualcomm library); it is replaced with an open-source version. The modem then restarted in a loop because SELinux blocked it from reading its carrier settings partition; that partition now gets its own label and the modem's storage service may read it.
+- GPS (192, 193, 194): works. Its main configuration files were also never installed (193).
+- Not working yet: mobile network. Android 17 no longer accepts this phone's old radio interface (RIL), so the baseband version and IMEI stay empty; that is the next step.
 
 ### 2026-12-05, run 32 (fixes up to 191)
 
