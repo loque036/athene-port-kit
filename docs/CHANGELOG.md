@@ -13,7 +13,7 @@ has no device tree and does not boot.
 
 ### Unreleased: LineageOS 24, next build
 
-- Modem (192, 193): the modem chip was never switched on, so there was no baseband, IMEI, mobile network or GPS. The part that switches it on crashed on Android 17 (an old Qualcomm library); it is replaced with an open-source version. Tested on run 33: the modem now boots, but crashed right after in a loop because SELinux blocked it from reading its carrier settings; fixed in 193 (in a permissive test boot the modem stayed up). Mobile network still needs more work: Android 17 no longer accepts the old radio interface (RIL) of this phone.
+- Modem (192, 193, 194): the modem chip was never switched on, so there was no baseband, IMEI, mobile network or GPS. The part that switches it on crashed on Android 17 (an old Qualcomm library); it is replaced with an open-source version. Tested on run 33: the modem now boots, but crashed right after in a loop because SELinux blocked it from reading its carrier settings; fixed in 193 and 194 (in a permissive test boot the modem stayed up; run 34 showed the partition still was not mounted, 194). Mobile network still needs more work: Android 17 no longer accepts the old radio interface (RIL) of this phone.
 - GPS (193): the main GPS configuration files were never installed. Not tested yet.
 
 ### 2026-12-05, run 32 (fixes up to 191)

@@ -1,5 +1,13 @@
-# local (193): rmt_storage seeds the modem's EFS from Motorola's carrier images on the fsg partition
+# local (193, 194): rmt_storage seeds the modem's EFS from Motorola's carrier images on the fsg partition
 # (/vendor/fsg/0.img.gz, athene_*.img.gz). The partition has no SELinux labels, so the read was
 # denied, the modem's open request failed and the modem crashed in a loop ("Invalid shared ram
 # address from Apps"). fstab now mounts it with context=fsg_file.
 r_dir_file(rmt_storage, fsg_file)
+
+# local (194): the context= mount itself was refused on run 34 (init relabelfrom fsg_file:filesystem):
+# fsg_file is a file type, not an fs_type, so AOSP's init rules for context mounts did not cover it.
+allow init fsg_file:filesystem { mount remount unmount getattr relabelfrom relabelto };
+allow fsg_file self:filesystem associate;
+# rmt_storage property lookups denied on run 33/34 (default_prop, radio_control_prop areas)
+get_prop(rmt_storage, default_prop)
+get_prop(rmt_storage, radio_control_prop)
