@@ -1,0 +1,5 @@
+# local (193): rmt_storage seeds the modem's EFS from Motorola's carrier images on the fsg partition
+# (/vendor/fsg/0.img.gz, athene_*.img.gz). The partition has no SELinux labels, so the read was
+# denied, the modem's open request failed and the modem crashed in a loop ("Invalid shared ram
+# address from Apps"). fstab now mounts it with context=fsg_file.
+r_dir_file(rmt_storage, fsg_file)

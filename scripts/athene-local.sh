@@ -600,4 +600,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix191.py || echo "!!! PATCH FAILED: (191)"; fi
 # local (192): modem start: open-source libperipheral_client, pm-proxy as core service, no pm-service (overlay/fix192.py, overlay/fix192/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix192.py || echo "!!! PATCH FAILED: (192)"; fi
+# local (193): modem crash loop (fsg partition labeled for rmt_storage) and GPS configs (overlay/fix193.py, overlay/fix193/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix193.py || echo "!!! PATCH FAILED: (193)"; fi
 echo "local patches applied"
