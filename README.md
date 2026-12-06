@@ -2,8 +2,8 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_30)-brightgreen)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--12--04-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_32)-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--12--05-brightgreen)
 ![SELinux](https://img.shields.io/badge/SELinux-enforcing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
@@ -42,23 +42,24 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-04 run 30 (fixes up to 188), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-05 run 32 (fixes up to 191), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; baseband version empty (modem firmware not loaded) |
 | **Touch**: 10 points, ~170 Hz, whole screen | **GPS**: no position; the GNSS engine runs on the modem, so it waits for the modem |
-| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **FM radio**: the app used code for another chip and the FM audio input was unavailable; fixed in the next build (190, 191), not tested yet |
-| **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
-| **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
-| **Flashlight tile** (168, 186) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
-| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135); no longer sometimes missing after boot together with Bluetooth and the cameras (187) | **GPU stress test**: 5.5 FPS average (warning) |
+| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
+| **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
+| **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p | **GPU stress test**: 5.5 FPS average (warning) |
+| **Flashlight tile** (168, 186) |  |
+| **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135); no longer sometimes missing after boot together with Bluetooth and the cameras (187) |  |
 | **Wi-Fi hotspot**: clients connect and get internet (147, 163) |  |
 | **SELinux enforcing** (184): own device policy with labels and domains (157, 181, 182, 183, 185, 186, 189, 191); fallback: flash a permissive boot image made with `tools/pc/boot-permissive.sh` |  |
 | **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer (130, 133, 134, 136, 137) |  |
 | **Bluetooth audio**: headphones and speakers, aptX, equalizer, headphone buttons (148) |  |
 | **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume |  |
 | **Headphone jack**: playback, headset mic and play/pause button |  |
+| **FM radio** (190, 191): tuning, station search, RDS station text, sound through wired headphones (they are the antenna) |  |
 | **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) |  |
 | **Hardware video codecs**: H.264, VP8, MPEG-4, H.263, MPEG-2; software HEVC, VP9, AV1; video playback in the gallery (169); screen capture |  |
 | **Storage**: internal storage, SD card (read, write, eject, remount); no more full freezes under memory pressure (eMMC command queueing off, 174) |  |

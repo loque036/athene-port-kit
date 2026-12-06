@@ -11,10 +11,12 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
-### Unreleased: LineageOS 24, next build
+### 2026-12-05, run 32 (fixes up to 191)
+
+Tested on the build: boots enforcing; the FM radio powers up, tunes and receives RDS text, and the owner listened with headphones: sound, volume and changing stations all work. The SELinux denials from 189 and 191 are gone (left: two modem items, for the modem work). Run 31 (fixes up to 190) was a test build: FM did not power up there, which led to 191.
 
 - SELinux cleanup (189): the last denials of the enforcing boot are fixed (modem file server, Wi-Fi, the Qualcomm power-off alarm and telephony apps). A safety setting for formatting /data (fix 64) was being ignored since SELinux became enforcing, so a factory reset could have made /data unreadable for this kernel; it is applied again. Some debug settings that would have weakened adb security were removed (they were already blocked).
-- FM radio (190, 191): the FM Radio app used code for a different chip and never found the radio, Android blocked the step that switches the radio on, and Android never let the app reach the FM audio input. All fixed; needs headphones as the antenna. Not tested yet.
+- FM radio (190, 191): the FM Radio app used code for a different chip and never found the radio, Android blocked the step that switches the radio on, and Android never let the app reach the FM audio input. All fixed: FM radio works, with headphones plugged in as the antenna.
 - SELinux (191): two more denials from the boot fixed (audio DSP firmware, power-off alarm app).
 
 ### 2026-12-04, run 30 (fixes up to 188)
