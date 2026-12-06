@@ -1,0 +1,2 @@
+# local (197): vendor.rild.libpath comes from /vendor/build.prop (fix 196)
+set_prop(vendor_init, vendor_rild_libpath_prop)
