@@ -46,7 +46,7 @@ Status of build 2026-12-06 run 35 (fixes up to 194), from on-device tests. Numbe
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; baseband version empty. The modem now boots and stays up (192, 193, 194), but Android 17 no longer accepts this phone's old radio interface (RIL); fix in the next build: 195 to 198, not tested yet |
+| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network**: no SIM, calls, SMS or data; baseband version empty. The modem now boots and stays up (192, 193, 194), but Android 17 no longer accepts this phone's old radio interface (RIL); fix in the next build: 195 to 199, not tested yet |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **GPU stress test**: 5.5 FPS average (warning) |

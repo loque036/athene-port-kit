@@ -16,7 +16,7 @@ has no device tree and does not boot.
 - Mobile network (195): Android 17 refused the radio interface of this phone (it was too old), so there was no SIM, baseband version or IMEI even with the modem running. A LineageOS adapter now presents it in the newer form Android 17 accepts. Not tested yet.
 - Mobile network (196): the radio service never loaded the Qualcomm radio library, because the device still used an old setting name. Without it the phone app restarted every few seconds in the background. Not tested yet.
 - Mobile network (197): the Qualcomm radio library needs an older version of a data library (protobuf) than Android 17 ships; the version it was built for is now installed next to the new one. Not tested yet.
-- Mobile network (198): the Qualcomm radio library used a text function Android removed years ago; a LineageOS compatibility library now provides it. Not tested yet.
+- Mobile network (198, 199): the Qualcomm radio library used a text function Android removed years ago; a LineageOS compatibility library now provides it (199: the first way of loading it, 198, does not exist anymore in LineageOS 24). Not tested yet.
 
 ### 2026-12-06, run 35 (fixes up to 194)
 
