@@ -608,4 +608,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix196.py || echo "!!! PATCH FAILED: (196)"; fi
 # local (197): mobile network: protobuf 3.0 (VNDK v28) for libsettings, which qcril needs (overlay/fix197.py, overlay/fix197/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix197.py || echo "!!! PATCH FAILED: (197)"; fi
+# local (198): mobile network: strndup16to8 shim for libril-qc-qmi-1 (overlay/fix198.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix198.py || echo "!!! PATCH FAILED: (198)"; fi
 echo "local patches applied"
