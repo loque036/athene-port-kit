@@ -604,4 +604,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix193.py || echo "!!! PATCH FAILED: (193)"; fi
 # local (195): mobile network: LineageOS IRadio 1.4 shim over rild (overlay/fix195.py, overlay/fix195/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix195.py || echo "!!! PATCH FAILED: (195)"; fi
+# local (196): mobile network: rild reads vendor.rild.libpath, not rild.libpath (overlay/fix196.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix196.py || echo "!!! PATCH FAILED: (196)"; fi
 echo "local patches applied"
