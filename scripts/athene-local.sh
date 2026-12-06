@@ -602,4 +602,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix192.py || echo "!!! PATCH FAILED: (192)"; fi
 # local (193): modem crash loop (fsg partition labeled for rmt_storage) and GPS configs (overlay/fix193.py, overlay/fix193/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix193.py || echo "!!! PATCH FAILED: (193)"; fi
+# local (195): mobile network: LineageOS IRadio 1.4 shim over rild (overlay/fix195.py, overlay/fix195/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix195.py || echo "!!! PATCH FAILED: (195)"; fi
 echo "local patches applied"

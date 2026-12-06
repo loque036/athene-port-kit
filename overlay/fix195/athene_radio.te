@@ -1,0 +1,5 @@
+# local (195): LineageOS IRadio 1.4 shim (android.hardware.radio@1.4-service.legacy, hal_radio_default)
+# wraps rild's IRadio 1.1 (libril + Qualcomm libril-qc-qmi-1): it calls rild and rild calls back
+# into it (responses, indications), so it is a telephony HAL client as well as the server the phone
+# process talks to.
+hal_client_domain(hal_radio_default, hal_telephony)

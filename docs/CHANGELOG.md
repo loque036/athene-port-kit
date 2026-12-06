@@ -11,6 +11,10 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
+### Unreleased: LineageOS 24, next build
+
+- Mobile network (195): Android 17 refused the radio interface of this phone (it was too old), so there was no SIM, baseband version or IMEI even with the modem running. A LineageOS adapter now presents it in the newer form Android 17 accepts. Not tested yet.
+
 ### 2026-12-06, run 35 (fixes up to 194)
 
 Tested on the build: boots enforcing; the modem boots and stays up (no restarts); the owner ran all GPS tests of a device test app outdoors: position within seconds, about 3 m accuracy, GPS and GLONASS satellites, no SIM in the phone. Cameras still open normally. Runs 33 and 34 were test builds: on 33 the modem booted but restarted in a loop, which led to 193; on 34 the partition fix was refused by SELinux, which led to 194.
