@@ -13,12 +13,13 @@ has no device tree and does not boot.
 
 ### Unreleased: LineageOS 24, next build
 
-- Mobile network (195): Android 17 refused the radio interface of this phone (it was too old), so there was no SIM, baseband version or IMEI even with the modem running. A LineageOS adapter now presents it in the newer form Android 17 accepts. Not tested yet.
-- Mobile network (196): the radio service never loaded the Qualcomm radio library, because the device still used an old setting name. Without it the phone app restarted every few seconds in the background. Not tested yet.
-- Mobile network (197): the Qualcomm radio library needs an older version of a data library (protobuf) than Android 17 ships; the version it was built for is now installed next to the new one. Not tested yet.
-- Mobile network (198, 199): the Qualcomm radio library used a text function Android removed years ago; a LineageOS compatibility library now provides it (199: the first way of loading it, 198, does not exist anymore in LineageOS 24). Not tested yet.
-- Mobile network (200): the Qualcomm radio service now starts, but registers itself a second time a moment later and pushed the Android 17 adapter (195) out; the adapter now notices and restarts on top of it. Not tested yet.
-- Mobile network (201): the phone did not know it is a dual-SIM model (the setting is made at boot and silently failed), so an inserted SIM was seen but never switched on: greyed out in Settings, no signal. Not tested yet.
+- Mobile network (195): Android 17 refused the radio interface of this phone (it was too old), so there was no SIM, baseband version or IMEI even with the modem running. A LineageOS adapter now presents it in the newer form Android 17 accepts. Tested in run 42: works with SIM 1.
+- Mobile network (196): the radio service never loaded the Qualcomm radio library, because the device still used an old setting name. Without it the phone app restarted every few seconds in the background. Tested in run 42: works with SIM 1.
+- Mobile network (197): the Qualcomm radio library needs an older version of a data library (protobuf) than Android 17 ships; the version it was built for is now installed next to the new one. Tested in run 42: works with SIM 1.
+- Mobile network (198, 199): the Qualcomm radio library used a text function Android removed years ago; a LineageOS compatibility library now provides it (199: the first way of loading it, 198, does not exist anymore in LineageOS 24). Tested in run 42: works with SIM 1.
+- Mobile network (200): the Qualcomm radio service now starts, but registers itself a second time a moment later and pushed the Android 17 adapter (195) out; the adapter now notices and restarts on top of it. Tested in run 42: works with SIM 1.
+- Mobile network (201): the phone did not know it is a dual-SIM model (the setting is made at boot and silently failed), so an inserted SIM was seen but never switched on: greyed out in Settings, no signal. Tested in run 42: works with SIM 1.
+- Mobile network (202): the Qualcomm radio service accidentally ran twice for each SIM slot (a Motorola helper it starts was blocked, and the copy made for it carried on as a second radio service). SIM 2 did not work, and the phone retried it hundreds of times a second, which made it laggy and mobile data unreliable. Not tested yet.
 
 ### 2026-12-06, run 35 (fixes up to 194)
 

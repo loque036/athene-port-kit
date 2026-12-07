@@ -616,4 +616,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix200.py || echo "!!! PATCH FAILED: (200)"; fi
 # local (201): SIM never activated: init_athene SetProperty() calls fail this early, multisim config missing (overlay/fix201.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix201.py || echo "!!! PATCH FAILED: (201)"; fi
+# local (202): duplicate qcril per slot: rild may exec qmi_motext_hook (overlay/fix202.py, overlay/fix202/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix202.py || echo "!!! PATCH FAILED: (202)"; fi
 echo "local patches applied"

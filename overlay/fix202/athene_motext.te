@@ -1,0 +1,5 @@
+# local (202): Motorola's libmotext_inf (loaded by the Qualcomm RIL) forks and execs
+# /vendor/bin/qmi_motext_hook in rild's domain. rild could execute vendor_file but not
+# execute_no_trans, so execv failed and the forked child carried on as a second full RIL.
+type qmi_motext_hook_exec, vendor_file_type, file_type;
+allow rild qmi_motext_hook_exec:file { read open getattr map execute execute_no_trans };
