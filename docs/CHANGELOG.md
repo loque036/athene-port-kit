@@ -19,7 +19,7 @@ has no device tree and does not boot.
 - Mobile network (198, 199): the Qualcomm radio library used a text function Android removed years ago; a LineageOS compatibility library now provides it (199: the first way of loading it, 198, does not exist anymore in LineageOS 24). Tested in run 42: works with SIM 1.
 - Mobile network (200): the Qualcomm radio service now starts, but registers itself a second time a moment later and pushed the Android 17 adapter (195) out; the adapter now notices and restarts on top of it. Tested in run 42: works with SIM 1.
 - Mobile network (201): the phone did not know it is a dual-SIM model (the setting is made at boot and silently failed), so an inserted SIM was seen but never switched on: greyed out in Settings, no signal. Tested in run 42: works with SIM 1.
-- Mobile network (202): the Qualcomm radio service accidentally ran twice for each SIM slot (a Motorola helper it starts was blocked, and the copy made for it carried on as a second radio service). SIM 2 did not work, and the phone retried it hundreds of times a second, which made it laggy and mobile data unreliable. Not tested yet.
+- Mobile network (202): the Qualcomm radio service accidentally ran twice for each SIM slot (a Motorola helper it starts was blocked, and the copy made for it carried on as a second radio service). SIM 2 did not work, and the phone retried it hundreds of times a second, which made it laggy and mobile data unreliable. Tested in run 43 without a SIM: one radio service per slot, SIM 2 slot answers, the retry loop and the lag are gone. Still to test with SIMs.
 
 ### 2026-12-06, run 35 (fixes up to 194)
 

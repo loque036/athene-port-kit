@@ -46,7 +46,7 @@ Status of build 2026-12-06 run 35 (fixes up to 194), from on-device tests. Numbe
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network** (192 to 202): SIM 1 works in run 42: carrier, signal, LTE, phone number. Still broken: SIM 2, and mobile data is unreliable (the phone retried SIM 2 hundreds of times a second, which also made it laggy); fix in the next build: 202, not tested yet. Calls and SMS not tested yet |
+| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network** (192 to 202): SIM 1 works in run 42: carrier, signal, LTE, phone number. Still broken: SIM 2, and mobile data is unreliable (the phone retried SIM 2 hundreds of times a second, which also made it laggy); fixed in run 43 (202): the retry loop and the lag are gone without a SIM; SIM test pending. Calls and SMS not tested yet |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **GPU stress test**: 5.5 FPS average (warning) |
