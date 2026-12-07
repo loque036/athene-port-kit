@@ -612,4 +612,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix198.py || echo "!!! PATCH FAILED: (198)"; fi
 # local (199): mobile network: TARGET_LD_SHIM_LIBS is gone; patchelf libcutils_shim into libril-qc-qmi-1 (overlay/fix199.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix199.py || echo "!!! PATCH FAILED: (199)"; fi
+# local (200): mobile network: IRadio 1.4 shim restarts when rild registers a slot again (overlay/fix200.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix200.py || echo "!!! PATCH FAILED: (200)"; fi
 echo "local patches applied"
