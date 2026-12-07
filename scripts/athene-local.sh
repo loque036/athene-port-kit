@@ -614,4 +614,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix199.py || echo "!!! PATCH FAILED: (199)"; fi
 # local (200): mobile network: IRadio 1.4 shim restarts when rild registers a slot again (overlay/fix200.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix200.py || echo "!!! PATCH FAILED: (200)"; fi
+# local (201): SIM never activated: init_athene SetProperty() calls fail this early, multisim config missing (overlay/fix201.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix201.py || echo "!!! PATCH FAILED: (201)"; fi
 echo "local patches applied"
