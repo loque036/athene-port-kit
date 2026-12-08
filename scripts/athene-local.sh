@@ -618,4 +618,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix201.py || echo "!!! PATCH FAILED: (201)"; fi
 # local (202): duplicate qcril per slot: rild may exec qmi_motext_hook (overlay/fix202.py, overlay/fix202/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix202.py || echo "!!! PATCH FAILED: (202)"; fi
+# local (203): launcher crash in recents: no F_SEAL_WRITE on bitmap blobs, read-only ashmem instead (overlay/fix203.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix203.py || echo "!!! PATCH FAILED: (203)"; fi
 echo "local patches applied"

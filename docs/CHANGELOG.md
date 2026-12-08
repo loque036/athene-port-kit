@@ -11,6 +11,10 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
+### Unreleased: LineageOS 24, next build
+
+- Launcher (203): the home screen app (Trebuchet) crashed in the recent-apps screen when browser tabs were open: it could not open the tab icons other apps send it, a side effect of fix 144 on this old kernel. Icons are now shared in a form the kernel allows. Not tested yet.
+
 ### 2026-12-07, run 43 (fixes up to 202)
 
 - Tested in run 43 with SIMs: mobile network works in both SIM slots: carrier, signal, LTE, mobile data, SMS sent from each SIM, incoming and outgoing calls on both SIMs, baseband version and IMEI.
