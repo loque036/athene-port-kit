@@ -61,7 +61,7 @@ Status of build 2026-12-07 run 43 (fixes up to 202), from on-device tests. Numbe
 | **Headphone jack**: playback, headset mic and play/pause button |  |
 | **FM radio** (190, 191): tuning, station search, RDS station text, sound through wired headphones (they are the antenna) |  |
 | **GPS** (192, 193, 194): outdoor fixes within seconds, about 3 m accuracy, GPS and GLONASS satellites; works without a SIM |  |
-| **Mobile network** (192 to 202): both SIM slots (dual SIM): carrier, signal, LTE, mobile data, SMS sent from each SIM, baseband version, IMEI. Calls not tested yet |  |
+| **Mobile network** (192 to 202): both SIM slots (dual SIM): carrier, signal, LTE, mobile data, SMS sent from each SIM, incoming and outgoing calls on both SIMs, baseband version, IMEI |  |
 | **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) |  |
 | **Hardware video codecs**: H.264, VP8, MPEG-4, H.263, MPEG-2; software HEVC, VP9, AV1; video playback in the gallery (169); screen capture |  |
 | **Storage**: internal storage, SD card (read, write, eject, remount); no more full freezes under memory pressure (eMMC command queueing off, 174) |  |

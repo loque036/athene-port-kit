@@ -13,7 +13,7 @@ has no device tree and does not boot.
 
 ### 2026-12-07, run 43 (fixes up to 202)
 
-- Tested in run 43 with SIMs: mobile network works in both SIM slots: carrier, signal, LTE, mobile data, SMS sent from each SIM, baseband version and IMEI. Calls not tested yet.
+- Tested in run 43 with SIMs: mobile network works in both SIM slots: carrier, signal, LTE, mobile data, SMS sent from each SIM, incoming and outgoing calls on both SIMs, baseband version and IMEI.
 - Known issues: the launcher (Trebuchet) sometimes crashes in the recent-apps screen while loading an app icon; DM Config Update (a Verizon app in the Motorola files) crashes at boot, harmless. Same as run 35 otherwise.
 - Mobile network (195): Android 17 refused the radio interface of this phone (it was too old), so there was no SIM, baseband version or IMEI even with the modem running. A LineageOS adapter now presents it in the newer form Android 17 accepts.
 - Mobile network (196): the radio service never loaded the Qualcomm radio library, because the device still used an old setting name. Without it the phone app restarted every few seconds in the background.
