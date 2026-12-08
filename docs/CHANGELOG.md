@@ -11,15 +11,17 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
-### Unreleased: LineageOS 24, next build
+### 2026-12-07, run 43 (fixes up to 202)
 
-- Mobile network (195): Android 17 refused the radio interface of this phone (it was too old), so there was no SIM, baseband version or IMEI even with the modem running. A LineageOS adapter now presents it in the newer form Android 17 accepts. Tested in run 42: works with SIM 1.
-- Mobile network (196): the radio service never loaded the Qualcomm radio library, because the device still used an old setting name. Without it the phone app restarted every few seconds in the background. Tested in run 42: works with SIM 1.
-- Mobile network (197): the Qualcomm radio library needs an older version of a data library (protobuf) than Android 17 ships; the version it was built for is now installed next to the new one. Tested in run 42: works with SIM 1.
-- Mobile network (198, 199): the Qualcomm radio library used a text function Android removed years ago; a LineageOS compatibility library now provides it (199: the first way of loading it, 198, does not exist anymore in LineageOS 24). Tested in run 42: works with SIM 1.
-- Mobile network (200): the Qualcomm radio service now starts, but registers itself a second time a moment later and pushed the Android 17 adapter (195) out; the adapter now notices and restarts on top of it. Tested in run 42: works with SIM 1.
-- Mobile network (201): the phone did not know it is a dual-SIM model (the setting is made at boot and silently failed), so an inserted SIM was seen but never switched on: greyed out in Settings, no signal. Tested in run 42: works with SIM 1.
-- Mobile network (202): the Qualcomm radio service accidentally ran twice for each SIM slot (a Motorola helper it starts was blocked, and the copy made for it carried on as a second radio service). SIM 2 did not work, and the phone retried it hundreds of times a second, which made it laggy and mobile data unreliable. Tested in run 43 without a SIM: one radio service per slot, SIM 2 slot answers, the retry loop and the lag are gone. Still to test with SIMs.
+- Tested in run 43 with SIMs: mobile network works in both SIM slots: carrier, signal, LTE, mobile data, SMS sent from each SIM, baseband version and IMEI. Calls not tested yet.
+- Known issues: the launcher (Trebuchet) sometimes crashes in the recent-apps screen while loading an app icon; DM Config Update (a Verizon app in the Motorola files) crashes at boot, harmless. Same as run 35 otherwise.
+- Mobile network (195): Android 17 refused the radio interface of this phone (it was too old), so there was no SIM, baseband version or IMEI even with the modem running. A LineageOS adapter now presents it in the newer form Android 17 accepts.
+- Mobile network (196): the radio service never loaded the Qualcomm radio library, because the device still used an old setting name. Without it the phone app restarted every few seconds in the background.
+- Mobile network (197): the Qualcomm radio library needs an older version of a data library (protobuf) than Android 17 ships; the version it was built for is now installed next to the new one.
+- Mobile network (198, 199): the Qualcomm radio library used a text function Android removed years ago; a LineageOS compatibility library now provides it (199: the first way of loading it, 198, does not exist anymore in LineageOS 24).
+- Mobile network (200): the Qualcomm radio service now starts, but registers itself a second time a moment later and pushed the Android 17 adapter (195) out; the adapter now notices and restarts on top of it.
+- Mobile network (201): the phone did not know it is a dual-SIM model (the setting is made at boot and silently failed), so an inserted SIM was seen but never switched on: greyed out in Settings, no signal.
+- Mobile network (202): the Qualcomm radio service accidentally ran twice for each SIM slot (a Motorola helper it starts was blocked, and the copy made for it carried on as a second radio service). SIM 2 did not work, and the phone retried it hundreds of times a second, which made it laggy and mobile data unreliable. Tested in run 43: one radio service per slot, no more lag.
 
 ### 2026-12-06, run 35 (fixes up to 194)
 

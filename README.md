@@ -2,8 +2,8 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_35)-brightgreen)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--12--06-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_43)-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--12--07-brightgreen)
 ![SELinux](https://img.shields.io/badge/SELinux-enforcing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
@@ -42,11 +42,11 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-06 run 35 (fixes up to 194), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-07 run 43 (fixes up to 202), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Mobile network** (192 to 202): SIM 1 works in run 42: carrier, signal, LTE, phone number. Still broken: SIM 2, and mobile data is unreliable (the phone retried SIM 2 hundreds of times a second, which also made it laggy); fixed in run 43 (202): the retry loop and the lag are gone without a SIM; SIM test pending. Calls and SMS not tested yet |
+| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Launcher** (Trebuchet): sometimes crashes in the recent-apps screen while loading an app icon (run 43); being investigated. **DM Config Update** (a Verizon app in the Motorola files) crashes at boot; harmless |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **GPU stress test**: 5.5 FPS average (warning) |
@@ -61,6 +61,7 @@ Status of build 2026-12-06 run 35 (fixes up to 194), from on-device tests. Numbe
 | **Headphone jack**: playback, headset mic and play/pause button |  |
 | **FM radio** (190, 191): tuning, station search, RDS station text, sound through wired headphones (they are the antenna) |  |
 | **GPS** (192, 193, 194): outdoor fixes within seconds, about 3 m accuracy, GPS and GLONASS satellites; works without a SIM |  |
+| **Mobile network** (192 to 202): both SIM slots (dual SIM): carrier, signal, LTE, mobile data, SMS sent from each SIM, baseband version, IMEI. Calls not tested yet |  |
 | **Sensors**: accelerometer, gyroscope, light, front and rear proximity, step counter, Moto gestures (glance, flat, stowed) |  |
 | **Hardware video codecs**: H.264, VP8, MPEG-4, H.263, MPEG-2; software HEVC, VP9, AV1; video playback in the gallery (169); screen capture |  |
 | **Storage**: internal storage, SD card (read, write, eject, remount); no more full freezes under memory pressure (eMMC command queueing off, 174) |  |
