@@ -11,6 +11,10 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
+### Unreleased: LineageOS 24, next build
+
+- Reboot (205): every reboot or shutdown took about a minute longer than needed, because the speaker driver kept waiting for optional tuning files that do not exist on this phone. It now gives up at the first missing file. Not tested yet.
+
 ### 2026-12-08, run 44 (fixes up to 204)
 
 - Same as run 43 otherwise: mobile network in both SIM slots (195 to 202).

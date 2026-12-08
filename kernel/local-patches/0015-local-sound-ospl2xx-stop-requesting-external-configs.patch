@@ -1,0 +1,41 @@
+From c9e77bbbb84c4fe53a8f1c50a427c3efb2a4297a Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 22:38:50 +0100
+Subject: [PATCH] local: sound: ospl2xx: stop requesting external configs at
+ the first missing one
+
+The optional opalum.{rx,tx}.ext.config.N tuning files do not exist on
+athene (not even in the stock firmware). The loader requested all eight;
+the ones ueventd never answered waited for the 60 s firmware timeout,
+the last one into shutdown, which made every reboot about a minute
+longer (firmware_class: Opalum.tx.ext.config.3 will not be loaded).
+Stop at the first missing file.
+---
+ sound/soc/msm/ospl2xx.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/sound/soc/msm/ospl2xx.c b/sound/soc/msm/ospl2xx.c
+index 56a8d73cecf..56f467ad7d2 100644
+--- a/sound/soc/msm/ospl2xx.c
++++ b/sound/soc/msm/ospl2xx.c
+@@ -69,6 +69,17 @@ static void ospl2xx_load_config(struct work_struct *work)
+ 		    ospl2xx_config[i]->data == NULL ||
+ 		    ospl2xx_config[i]->size <= 0) {
+ 			pr_debug("failed to load config[%d], ret=%d\n", i, ret);
++			/*
++			 * local: these optional tuning files do not exist on this
++			 * device. A request that ueventd never answers waits for the
++			 * 60 s firmware timeout, the last one into shutdown, which
++			 * made every reboot about a minute longer. Stop at the first
++			 * missing file.
++			 */
++			if (!ret)
++				release_firmware(ospl2xx_config[i]);
++			ospl2xx_config[i] = NULL;
++			break;
+ 		} else {
+ 			pr_debug("loading external configuration %s\n",
+ 				ospl2xx_ext_config_tables[i]);
+-- 
+2.43.0
+
