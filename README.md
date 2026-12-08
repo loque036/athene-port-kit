@@ -46,7 +46,7 @@ Status of build 2026-12-07 run 43 (fixes up to 202), from on-device tests. Numbe
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Launcher** (Trebuchet): crashes in the recent-apps screen when browser tabs are open (run 43); fix in the next build: 203, not tested yet. **DM Config Update** (a Verizon app in the Motorola files) crashes at boot; harmless |
+| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Launcher** (Trebuchet): crashes in the recent-apps screen when browser tabs are open (run 43); fix in the next build: 203, not tested yet. **DM Config Update** (a Verizon app in the Motorola files) crashes at boot, harmless; removed in the next build: 204 |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **GPU stress test**: 5.5 FPS average (warning) |

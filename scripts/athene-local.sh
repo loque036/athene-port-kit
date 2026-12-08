@@ -620,4 +620,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix202.py || echo "!!! PATCH FAILED: (202)"; fi
 # local (203): launcher crash in recents: no F_SEAL_WRITE on bitmap blobs, read-only ashmem instead (overlay/fix203.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix203.py || echo "!!! PATCH FAILED: (203)"; fi
+# local (204): Verizon DM Config Update app crashed every boot, not installed anymore (overlay/fix204.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix204.py || echo "!!! PATCH FAILED: (204)"; fi
 echo "local patches applied"
