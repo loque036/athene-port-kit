@@ -23,7 +23,7 @@ new = """                    | (immutable ? F_SEAL_FUTURE_WRITE : 0))) {
             }
         }
 """
-if "local (144)" in s:
+if "local (144)" in s or "local (144, 203)" in s:
     print("(144): already")
 elif s.count(old) != 1:
     print("!!! PATCH FAILED: (144) %s" % p)
