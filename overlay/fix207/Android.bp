@@ -1,0 +1,9 @@
+// local (207): provides android::IPowerManager::asInterface for the 2016 Qualcomm display
+// tuning library libmm-qdcm-diag.so (used by mm-pp-daemon), which needs it from libpowermanager.
+cc_library_shared {
+    name: "libqdcmdiag_shim",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["ipowermanager.cpp"],
+    shared_libs: ["libutils"],
+}

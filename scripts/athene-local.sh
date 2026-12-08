@@ -624,4 +624,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix204.py || echo "!!! PATCH FAILED: (204)"; fi
 # local (206): radio SELinux denials: vendor.ril.* props, net props, SAR sensor service, AtCmdFwd (overlay/fix206.py, overlay/fix206/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix206.py || echo "!!! PATCH FAILED: (206)"; fi
+# local (207): mm-pp-daemon back: IPowerManager shim for libmm-qdcm-diag, started again (overlay/fix207.py, overlay/fix207/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix207.py || echo "!!! PATCH FAILED: (207)"; fi
 echo "local patches applied"

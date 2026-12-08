@@ -15,6 +15,7 @@ has no device tree and does not boot.
 
 - Reboot (205): every reboot or shutdown took about a minute longer than needed, because the speaker driver kept waiting for optional tuning files that do not exist on this phone. It now gives up at the first missing file. Not tested yet.
 - Mobile network (206): SELinux blocked some of the radio service's own settings and its lookup of the motion sensors it uses to lower transmit power when the phone is held against the body (SAR). Allowed now. Not tested yet.
+- Display (207): the Qualcomm display color daemon (factory color calibration and content-adaptive backlight) runs again; it was switched off in fix 143 because it needed a power manager function Android 17 no longer has, which a small compatibility library now provides. Not tested yet.
 
 ### 2026-12-08, run 44 (fixes up to 204)
 

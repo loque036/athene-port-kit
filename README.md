@@ -46,7 +46,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
+| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Display color daemon** (mm-pp-daemon): could not run on Android 17, disabled (143); fix in the next build: 207, not tested yet |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **GPU stress test**: 5.5 FPS average (warning) |
 | **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **Reboot and shutdown**: about a minute slower than needed (the speaker driver waits for files that do not exist); fix in the next build: 205, not tested yet |

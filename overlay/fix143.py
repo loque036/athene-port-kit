@@ -18,7 +18,7 @@ new = """# local (143): mm-pp-daemon cannot link on A17 (IPowerManager symbol), 
 on property:init.svc.vendor.hwcomposer-2-1=running
     stop vendor.ppd
 """
-if "local (143)" in s:
+if "local (143)" in s or "local (143, 207)" in s:
     print("(143): already")
 elif s.count(old) != 1:
     print("!!! PATCH FAILED: (143) %s" % p)
