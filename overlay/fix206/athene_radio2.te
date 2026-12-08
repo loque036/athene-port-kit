@@ -1,0 +1,10 @@
+# local (206): radio denials left on run 44 (SELinux enforcing)
+# rild reads net.* radio properties (about 90 denials per boot)
+get_prop(rild, net_radio_prop)
+# SAR: rild looks up the sensor service to lower transmit power when the phone is held against
+# the body (vendor.ril.radio.sar_sensor_distance); same rule AOSP gives other vendor HALs
+allow rild fwk_sensor_service:service_manager find;
+# the Qualcomm telephony app (system_ext) registers the AT command forwarding service for atfwd
+allow qtelephony atfwd_service:service_manager add;
+# the phone process looks into /persist
+allow radio persist_file:dir search;

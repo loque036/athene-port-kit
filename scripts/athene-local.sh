@@ -622,4 +622,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix203.py || echo "!!! PATCH FAILED: (203)"; fi
 # local (204): Verizon DM Config Update app crashed every boot, not installed anymore (overlay/fix204.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix204.py || echo "!!! PATCH FAILED: (204)"; fi
+# local (206): radio SELinux denials: vendor.ril.* props, net props, SAR sensor service, AtCmdFwd (overlay/fix206.py, overlay/fix206/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix206.py || echo "!!! PATCH FAILED: (206)"; fi
 echo "local patches applied"
