@@ -2,8 +2,8 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_43)-brightgreen)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--12--07-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_44)-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--12--08-brightgreen)
 ![SELinux](https://img.shields.io/badge/SELinux-enforcing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
@@ -42,14 +42,14 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-07 run 43 (fixes up to 202), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Launcher** (Trebuchet): crashes in the recent-apps screen when browser tabs are open (run 43); fix in the next build: 203, not tested yet. **DM Config Update** (a Verizon app in the Motorola files) crashes at boot, harmless; removed in the next build: 204 |
-| **Touch**: 10 points, ~170 Hz, whole screen | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
-| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
-| **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **GPU stress test**: 5.5 FPS average (warning) |
+| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Display color daemon** (mm-pp-daemon): cannot run on Android 17, disabled (143) |
+| **Touch**: 10 points, ~170 Hz, whole screen | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
+| **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **GPU stress test**: 5.5 FPS average (warning) |
+| **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) |  |
 | **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
 | **Flashlight tile** (168, 186) |  |
 | **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135); no longer sometimes missing after boot together with Bluetooth and the cameras (187) |  |

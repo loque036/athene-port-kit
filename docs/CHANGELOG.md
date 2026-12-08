@@ -11,10 +11,11 @@ has no device tree and does not boot.
 
 ## LineageOS 24 (Android 17)
 
-### Unreleased: LineageOS 24, next build
+### 2026-12-08, run 44 (fixes up to 204)
 
-- Launcher (203): the home screen app (Trebuchet) crashed in the recent-apps screen when browser tabs were open: it could not open the tab icons other apps send it, a side effect of fix 144 on this old kernel. Icons are now shared in a form the kernel allows. Not tested yet.
-- DM Config Update (204): a Verizon (US carrier) setup app in the Motorola files crashed at every boot; it uses a phone function Android removed years ago and has no use outside Verizon, so it is no longer installed. Not tested yet.
+- Same as run 43 otherwise: mobile network in both SIM slots (195 to 202).
+- Launcher (203): the home screen app (Trebuchet) crashed in the recent-apps screen when browser tabs were open: it could not open the tab icons other apps send it, a side effect of fix 144 on this old kernel. Icons are now shared in a form the kernel allows. Tested in run 44: no crash scrolling through recent apps with browser tabs.
+- DM Config Update (204): a Verizon (US carrier) setup app in the Motorola files crashed at every boot; it uses a phone function Android removed years ago and has no use outside Verizon, so it is no longer installed. Tested in run 44: gone, no app crashes at boot.
 
 ### 2026-12-07, run 43 (fixes up to 202)
 
