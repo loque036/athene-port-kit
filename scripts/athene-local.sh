@@ -628,4 +628,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix207.py || echo "!!! PATCH FAILED: (207)"; fi
 # local (208): Digital TV (Brazil-only TV tuner app) not installed anymore, no tuner on the XT1622 (overlay/fix208.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix208.py || echo "!!! PATCH FAILED: (208)"; fi
+# local (209): Motorola Settings plug-ins CoreSettingsExt/CarrierSettingsExt not installed anymore, their framework is missing (overlay/fix209.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix209.py || echo "!!! PATCH FAILED: (209)"; fi
 echo "local patches applied"

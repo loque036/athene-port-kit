@@ -17,6 +17,7 @@ has no device tree and does not boot.
 - Mobile network (206): SELinux blocked some of the radio service's own settings and its lookup of the motion sensors it uses to lower transmit power when the phone is held against the body (SAR). Allowed now. Not tested yet.
 - Display (207): the Qualcomm display color daemon (factory color calibration and content-adaptive backlight) runs again; it was switched off in fix 143 because it needed a power manager function Android 17 no longer has, which a small compatibility library now provides. Not tested yet.
 - Apps (208): the Digital TV app is gone. It is for the TV tuner of the Brazilian Moto G4 models, which the XT1622 does not have, so it only said "not supported on this device", could not be uninstalled and crashed. Not tested yet.
+- Apps (209): a Motorola settings plug-in crashed twice at every boot. It and its carrier counterpart only work inside the stock Motorola Settings app, which this ROM does not have, so both are gone. Not tested yet.
 
 ### 2026-12-08, run 44 (fixes up to 204)
 

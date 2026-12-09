@@ -47,10 +47,18 @@ new = """# local (143, 207): mm-pp-daemon links again with libqdcmdiag_shim
 on property:init.svc.vendor.hwcomposer-2-1=running
     start vendor.ppd
 """
-if "local (143, 207)" in s:
+# A stale fix 143 that did not know the "(143, 207)" marker could run again after this and
+# put its stop block back under our comment (run 48): repair that.
+combo = new.split("\n")[0] + "\n" + old
+if combo in s:
+    open(p, "w").write(s.replace(combo, new))
+elif "local (143, 207)" in s:
     pass
 elif s.count(old) != 1:
     raise SystemExit("!!! PATCH FAILED: (%s) %s" % (TAG, p))
 else:
     open(p, "w").write(s.replace(old, new))
+s = open(p).read()
+if new not in s:
+    raise SystemExit("!!! PATCH FAILED: (%s) vendor.ppd start trigger not in %s" % (TAG, p))
 print("(%s): mm-pp-daemon shimmed (libqdcmdiag_shim) and started again" % TAG)
