@@ -630,4 +630,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix208.py || echo "!!! PATCH FAILED: (208)"; fi
 # local (209): Motorola Settings plug-ins CoreSettingsExt/CarrierSettingsExt not installed anymore, their framework is missing (overlay/fix209.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix209.py || echo "!!! PATCH FAILED: (209)"; fi
+# local (210): mm-pp-daemon may use /dev/ion (overlay/fix210.py, overlay/fix210/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix210.py || echo "!!! PATCH FAILED: (210)"; fi
 echo "local patches applied"

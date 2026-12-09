@@ -1,0 +1,2 @@
+# local (210): mm-pp-daemon (running again since 207) allocates its display buffers through ion
+allow mm-pp-daemon ion_device:chr_file r_file_perms;
