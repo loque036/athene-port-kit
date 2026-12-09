@@ -626,4 +626,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix206.py || echo "!!! PATCH FAILED: (206)"; fi
 # local (207): mm-pp-daemon back: IPowerManager shim for libmm-qdcm-diag, started again (overlay/fix207.py, overlay/fix207/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix207.py || echo "!!! PATCH FAILED: (207)"; fi
+# local (208): Digital TV (Brazil-only TV tuner app) not installed anymore, no tuner on the XT1622 (overlay/fix208.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix208.py || echo "!!! PATCH FAILED: (208)"; fi
 echo "local patches applied"

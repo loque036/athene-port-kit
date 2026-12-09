@@ -74,7 +74,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **USB**: MTP and PTP file transfer, adb, `adb install` (179), switching modes without losing adb (164) |  |
 
 Not tested on 24 yet: Bluetooth calls, USB tethering.
-The XT1622 has no fingerprint sensor (162), NFC or compass (154).
+The XT1622 has no fingerprint sensor (162), NFC, compass (154) or TV tuner; the Digital TV app for the Brazilian models is no longer installed (208, not tested yet).
 
 ### Extra features
 
