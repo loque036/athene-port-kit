@@ -15,6 +15,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -33,7 +34,15 @@
 #define VENDOR_MODULE "camera.msm8952.so"
 #define TORCH_PATH "/sys/class/leds/led:torch_0/brightness"
 #define SWITCH_PATH "/sys/class/leds/led:switch/brightness"
-#define TORCH_ON "100"
+/*
+ * local (171): torch strength. The qpnp flash LED driver takes the torch current in mA
+ * (led:torch_0, max 200). Level 1..10 = 20..200 mA; the default level 5 is the 100 mA the
+ * plain torch always used. The camera service reaches camera_set_torch_strength() through
+ * the camera provider (see fix171.py).
+ */
+#define TORCH_MAX_LEVEL 10
+#define TORCH_DEFAULT_LEVEL 5
+#define TORCH_MA_PER_LEVEL 20
 #define TORCH_CAMERA 0
 #define MAX_OPEN 4
 
@@ -119,11 +128,15 @@ static int write_node(const char* path, const char* v) {
     return err;
 }
 
+static int write_torch_level(int level) {
+    char v[16];
+    snprintf(v, sizeof(v), "%d", level * TORCH_MA_PER_LEVEL);
+    int err = write_node(TORCH_PATH, v);
+    return err ? err : write_node(SWITCH_PATH, "1");
+}
+
 static int write_torch(int on) {
-    if (on) {
-        int err = write_node(TORCH_PATH, TORCH_ON);
-        return err ? err : write_node(SWITCH_PATH, "1");
-    }
+    if (on) return write_torch_level(TORCH_DEFAULT_LEVEL);
     int err = write_node(SWITCH_PATH, "0");
     int err2 = write_node(TORCH_PATH, "0");
     return err ? err : err2;
@@ -213,6 +226,27 @@ static camera_metadata_t* without_raw(const camera_metadata_t* src) {
     return m;
 }
 
+/* local (171): report the torch strength levels on the camera with the flash unit */
+static camera_metadata_t* with_torch_levels(camera_metadata_t* m) {
+    camera_metadata_entry_t e;
+    if (find_camera_metadata_entry(m, ANDROID_FLASH_INFO_AVAILABLE, &e) || e.count != 1 ||
+        e.data.u8[0] != ANDROID_FLASH_INFO_AVAILABLE_TRUE)
+        return m;
+    camera_metadata_t* n = allocate_camera_metadata(get_camera_metadata_entry_count(m) + 2,
+                                                    get_camera_metadata_data_count(m) + 16);
+    if (!n) return m;
+    int32_t max = TORCH_MAX_LEVEL, def = TORCH_DEFAULT_LEVEL;
+    if (append_camera_metadata(n, m) ||
+        add_camera_metadata_entry(n, ANDROID_FLASH_INFO_STRENGTH_MAXIMUM_LEVEL, &max, 1) ||
+        add_camera_metadata_entry(n, ANDROID_FLASH_INFO_STRENGTH_DEFAULT_LEVEL, &def, 1)) {
+        ALOGE("torch strength levels: metadata update failed");
+        free_camera_metadata(n);
+        return m;
+    }
+    free_camera_metadata(m);
+    return n;
+}
+
 static int get_camera_info(int id, struct camera_info* info) {
     if (load_vendor()) return -EINVAL;
     int ret = vendor->get_camera_info(id, info);
@@ -222,6 +256,7 @@ static int get_camera_info(int id, struct camera_info* info) {
     if (!fixed_info[id]) {
         fixed_info[id] = without_raw(info->static_camera_characteristics);
         ALOGI("camera %d: RAW %s", id, fixed_info[id] ? "removed" : "kept (clone failed)");
+        if (fixed_info[id] && id == TORCH_CAMERA) fixed_info[id] = with_torch_levels(fixed_info[id]);
     }
     if (fixed_info[id]) info->static_camera_characteristics = fixed_info[id];
     pthread_mutex_unlock(&lock);
@@ -252,6 +287,31 @@ static int set_torch_mode(const char* camera_id, bool enabled) {
         }
     }
     pthread_mutex_unlock(&lock);
+    return ret;
+}
+
+/*
+ * local (171): turn the torch on at a strength level (1..TORCH_MAX_LEVEL), or change the level
+ * while it is on. Not part of camera_module_t: the camera provider looks it up with dlsym on
+ * this module's handle.
+ */
+__attribute__((visibility("default")))
+int camera_set_torch_strength(const char* camera_id, int level) {
+    if (!camera_id || atoi(camera_id) != TORCH_CAMERA) return -ENOSYS;
+    if (level < 1 || level > TORCH_MAX_LEVEL) return -EINVAL;
+    pthread_mutex_lock(&lock);
+    int ret;
+    if (open_count > 0) {
+        ret = -EBUSY;
+    } else {
+        ret = write_torch_level(level);
+        if (!ret) {
+            if (!torch_on) torch_status(TORCH_MODE_STATUS_AVAILABLE_ON);
+            torch_on = 1;
+        }
+    }
+    pthread_mutex_unlock(&lock);
+    ALOGI("torch strength %d (%d mA): %d", level, level * TORCH_MA_PER_LEVEL, ret);
     return ret;
 }
 

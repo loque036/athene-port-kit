@@ -632,4 +632,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix209.py || echo "!!! PATCH FAILED: (209)"; fi
 # local (210): mm-pp-daemon may use /dev/ion (overlay/fix210.py, overlay/fix210/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix210.py || echo "!!! PATCH FAILED: (210)"; fi
+# local (171): torch strength slider: camera service + legacy provider pass a level to camera.athene (overlay/fix171.py; wrapper part in overlay/fix168/camera_wrapper.c)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix171.py || echo "!!! PATCH FAILED: (171)"; fi
 echo "local patches applied"
