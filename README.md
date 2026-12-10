@@ -49,7 +49,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127), Qualcomm color calibration daemon (207, 210) |  |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **GPU stress test**: 5.5 FPS average (warning) |
-| **Cameras** (153, 170, 172, 175, 178, 188, 212): rear and front, preview, photos at 4160x3120, flash (in apps using the older camera interface, such as Moto Camera, flash photos are still being fixed: 212), face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) |  |
+| **Cameras** (153, 170, 172, 175, 178, 188, 212): rear and front, preview, photos at 4160x3120, flash (in apps using the older camera interface, such as Moto Camera, flash photos are still being fixed: the flash fires, but the camera closes afterwards, 212), face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) |  |
 | **Reboot and shutdown**: shutdown in about 5 s instead of a minute (205) |  |
 | **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
 | **Flashlight tile** (168, 186) |  |

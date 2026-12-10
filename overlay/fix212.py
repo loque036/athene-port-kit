@@ -106,5 +106,36 @@ else:
         open(P, "w").write(s)
         print("(212): Parameters.cpp: slowJpegMode off")
 
+# ---- v3 ------------------------------------------------------------------------------------
+# With v2 the main flash fires, but the HAL (stock Motorola QCamera3 blob) never returns the
+# preview buffer of a still request whose capture uses the main flash ("LED_MODE 4 is_capture 1"):
+# the request stays in flight, waitUntilDrained times out after 5 s, the device goes to error state
+# and the app loses the camera. Camera2 apps send stills to the JPEG output only; do the same for
+# Camera1 still captures that may use the flash. Preview is stopped for a still capture anyway.
+# No-flash and torch-mode captures keep the upstream request (preview + JPEG).
+P = base + "client2/CaptureSequencer.cpp"
+old = """    outputStreams.push(client->getPreviewStreamId());
+
+    int captureStreamId = client->getCaptureStreamId();
+"""
+new = """    // local (212) v3: the HAL never returns the preview buffer of a main-flash still request
+    if (l.mParameters.state != Parameters::STILL_CAPTURE ||
+            l.mParameters.flashMode == Parameters::FLASH_MODE_OFF ||
+            l.mParameters.flashMode == Parameters::FLASH_MODE_TORCH) {
+        outputStreams.push(client->getPreviewStreamId());
+    }
+
+    int captureStreamId = client->getCaptureStreamId();
+"""
+s = open(P).read()
+if "local (212) v3" in s:
+    print("(212): already %s" % P)
+elif s.count(old) != 1:
+    print("!!! PATCH FAILED: (212) %s v3" % P)
+    ok = False
+else:
+    open(P, "w").write(s.replace(old, new))
+    print("(212): CaptureSequencer: JPEG-only flash still request")
+
 if not ok:
     sys.exit(1)
