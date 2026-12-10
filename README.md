@@ -46,15 +46,16 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127) | **Display color daemon** (mm-pp-daemon): could not run on Android 17, disabled (143); fix in the next build: 207, not tested yet |
+| **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127), Qualcomm color calibration daemon (207, 210) |  |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **GPU stress test**: 5.5 FPS average (warning) |
-| **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) | **Reboot and shutdown**: about a minute slower than needed (the speaker driver waits for files that do not exist); fix in the next build: 205, not tested yet |
+| **Cameras** (153, 170, 172, 175, 178, 188): rear and front, preview, photos at 4160x3120, flash, face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) |  |
+| **Reboot and shutdown**: shutdown in about 5 s instead of a minute (205) |  |
 | **Video recording** (166, 167, 177): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
 | **Flashlight tile** (168, 186) |  |
 | **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135); no longer sometimes missing after boot together with Bluetooth and the cameras (187) |  |
 | **Wi-Fi hotspot**: clients connect and get internet (147, 163) |  |
-| **SELinux enforcing** (184): own device policy with labels and domains (157, 181, 182, 183, 185, 186, 189, 191, 193, 194; 206 and 210 not tested yet); fallback: flash a permissive boot image made with `tools/pc/boot-permissive.sh` |  |
+| **SELinux enforcing** (184): own device policy with labels and domains (157, 181, 182, 183, 185, 186, 189, 191, 193, 194, 206, 210; 206 still to be tested with a SIM); fallback: flash a permissive boot image made with `tools/pc/boot-permissive.sh` |  |
 | **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer (130, 133, 134, 136, 137) |  |
 | **Bluetooth audio**: headphones and speakers, aptX, equalizer, headphone buttons (148) |  |
 | **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume |  |
@@ -74,7 +75,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **USB**: MTP and PTP file transfer, adb, `adb install` (179; broken again since SELinux enforcing, fixed in the next build: 211, not tested yet), switching modes without losing adb (164) |  |
 
 Not tested on 24 yet: Bluetooth calls, USB tethering.
-The XT1622 has no fingerprint sensor (162), NFC, compass (154) or TV tuner; the Digital TV app for the Brazilian models (208) and two Motorola Settings plug-ins that cannot run without the Motorola Settings app (209) are no longer installed (not tested yet).
+The XT1622 has no fingerprint sensor (162), NFC, compass (154) or TV tuner; the Digital TV app for the Brazilian models (208) and two Motorola Settings plug-ins that cannot run without the Motorola Settings app (209) are no longer installed.
 
 ### Extra features
 
@@ -86,7 +87,7 @@ Things this ROM adds on top of LineageOS, beyond making the hardware work:
 | **Pixel-style dark shade**: dark top behind the quick settings and a lighter notification card, following the wallpaper colors; kept after the screen turns off and on | Notification shade | 145, 160 |
 | **Moto Actions gestures** (camera twist, chop-chop torch, hand wave, flip to mute, lift to silence) in the current Settings style | Settings > System > Gestures | 142 |
 | **More free space on /system** (about 480 MB): /product lives on the unused Motorola `oem` partition | Flashing | 159 |
-| **Torch strength slider**: the flashlight tile opens a brightness slider with 10 steps (20 to 200 mA, default 100 mA as before), like recent Pixels (not tested yet) | Quick settings > Flashlight | 171 |
+| **Torch strength slider**: the flashlight tile opens a brightness slider with 10 steps (20 to 200 mA, default 100 mA as before), like recent Pixels (slider and levels tested; brightness steps by eye not confirmed yet) | Quick settings > Flashlight | 171 |
 
 ## Layout
 
