@@ -28,7 +28,8 @@ edit(TAG, "device/motorola/athene/device.mk",
      "PRODUCT_PACKAGES += camera.athene\n"
      "PRODUCT_VENDOR_PROPERTIES += ro.hardware.camera=athene\n")
 
-for led in ("led:switch", "led:torch_0"):
+# torch_1 since (171): the torch strength sets both torch channels
+for led in ("led:switch", "led:torch_0", "led:torch_1"):
     edit(TAG, "device/motorola/athene/rootdir/etc/init.qcom.rc",
          "    chown system system /sys/class/leds/%s/brightness\n" % led,
          "    # local (168): group camera for the flashlight in the camera HAL wrapper\n"

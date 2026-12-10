@@ -638,4 +638,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix211.py || echo "!!! PATCH FAILED: (211)"; fi
 # local (212): flash photos from Camera1 apps: create the slow JPEG stream before the pre-flash (overlay/fix212.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix212.py || echo "!!! PATCH FAILED: (212)"; fi
+# local (213): Moto Camera as a privileged system app, patched from the stock APK (overlay/fix213.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix213.py || echo "!!! PATCH FAILED: (213)"; fi
 echo "local patches applied"

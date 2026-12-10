@@ -34,6 +34,7 @@
 #define VENDOR_MODULE "camera.msm8952.so"
 #define TORCH_PATH "/sys/class/leds/led:torch_0/brightness"
 #define SWITCH_PATH "/sys/class/leds/led:switch/brightness"
+#define TORCH1_PATH "/sys/class/leds/led:torch_1/brightness"
 /*
  * local (171): torch strength. The qpnp flash LED driver takes the torch current in mA
  * (led:torch_0, max 200). Level 1..10 = 20..200 mA; the default level 5 is the 100 mA the
@@ -128,17 +129,67 @@ static int write_node(const char* path, const char* v) {
     return err;
 }
 
+/* local (171): diagnostics: what the driver holds after a change (shell cannot read sysfs_leds) */
+static void read_node(const char* path, char* buf, size_t len) {
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    ssize_t n = fd < 0 ? -1 : read(fd, buf, len - 1);
+    if (fd >= 0) close(fd);
+    if (n < 0) {
+        snprintf(buf, len, "err %d", errno);
+        return;
+    }
+    while (n > 0 && (buf[n - 1] == '\n' || buf[n - 1] == ' ')) n--;
+    buf[n] = 0;
+}
+
+static void log_torch_nodes(const char* when) {
+    char t0[24], t1[24], sw[24];
+    read_node(TORCH_PATH, t0, sizeof(t0));
+    read_node(TORCH1_PATH, t1, sizeof(t1));
+    read_node(SWITCH_PATH, sw, sizeof(sw));
+    ALOGI("torch nodes %s: torch_0=%s torch_1=%s switch=%s", when, t0, t1, sw);
+}
+
+static void log_led_list(void) {
+    static int done;
+    if (done) return;
+    done = 1;
+    static const char* names[] = { "led:torch_0", "led:torch_1", "led:switch", "led:flash_0",
+                                   "led:flash_1", "torch-light0", "torch-light1", "flashlight" };
+    for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
+        char p[96], mx[24], cur[24];
+        snprintf(p, sizeof(p), "/sys/class/leds/%s/max_brightness", names[i]);
+        read_node(p, mx, sizeof(mx));
+        snprintf(p, sizeof(p), "/sys/class/leds/%s/brightness", names[i]);
+        read_node(p, cur, sizeof(cur));
+        ALOGI("led %s: max=%s now=%s", names[i], mx, cur);
+    }
+}
+
+/*
+ * local (171): the current only changed at the register when the torch was switched on, if at
+ * all (a level change while on was ignored, tested). Switch off, set both torch channels
+ * (the camera flash driver also drives torch_0 and torch_1 together), switch on again.
+ */
 static int write_torch_level(int level) {
     char v[16];
+    log_led_list();
     snprintf(v, sizeof(v), "%d", level * TORCH_MA_PER_LEVEL);
+    if (torch_on) write_node(SWITCH_PATH, "0");
     int err = write_node(TORCH_PATH, v);
-    return err ? err : write_node(SWITCH_PATH, "1");
+    int err1 = write_node(TORCH1_PATH, v);
+    if (err1) ALOGW("torch_1: %d", err1);
+    err = err ? err : write_node(SWITCH_PATH, "1");
+    log_torch_nodes("after level");
+    return err;
 }
 
 static int write_torch(int on) {
     if (on) return write_torch_level(TORCH_DEFAULT_LEVEL);
     int err = write_node(SWITCH_PATH, "0");
     int err2 = write_node(TORCH_PATH, "0");
+    write_node(TORCH1_PATH, "0");
+    log_torch_nodes("after off");
     return err ? err : err2;
 }
 

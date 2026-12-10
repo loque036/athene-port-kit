@@ -13,9 +13,10 @@ has no device tree and does not boot.
 
 ### Unreleased: LineageOS 24, next build
 
-- Flashlight (171): the flashlight tile has a brightness slider now, like recent Pixels: 10 steps from 20 to 200 mA, starting at the same 100 mA as before. The slider and all 10 levels are tested; whether the light visibly changes is not confirmed yet.
+- Flashlight (171): the flashlight tile has a brightness slider now, like recent Pixels: 10 steps from 20 to 200 mA, starting at the same 100 mA as before. The slider and all 10 levels reach the flash driver, but the brightness does not visibly change yet; the next build tries both flash LED channels. Not working yet.
 - USB (211): `adb install` from a computer failed again since SELinux was switched to enforcing; it works again. Not tested yet.
 - Camera (212): in camera apps that use the older camera interface, such as Moto Camera, flash photos came out without flash: the flash lit up for metering and went off before the picture was taken. The picture is now taken with the flash. Not tested yet.
+- Moto Camera (213): Motorola's own camera app from the stock firmware is built in now, next to the LineageOS camera. It crashed on start because it looks for an SD card in a folder apps can no longer list; that is fixed, and the "isn't compatible with the latest version of Android" warning is gone. Not tested yet as a built-in app (the same patched app worked when installed by hand: preview, photos, video).
 - Reboot (205): every reboot or shutdown took about a minute longer than needed, because the speaker driver kept waiting for optional tuning files that do not exist on this phone. It now gives up at the first missing file. Tested.
 - Mobile network (206): SELinux blocked some of the radio service's own settings and its lookup of the motion sensors it uses to lower transmit power when the phone is held against the body (SAR). Allowed now. Tested without a SIM; the SIM test is still to come.
 - Display (207): the Qualcomm display color daemon (factory color calibration and content-adaptive backlight) runs again; it was switched off in fix 143 because it needed a power manager function Android 17 no longer has, which a small compatibility library now provides. Tested.
