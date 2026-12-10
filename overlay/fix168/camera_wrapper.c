@@ -167,24 +167,16 @@ static void log_led_list(void) {
 }
 
 /*
- * local (171): the current only changed at the register when the torch was switched on, if at
- * all (a level change while on was ignored, tested). Switch off, set both torch channels
- * (the camera flash driver also drives torch_0 and torch_1 together), switch on again.
+ * local (171) v3: set both torch channels (the camera flash driver also drives torch_0 and
+ * torch_1 together), then write the switch. A torch_N write only stores the current; the
+ * switch write queues the driver work, which writes both current registers whether the torch
+ * is already on or not, so a level change needs no off/on (v1/v2 switched off first: the light
+ * blinked at every step). v2 found that "0" then "1" at once could leave the light off.
  */
 static int write_torch_level(int level) {
     char v[16];
     log_led_list();
     snprintf(v, sizeof(v), "%d", level * TORCH_MA_PER_LEVEL);
-    /*
-     * local (171) v2: the driver applies a switch write later, in one queued work item that
-     * reads the switch brightness when it runs. "0" followed at once by "1" left the work
-     * seeing either value, so a level change often turned the torch off (most slider
-     * positions dark, tested). Let the off finish first (driver ramp-down is 2.16 ms).
-     */
-    if (torch_on) {
-        write_node(SWITCH_PATH, "0");
-        usleep(20000);
-    }
     int err = write_node(TORCH_PATH, v);
     int err1 = write_node(TORCH1_PATH, v);
     if (err1) ALOGW("torch_1: %d", err1);
