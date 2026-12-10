@@ -644,4 +644,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix214.py || echo "!!! PATCH FAILED: (214)"; fi
 # local (215): video recording hung at 0:00 (venus firmware load through ueventd timed out); kernel loads firmware via /lib/firmware (overlay/fix215.py, overlay/fix215/)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix215.py || echo "!!! PATCH FAILED: (215)"; fi
+# local (216): sliders buzzed at every step (drag texture at full strength, vibrator without amplitude control) (overlay/fix216.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix216.py || echo "!!! PATCH FAILED: (216)"; fi
 echo "local patches applied"
