@@ -175,7 +175,16 @@ static int write_torch_level(int level) {
     char v[16];
     log_led_list();
     snprintf(v, sizeof(v), "%d", level * TORCH_MA_PER_LEVEL);
-    if (torch_on) write_node(SWITCH_PATH, "0");
+    /*
+     * local (171) v2: the driver applies a switch write later, in one queued work item that
+     * reads the switch brightness when it runs. "0" followed at once by "1" left the work
+     * seeing either value, so a level change often turned the torch off (most slider
+     * positions dark, tested). Let the off finish first (driver ramp-down is 2.16 ms).
+     */
+    if (torch_on) {
+        write_node(SWITCH_PATH, "0");
+        usleep(20000);
+    }
     int err = write_node(TORCH_PATH, v);
     int err1 = write_node(TORCH1_PATH, v);
     if (err1) ALOGW("torch_1: %d", err1);
