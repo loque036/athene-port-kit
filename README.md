@@ -72,7 +72,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **Vibration** and **notification LED** |  |
 | **Alarms** (also when powered off), notifications, WebView (185) |  |
 | **Widevine DRM**: L3, standard definition streaming (138); ClearKey |  |
-| **USB**: MTP and PTP file transfer, adb, `adb install` (179; broken again since SELinux enforcing, fixed in the next build: 211, not tested yet), switching modes without losing adb (164) |  |
+| **USB**: MTP and PTP file transfer, adb, `adb install` (179, 211), switching modes without losing adb (164) |  |
 
 Not tested on 24 yet: Bluetooth calls, USB tethering.
 The XT1622 has no fingerprint sensor (162), NFC, compass (154) or TV tuner; the Digital TV app for the Brazilian models (208) and two Motorola Settings plug-ins that cannot run without the Motorola Settings app (209) are no longer installed.
