@@ -128,7 +128,7 @@ new = """    // local (212) v3: the HAL never returns the preview buffer of a ma
     int captureStreamId = client->getCaptureStreamId();
 """
 s = open(P).read()
-if "local (212) v3" in s:
+if "local (212) v3" in s or "local (212) v4" in s:
     print("(212): already %s" % P)
 elif s.count(old) != 1:
     print("!!! PATCH FAILED: (212) %s v3" % P)
@@ -136,6 +136,81 @@ elif s.count(old) != 1:
 else:
     open(P, "w").write(s.replace(old, new))
     print("(212): CaptureSequencer: JPEG-only flash still request")
+
+
+# ---- v4 ------------------------------------------------------------------------------------
+# v3 result (run 56): no hang any more, but the photos still had no flash. HAL log of a Moto
+# Camera flash photo: pre-flash on at the precapture trigger, the HAL finishes its flash
+# estimate about 1.4 s later and switches the pre-flash off, Camera2Client then sees the
+# precapture end and sends the still request, the HAL fires a separate main-flash pulse
+# ("LED_MODE 4 is_capture 1") and builds the JPEG from a frame 2 frames after it, before the LED
+# lights the exposure. The LineageOS camera (Camera2, CameraX) sends its still request about
+# 0.2 s after the precapture trigger: the pre-flash is still on, the HAL keeps the normal flash
+# mode ("LED_MODE 2 is_capture 0") and the JPEG is lit by the pre-flash (tested in the dark).
+# v4: Camera2Client waits at most 250 ms in the AE precapture state before it sends the still
+# request, and the still request includes the preview again (v3 undone): the request then
+# looks like the LineageOS camera's, which the HAL completes.
+P = base + "client2/CaptureSequencer.cpp"
+s0 = s = open(P).read()
+v3 = new
+up = old
+if "local (212) v3" in s:
+    s = s.replace(v3, up)
+    print("(212): v3 undone")
+old4a = """    mAeInPrecapture = false;
+    mTimeoutCount = kMaxTimeoutsForPrecaptureStart;
+    return STANDARD_PRECAPTURE_WAIT;
+"""
+new4a = """    mAeInPrecapture = false;
+    mPrecaptureStartTime = 0; // local (212) v4
+    mTimeoutCount = kMaxTimeoutsForPrecaptureStart;
+    return STANDARD_PRECAPTURE_WAIT;
+"""
+old4b = """    if (mNewAEState) {
+        if (!mAeInPrecapture) {
+"""
+new4b = """    // local (212) v4: take the still while the HAL's pre-flash is still on; once its flash
+    // estimate is done it switches to a main-flash pulse that misses the captured frame
+    if (mAeInPrecapture && mPrecaptureStartTime != 0 &&
+            systemTime() - mPrecaptureStartTime >= 250000000LL) {
+        ALOGV("%s: still capture during the pre-flash", __FUNCTION__);
+        return STANDARD_CAPTURE;
+    }
+    if (mNewAEState) {
+        if (!mAeInPrecapture) {
+"""
+old4c = """                    mAeInPrecapture = true;
+                    mTimeoutCount = kMaxTimeoutsForPrecaptureEnd;
+"""
+new4c = """                    mAeInPrecapture = true;
+                    mPrecaptureStartTime = systemTime(); // local (212) v4
+                    mTimeoutCount = kMaxTimeoutsForPrecaptureEnd;
+"""
+if "local (212) v4" in s:
+    print("(212): already v4 %s" % P)
+else:
+    for o, n in ((old4a, new4a), (old4b, new4b), (old4c, new4c)):
+        if s.count(o) != 1:
+            print("!!! PATCH FAILED: (212) %s v4" % P)
+            ok = False
+            break
+        s = s.replace(o, n)
+    else:
+        print("(212): CaptureSequencer: still capture during the pre-flash")
+if ok and s != s0:
+    open(P, "w").write(s)
+H = base + "client2/CaptureSequencer.h"
+h = open(H).read()
+FIELD = "    bool mAeInPrecapture;\n"
+if "local (212) v4" in h:
+    print("(212): already v4 %s" % H)
+elif h.count(FIELD) != 1:
+    print("!!! PATCH FAILED: (212) %s v4" % H)
+    ok = False
+else:
+    open(H, "w").write(h.replace(FIELD,
+        FIELD + "    nsecs_t mPrecaptureStartTime = 0; // local (212) v4\n"))
+    print("(212): CaptureSequencer.h: precapture start time")
 
 if not ok:
     sys.exit(1)
