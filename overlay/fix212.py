@@ -5,50 +5,37 @@
 # its flash estimate on reconfigure, so the still request (capture intent 2) goes out with
 # "LED_MODE 2 is_capture 0" and the main flash never fires: the torch blinks for the pre-flash,
 # turns off, and the picture is taken in the dark.
-# Fix: in slowJpegMode create the JPEG stream at the start of the sequence (and resume preview so
-# AE gets frames), then always run precapture on the new configuration (the AE state seen before
-# the reconfigure is stale). Preview stays fast between shots.
+#
+# v1 created the JPEG stream before the precapture instead. The flash then fired
+# ("LED_MODE 4 is_capture 1"), but the reconfigure in the middle of the sequence left a preview
+# buffer stuck in the HAL: "Can't idle after still capture: Connection timed out" and the camera
+# closed on the second photo.
+# v2: no slowJpegMode on this device. The JPEG stream is set up together with the preview (like
+# Camera2 apps do, and like Camera1 on any device with a fast JPEG stream), so there is no
+# reconfigure between precapture and capture. Preview requests do not include the JPEG stream,
+# so the preview frame rate is not affected.
+# v2 also undoes the v1 changes on trees that still have them.
 # Run from /src.
 import sys
 
 ok = True
-
-def patch(p, old, new, what):
-    global ok
-    s = open(p).read()
-    if "local (212)" in s:
-        print("(212): already %s" % p)
-        return
-    if s.count(old) != 1:
-        print("!!! PATCH FAILED: (212) %s" % p)
-        ok = False
-        return
-    open(p, "w").write(s.replace(old, new))
-    print("(212): %s" % what)
-
 base = "frameworks/av/services/camera/libcameraservice/api1/"
 
-patch(base + "Camera2Client.h",
-"""    status_t createJpegStreamL(camera2::Parameters &params);
-""",
-"""    // local (212): resume = restart preview after creating the stream
+# ---- undo v1 -------------------------------------------------------------------------------
+V1 = [
+    (base + "Camera2Client.h",
+     """    // local (212): resume = restart preview after creating the stream
     status_t createJpegStreamL(camera2::Parameters &params, bool resume = false);
-""", "Camera2Client.h: createJpegStreamL(resume)")
-
-patch(base + "Camera2Client.cpp",
-"""status_t Camera2Client::createJpegStreamL(Parameters &params) {
 """,
-"""status_t Camera2Client::createJpegStreamL(Parameters &params, bool resume) {
-""", "Camera2Client.cpp: createJpegStreamL signature")
-
-# second hunk in the same file (marker already present after the first hunk -> patch directly)
-p = base + "Camera2Client.cpp"
-s = open(p).read()
-old = """    res = updateProcessorStream(mJpegProcessor, params);
-    return res;
-}
-"""
-new = """    res = updateProcessorStream(mJpegProcessor, params);
+     """    status_t createJpegStreamL(camera2::Parameters &params);
+"""),
+    (base + "Camera2Client.cpp",
+     """status_t Camera2Client::createJpegStreamL(Parameters &params, bool resume) {
+""",
+     """status_t Camera2Client::createJpegStreamL(Parameters &params) {
+"""),
+    (base + "Camera2Client.cpp",
+     """    res = updateProcessorStream(mJpegProcessor, params);
     // local (212): keep preview running so the precapture sequence gets frames
     if (res == OK && resume) {
         status_t r = mStreamingProcessor->togglePauseStream(/*pause*/false);
@@ -59,27 +46,13 @@ new = """    res = updateProcessorStream(mJpegProcessor, params);
     }
     return res;
 }
-"""
-if "keep preview running so the precapture" in s:
-    print("(212): already createJpegStreamL resume")
-elif s.count(old) != 1:
-    print("!!! PATCH FAILED: (212) %s resume" % p)
-    ok = False
-else:
-    open(p, "w").write(s.replace(old, new))
-    print("(212): Camera2Client.cpp: createJpegStreamL resume")
-
-patch(base + "client2/CaptureSequencer.cpp",
-"""    {
-        SharedParameters::Lock l(client->getParameters());
-        // Skip AE precapture when it is already converged and not in force flash mode.
-        if (l.mParameters.flashMode != Parameters::FLASH_MODE_ON && isAeConverged) {
-            return STANDARD_CAPTURE;
-        }
 """,
-"""    {
-        SharedParameters::Lock l(client->getParameters());
-        // local (212): slowJpegMode creates the JPEG stream late, after precapture; the
+     """    res = updateProcessorStream(mJpegProcessor, params);
+    return res;
+}
+"""),
+    (base + "client2/CaptureSequencer.cpp",
+     """        // local (212): slowJpegMode creates the JPEG stream late, after precapture; the
         // reconfigure makes the HAL forget its flash decision. Create it now, before precapture,
         // and (unless flash is off) do not trust the AE state from before the reconfigure.
         if (l.mParameters.slowJpegMode &&
@@ -92,11 +65,46 @@ patch(base + "client2/CaptureSequencer.cpp",
                 isAeConverged = false;
             }
         }
-        // Skip AE precapture when it is already converged and not in force flash mode.
-        if (l.mParameters.flashMode != Parameters::FLASH_MODE_ON && isAeConverged) {
-            return STANDARD_CAPTURE;
-        }
-""", "CaptureSequencer: create slow JPEG stream before precapture")
+""",
+     ""),
+]
+for p, v1, orig in V1:
+    s = open(p).read()
+    if v1 in s:
+        open(p, "w").write(s.replace(v1, orig))
+        print("(212): undid v1 hunk in %s" % p)
+
+# ---- v2 ------------------------------------------------------------------------------------
+P = base + "client2/Parameters.cpp"
+HUNKS = [
+    ("""    slowJpegMode = isSlowJpegModeForced || minFrameDurationNs > kSlowJpegModeThreshold;
+""",
+     """    // local (212): no slowJpegMode on athene, see initialize()/set() below
+    slowJpegMode = isSlowJpegModeForced;
+    (void)minFrameDurationNs;
+"""),
+    ("""    if (previewFpsRange[1] > 1e9/jpegMinFrameDurationNs + FPS_MARGIN) {
+        slowJpegMode = true;
+    }
+""",
+     """    // local (212): keep the JPEG stream configured with the preview (no late reconfigure,
+    // which made the QCamera3 HAL lose its flash decision)
+    (void)jpegMinFrameDurationNs;
+"""),
+]
+s = open(P).read()
+if "local (212)" in s:
+    print("(212): already %s" % P)
+else:
+    for old, new in HUNKS:
+        if s.count(old) != 1:
+            print("!!! PATCH FAILED: (212) %s" % P)
+            ok = False
+            break
+        s = s.replace(old, new)
+    else:
+        open(P, "w").write(s)
+        print("(212): Parameters.cpp: slowJpegMode off")
 
 if not ok:
     sys.exit(1)
