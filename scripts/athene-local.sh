@@ -634,4 +634,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix210.py || echo "!!! PATCH FAILED: (210)"; fi
 # local (171): torch strength slider: camera service + legacy provider pass a level to camera.athene (overlay/fix171.py; wrapper part in overlay/fix168/camera_wrapper.c)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix171.py || echo "!!! PATCH FAILED: (171)"; fi
+# local (211): adb install again: SELinux denies the socket check of 179, assume AF_UNIX then (overlay/fix211.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix211.py || echo "!!! PATCH FAILED: (211)"; fi
 echo "local patches applied"
