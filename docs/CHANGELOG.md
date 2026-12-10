@@ -15,6 +15,7 @@ has no device tree and does not boot.
 
 - Flashlight (171): the flashlight tile has a brightness slider now, like recent Pixels: 10 steps from 20 to 200 mA, starting at the same 100 mA as before. The slider and all 10 levels are tested; whether the light visibly changes is not confirmed yet.
 - USB (211): `adb install` from a computer failed again since SELinux was switched to enforcing; it works again. Not tested yet.
+- Camera (212): in camera apps that use the older camera interface, such as Moto Camera, flash photos came out without flash: the flash lit up for metering and went off before the picture was taken. The picture is now taken with the flash. Not tested yet.
 - Reboot (205): every reboot or shutdown took about a minute longer than needed, because the speaker driver kept waiting for optional tuning files that do not exist on this phone. It now gives up at the first missing file. Tested.
 - Mobile network (206): SELinux blocked some of the radio service's own settings and its lookup of the motion sensors it uses to lower transmit power when the phone is held against the body (SAR). Allowed now. Tested without a SIM; the SIM test is still to come.
 - Display (207): the Qualcomm display color daemon (factory color calibration and content-adaptive backlight) runs again; it was switched off in fix 143 because it needed a power manager function Android 17 no longer has, which a small compatibility library now provides. Tested.
