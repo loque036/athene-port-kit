@@ -60,7 +60,7 @@ One commit per fix; `git log --grep='^fix N:'` shows the full description.
 | 78 | C++20 libc++ removed shared_ptr::unique() |
 | 79 | Doze -> Android.bp using org.lineageos.settings.resources |
 | 80 | legacy vendor sepolicy has no vendor_hal_soter attribute (no... |
-| 81; 81b only replaces an uncommented line since 2026-12-10 (it used to add its comment prefix again at every build) | A15 gen_build_prop only accepts product-config keys as overri... |
+| 81 | A15 gen_build_prop only accepts product-config keys as overri... (81b made idempotent 2026-12-10: it added its comment prefix again at every build) |
 | 82 | host_init_verifier rejects the C-style comment header in perf... |
 | 83 | new clang -Werror on "using namespace std" before any std hea... |
 | 84 | A15 defaults AB_OTA_UPDATER to true when unset; athene is non... |
