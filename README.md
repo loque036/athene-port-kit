@@ -88,7 +88,7 @@ Things this ROM adds on top of LineageOS, beyond making the hardware work:
 | **Moto Actions gestures** (camera twist, chop-chop torch: 214, hand wave, flip to mute, lift to silence) in the current Settings style | Settings > System > Gestures | 142, 214 |
 | **More free space on /system** (about 480 MB): /product lives on the unused Motorola `oem` partition | Flashing | 159 |
 | **Torch strength slider**: the flashlight tile opens a brightness slider with 10 steps (20 to 200 mA, default 100 mA as before), like recent Pixels; the brightness changes smoothly while sliding (tested) | Quick settings > Flashlight | 171, 216, 217 |
-| **Moto Camera**: Motorola's own camera app from the stock firmware, next to the LineageOS camera (photos, flash photos and video tested). Fixed in the next build: photos with flash off closed the app, flash auto did not light the photo, switching to the front camera froze the app | App drawer > Camera (the second one) | 212, 213, 215, 218, 219, 220 |
+| **Moto Camera**: Motorola's own camera app from the stock firmware, next to the LineageOS camera (photos, flash photos and video tested). Fixed in the next build: photos with flash off closed the app, flash auto did not light the photo, switching to the front camera froze the app, video sizes the phone cannot record (2448p, 1836p, 1944p) | App drawer > Camera (the second one) | 212, 213, 215, 218, 219, 220, 221 |
 
 ## Layout
 

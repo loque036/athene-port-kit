@@ -652,4 +652,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix219.py || echo "!!! PATCH FAILED: (219)"; fi
 # local (220): front camera switch froze Moto Camera: Camera2Client surface ids were never initialized (overlay/fix220.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix220.py || echo "!!! PATCH FAILED: (220)"; fi
+# local (221): Camera1 video sizes up to 1080p: hevc encoder cap disabled, msm8952 has no HEVC encoder (overlay/fix221.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix221.py || echo "!!! PATCH FAILED: (221)"; fi
 echo "local patches applied"
