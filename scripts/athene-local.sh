@@ -646,4 +646,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix215.py || echo "!!! PATCH FAILED: (215)"; fi
 # local (216): sliders buzzed at every step (drag texture at full strength, vibrator without amplitude control) (overlay/fix216.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix216.py || echo "!!! PATCH FAILED: (216)"; fi
+# local (218): Camera1 still captures go to the JPEG output only (preview/callback buffers of a still request never came back) (overlay/fix218.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix218.py || echo "!!! PATCH FAILED: (218)"; fi
 echo "local patches applied"
