@@ -1,0 +1,44 @@
+From dbd27fe65e5fcd6ec08787fbf640e89d14a39f65 Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 10:31:16 +0100
+Subject: [PATCH] local: leds: qpnp-flash: re-arm the strobe when the torch
+ current changes while on
+
+The PMIC only takes a new torch current when the strobe is enabled. When
+the torch is already on, disable the strobe before writing the new current;
+it is enabled again at the end of the torch path.
+---
+ drivers/leds/leds-qpnp-flash.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/leds/leds-qpnp-flash.c b/drivers/leds/leds-qpnp-flash.c
+index 83f393aeb1b..727f0781648 100644
+--- a/drivers/leds/leds-qpnp-flash.c
++++ b/drivers/leds/leds-qpnp-flash.c
+@@ -1269,6 +1269,23 @@ static void qpnp_flash_led_work(struct work_struct *work)
+ 	}
+ 
+ 	if (flash_node->type == TORCH) {
++		/*
++		 * local (217): the PMIC latches a new torch current only when the
++		 * strobe is enabled. If the torch is already on, drop the strobe
++		 * here; it is enabled again below, after the current registers.
++		 */
++		if (flash_node->flash_on && flash_node->id == FLASH_LED_SWITCH) {
++			rc = qpnp_led_masked_write(led->spmi_dev,
++				FLASH_LED_STROBE_CTRL(led->base),
++				FLASH_STROBE_MASK | FLASH_LED_STROBE_TYPE_HW,
++				FLASH_LED_DISABLE);
++			if (rc) {
++				dev_err(&led->spmi_dev->dev,
++					"Strobe re-arm failed\n");
++				goto exit_flash_led_work;
++			}
++		}
++
+ 		rc = qpnp_led_masked_write(led->spmi_dev,
+ 			FLASH_LED_UNLOCK_SECURE(led->base),
+ 			FLASH_SECURE_MASK, FLASH_UNLOCK_SECURE);
+-- 
+2.43.0
+

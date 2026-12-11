@@ -49,7 +49,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **Display**: 1080p 60 Hz, brightness, auto-brightness, rotation, night light, no tearing (127), Qualcomm color calibration daemon (207, 210) |  |
 | **Touch**: 10 points, ~170 Hz, whole screen | **Encryption**: /data is not encrypted (3.10 kernel f2fs) |
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **GPU stress test**: 5.5 FPS average (warning) |
-| **Cameras** (153, 170, 172, 175, 178, 188, 212): rear and front, preview, photos at 4160x3120, flash (in apps using the older camera interface, such as Moto Camera, flash photos are still being fixed: the flash goes off just before the picture, 212), face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) |  |
+| **Cameras** (153, 170, 172, 175, 178, 188, 212): rear and front, preview, photos at 4160x3120, flash (in apps using the older camera interface, such as Moto Camera, the flashlight lights the scene for flash photos, because the real flash pulse misses the picture: 212), face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) |  |
 | **Reboot and shutdown**: shutdown in about 5 s instead of a minute (205) |  |
 | **Video recording** (166, 167, 177, 215): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
 | **Flashlight tile** (168, 186) |  |
@@ -88,7 +88,7 @@ Things this ROM adds on top of LineageOS, beyond making the hardware work:
 | **Moto Actions gestures** (camera twist, chop-chop torch: 214, hand wave, flip to mute, lift to silence) in the current Settings style | Settings > System > Gestures | 142, 214 |
 | **More free space on /system** (about 480 MB): /product lives on the unused Motorola `oem` partition | Flashing | 159 |
 | **Torch strength slider**: the flashlight tile opens a brightness slider with 10 steps (20 to 200 mA, default 100 mA as before), like recent Pixels (fix in the next build: the brightness did not change in the last test) | Quick settings > Flashlight | 171, 216, 217 |
-| **Moto Camera**: Motorola's own camera app from the stock firmware, next to the LineageOS camera (photos tested; flash photos and video: see 212, 215) | App drawer > Camera (the second one) | 213 |
+| **Moto Camera**: Motorola's own camera app from the stock firmware, next to the LineageOS camera (photos, flash photos and video tested) | App drawer > Camera (the second one) | 212, 213, 215 |
 
 ## Layout
 
