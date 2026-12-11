@@ -660,4 +660,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix223.py || echo "!!! PATCH FAILED: (223)"; fi
 # local (224): Moto Camera video pause/resume: its recording tone at the Android 8 path, camera service recording sounds left to it (overlay/fix224.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix224.py || echo "!!! PATCH FAILED: (224)"; fi
+# local (225): Camera1 video sizes: no 4:3 sizes above 480p, so 1080p and 720p are 16:9 (overlay/fix225.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix225.py || echo "!!! PATCH FAILED: (225)"; fi
 echo "local patches applied"
