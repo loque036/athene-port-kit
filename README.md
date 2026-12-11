@@ -51,7 +51,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **GPU**: Adreno 405, OpenGL ES 3.2, Vulkan 1.1 | **GPU stress test**: 5.5 FPS average (warning) |
 | **Cameras** (153, 170, 172, 175, 178, 188, 212): rear and front, preview, photos at 4160x3120, flash (in apps using the older camera interface, such as Moto Camera, flash photos are still being fixed: the flash goes off just before the picture, 212), face detection (188), switching between photo and video without a stall, closing after a photo. No RAW capture: the camera daemon crashes on it, so RAW is not offered (173, 176) |  |
 | **Reboot and shutdown**: shutdown in about 5 s instead of a minute (205) |  |
-| **Video recording** (166, 167, 177, 215): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p (recording sometimes stuck at 0:00: fix in the next build, 215) |  |
+| **Video recording** (166, 167, 177, 215): 480p, 720p and 1080p on both cameras; no 4K, the video encoder stops at 1080p |  |
 | **Flashlight tile** (168, 186) |  |
 | **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135); no longer sometimes missing after boot together with Bluetooth and the cameras (187) |  |
 | **Wi-Fi hotspot**: clients connect and get internet (147, 163) |  |
