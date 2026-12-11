@@ -306,5 +306,119 @@ else:
         "    int mTorchAsFlashMode = -1;\n"))
     print("(212): Camera2Client.h: v5")
 
+# ---- v6 ------------------------------------------------------------------------------------
+# v5 result (run 58): the still ran in torch mode, but the HAL still fired its main-flash pulse
+# (LED_MODE 4 is_capture 1) and the capture hung again. Moto Camera's autoFocus() before the
+# picture runs with flash on, so the HAL fires its AF pre-flash and finishes its flash estimate
+# there; from then on it flashes the still whatever the request says. v6 lights the AF run with
+# the torch as well (no AF pre-flash, no flash estimate). The flash mode comes back when the AF
+# run ends or is cancelled; if takePicture() comes first, the torch stays on for the still.
+CH = base + "Camera2Client.h"
+ch = open(CH).read()
+FIELD6 = "    int mTorchAsFlashMode = -1;\n"
+if "local (212) v6" in ch:
+    print("(212): already %s v6" % CH)
+elif ch.count(FIELD6) != 1:
+    print("!!! PATCH FAILED: (212) %s v6" % CH)
+    ok = False
+else:
+    open(CH, "w").write(ch.replace(FIELD6, FIELD6 +
+        "    // local (212) v6: flash mode saved while the torch lights an autoFocus() run, -1 = none\n"
+        "    int mTorchForAfMode = -1;\n"
+        "    void torchForAfEndL(Parameters &params);\n"))
+    print("(212): Camera2Client.h: v6")
+
+c0 = c = open(C).read()
+edits6 = [
+    # autoFocus(): torch instead of the HAL's AF pre-flash
+    ("""        l.mParameters.currentAfTriggerId = ++l.mParameters.afTriggerCounter;
+        triggerId = l.mParameters.currentAfTriggerId;
+""", """        // local (212) v6: light the AF run with the torch instead of letting the HAL fire its
+        // AF pre-flash: that pre-flash completes the HAL's flash estimate, after which the still
+        // gets a main-flash pulse that misses the frame and hangs the capture
+        if (mTorchForAfMode < 0 && mTorchAsFlashMode < 0 &&
+                l.mParameters.state == Parameters::PREVIEW) {
+            int mode = l.mParameters.flashMode;
+            if (mode == Parameters::FLASH_MODE_ON ||
+                    mode == Parameters::FLASH_MODE_RED_EYE ||
+                    (mode == Parameters::FLASH_MODE_AUTO &&
+                     mCaptureSequencer->getAeState() ==
+                             ANDROID_CONTROL_AE_STATE_FLASH_REQUIRED)) {
+                mTorchForAfMode = mode;
+                l.mParameters.flashMode = Parameters::FLASH_MODE_TORCH;
+                if (updateRequests(l.mParameters) != OK) {
+                    l.mParameters.flashMode = (Parameters::flashMode_t)mode;
+                    mTorchForAfMode = -1;
+                }
+            }
+        }
+
+        l.mParameters.currentAfTriggerId = ++l.mParameters.afTriggerCounter;
+        triggerId = l.mParameters.currentAfTriggerId;
+"""),
+    # cancelAutoFocus(): flash mode back
+    ("""        triggerId = ++l.mParameters.afTriggerCounter;
+""", """        triggerId = ++l.mParameters.afTriggerCounter;
+        torchForAfEndL(l.mParameters); // local (212) v6
+"""),
+    # notifyAutoFocus(): AF run done -> flash mode back
+    ("""                          __FUNCTION__, newState, triggerId,
+                            l.mParameters.focusMode);
+                }
+        }
+    }
+    if (sendMovingMessage) {
+""", """                          __FUNCTION__, newState, triggerId,
+                            l.mParameters.focusMode);
+                }
+        }
+        if (sendCompletedMessage) torchForAfEndL(l.mParameters); // local (212) v6
+    }
+    if (sendMovingMessage) {
+"""),
+    # helper
+    ("""void Camera2Client::notifyAutoExposure(uint8_t newState, int triggerId) {
+""", """// local (212) v6: flash mode back after an autoFocus() run lit by the torch
+void Camera2Client::torchForAfEndL(Parameters &params) {
+    if (mTorchForAfMode < 0) return;
+    params.flashMode = (Parameters::flashMode_t)mTorchForAfMode;
+    mTorchForAfMode = -1;
+    if (params.state >= Parameters::PREVIEW) updateRequests(params);
+}
+
+void Camera2Client::notifyAutoExposure(uint8_t newState, int triggerId) {
+"""),
+    # takePicture(): torch still on from autoFocus() -> keep it for the still
+    ("""            SharedParameters::Lock l(mParameters);
+            int mode = l.mParameters.flashMode;
+            if (l.mParameters.state == Parameters::PREVIEW &&
+""", """            SharedParameters::Lock l(mParameters);
+            // local (212) v6: torch still on from autoFocus(): keep it for the still
+            if (mTorchForAfMode >= 0 && l.mParameters.state == Parameters::PREVIEW) {
+                mTorchAsFlashMode = mTorchForAfMode;
+                mTorchForAfMode = -1;
+            }
+            int mode = l.mParameters.flashMode;
+            if (l.mParameters.state == Parameters::PREVIEW &&
+"""),
+    # setParameters(): its own flash mode wins
+    ("""    mTorchAsFlashMode = -1; // local (212) v5
+""", """    mTorchAsFlashMode = -1; // local (212) v5
+    mTorchForAfMode = -1; // local (212) v6
+"""),
+]
+if "local (212) v6" in c:
+    print("(212): already %s v6" % C)
+else:
+    for o, n in edits6:
+        if c.count(o) != 1:
+            print("!!! PATCH FAILED: (212) %s v6: %s" % (C, o.strip().splitlines()[0]))
+            ok = False
+            break
+        c = c.replace(o, n)
+    else:
+        open(C, "w").write(c)
+        print("(212): Camera2Client.cpp: torch for autoFocus (v6)")
+
 if not ok:
     sys.exit(1)
