@@ -658,4 +658,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix222.py || echo "!!! PATCH FAILED: (222)"; fi
 # local (223): stock Motorola camera sounds (shutter, focus, video start/stop) from the stock image, not in this repo (overlay/fix223.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix223.py || echo "!!! PATCH FAILED: (223)"; fi
+# local (224): Moto Camera video pause/resume: its recording tone at the Android 8 path, camera service recording sounds left to it (overlay/fix224.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix224.py || echo "!!! PATCH FAILED: (224)"; fi
 echo "local patches applied"
