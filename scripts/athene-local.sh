@@ -646,4 +646,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix215.py || echo "!!! PATCH FAILED: (215)"; fi
 # local (216): sliders buzzed at every step (drag texture at full strength, vibrator without amplitude control) (overlay/fix216.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix216.py || echo "!!! PATCH FAILED: (216)"; fi
+# local (217): torch slider level ignored while the torch is on: qpnp-flash re-arms the strobe around a current change (overlay/fix217.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix217.py || echo "!!! PATCH FAILED: (217)"; fi
 echo "local patches applied"
