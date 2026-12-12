@@ -662,4 +662,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix224.py || echo "!!! PATCH FAILED: (224)"; fi
 # local (225): Camera1 video sizes: no 4:3 sizes above 480p, so 1080p and 720p are 16:9 (overlay/fix225.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix225.py || echo "!!! PATCH FAILED: (225)"; fi
+# local (227): Camera1 white balance presets: the default face-priority scene no longer counts as a chosen scene (overlay/fix227.py)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix227.py || echo "!!! PATCH FAILED: (227)"; fi
 echo "local patches applied"
