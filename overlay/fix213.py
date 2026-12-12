@@ -22,7 +22,7 @@ SMALI_DIR = "prebuilts/extract-tools/common/smali"
 MK = "vendor/motorola/athene/Android.mk"
 VENDOR_MK = "vendor/motorola/athene/athene-vendor.mk"
 PERM_XML = "vendor/motorola/athene/proprietary/etc/permissions/privapp-permissions-motcamera.xml"
-VERSION = "213-v1"  # bump when the patch changes, forces a rebuild of the APK
+VERSION = "213-v1 229-v1"  # bump when the patch changes, forces a rebuild of the APK
 
 def fail(msg):
     print("!!! PATCH FAILED: (213) " + msg)
@@ -52,6 +52,17 @@ else:
         if s.count(old) != 1 or s.count(":cond_122\n") < 1:
             fail("Storage.smali does not match")
         open(p, "w").write(s.replace(old, new))
+        # local (229): panorama frames. The app sizes them from a memory budget for its 100 stored
+        # frames (width x height x 3 bytes): 15% of 2 GB for phones under 2 GB (athene reports
+        # 1.89 GB), which allows only 640x480 (92 MB), so panoramas came out about 2150 px wide.
+        # 19% allows 1280x960 (369 MB reserved, used only as frames are stored; 3 GB phones get
+        # 1440x1080 with 17% of 3 GB). The camera has no 4:3 preview size in between.
+        p = os.path.join(sm, "com/motorola/camera/fsm/actions/PanoramaActions$MemoryLimit.smali")
+        s = open(p).read()
+        old = "    const v5, 0x3e19999a    # 0.15f\n"
+        if s.count(old) != 1:
+            fail("(229) PanoramaActions$MemoryLimit.smali does not match")
+        open(p, "w").write(s.replace(old, "    const v5, 0x3e428f5c    # 0.19f\n"))
         newdex = os.path.join(work, "classes-new.dex")
         subprocess.check_call([JAVA, "-jar", SMALI_DIR + "/smali.jar", "a", "--api", "28",
                                "-o", newdex, sm])
@@ -70,7 +81,7 @@ else:
         out.write(newdex, "classes.dex", compress_type=zipfile.ZIP_DEFLATED)
         out.close()
         open(stamp, "w").write(h)
-        print("(213): MotCamera.apk built (storage null check, no armeabi)")
+        print("(213): MotCamera.apk built (storage null check, no armeabi, 229 panorama 1280x960)")
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
