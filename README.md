@@ -56,7 +56,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **Wi-Fi**: scan, connect, IP, DNS, internet, reconnect after boot (128, 129, 132, 135); no longer sometimes missing after boot together with Bluetooth and the cameras (187) |  |
 | **Wi-Fi hotspot**: clients connect and get internet (147, 163) |  |
 | **SELinux enforcing** (184): own device policy with labels and domains (157, 181, 182, 183, 185, 186, 189, 191, 193, 194, 206, 210); fallback: flash a permissive boot image made with `tools/pc/boot-permissive.sh` |  |
-| **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer (130, 133, 134, 136, 137) |  |
+| **Bluetooth**: on/off, discovery, pairing, all classic profiles (A2DP, HFP, AVRCP, OPP, PAN, PBAP, MAP, HID), file transfer, phone calls through a headset with its mic (wideband speech) (130, 133, 134, 136, 137) |  |
 | **Bluetooth audio**: headphones and speakers, aptX, equalizer, headphone buttons (148) |  |
 | **Audio**: speaker, earpiece, all 3 mics, ringtone, alarm, notification sounds, volume |  |
 | **Headphone jack**: playback, headset mic and play/pause button |  |
@@ -74,7 +74,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **Widevine DRM**: L3, standard definition streaming (138); ClearKey |  |
 | **USB**: MTP and PTP file transfer, adb, `adb install` (179, 211), switching modes without losing adb (164), USB tethering (mobile data to a PC) |  |
 
-Not tested on 24 yet: Bluetooth calls.
+Everything in the list above has been tested on 24.
 The XT1622 has no fingerprint sensor (162), NFC, compass (154) or TV tuner; the Digital TV app for the Brazilian models (208) and two Motorola Settings plug-ins that cannot run without the Motorola Settings app (209) are no longer installed.
 
 ### Extra features
