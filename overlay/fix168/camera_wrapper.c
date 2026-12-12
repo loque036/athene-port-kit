@@ -65,7 +65,13 @@ static int open_count;
  * stuck buffers as errors.
  */
 #define MAX_PENDING 64
-#define STALL_MS 1000
+/*
+ * local (226): 400 ms instead of 1 s. Starting a recording is such a session switch, so every
+ * Moto Camera recording waited the full timeout before it started. A working HAL completes a
+ * frame at least every 111 ms (slowest preview: 9 fps), and still captures are excluded below,
+ * so 400 ms without a new request and without progress still means stuck.
+ */
+#define STALL_MS 400
 
 struct pending {
     uint32_t frame;
@@ -479,7 +485,7 @@ static int dev_process_capture_request(const camera3_device_t* dev, camera3_capt
 static void* watchdog_loop(void* arg) {
     (void)arg;
     for (;;) {
-        usleep(100 * 1000);
+        usleep(50 * 1000); /* local (226): was 100 ms */
         pthread_mutex_lock(&lock);
         int64_t t = now_ms();
         for (int s = 0; s < MAX_OPEN; s++) {
