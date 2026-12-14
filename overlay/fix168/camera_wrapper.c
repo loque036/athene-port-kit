@@ -108,6 +108,12 @@ static struct {
     int64_t tf_start;
     int tf_still_set;
     uint32_t tf_still_frame;
+    /* local (231): autofocus under the torch, see tf_request() */
+    int tf_af;                /* 0 none, 1 app's AF trigger held back, 2 our AF scan sent */
+    int tf_af_ready;          /* enough torch-lit frames seen to start the scan */
+    uint8_t tf_orig_af;       /* the app's AF mode */
+    uint32_t tf_first_frame;  /* first request sent with the torch */
+    uint32_t tf_af_frame;     /* request carrying our AF trigger */
 } opened[MAX_OPEN];
 
 static pthread_cond_t flush_done = PTHREAD_COND_INITIALIZER;
@@ -414,9 +420,18 @@ static int is_still_format(int f) {
  * precapture cancel, when the app leaves the flash AE modes, or after TF_TIMEOUT_MS. Results
  * keep reporting the app's AE mode. Camera1 apps (Camera2Client, 212) already switch to the
  * torch before a flash still, so they never start this.
+ *
+ * local (231): apps send the AF trigger in the same request as the precapture trigger, so the
+ * HAL locked focus on the dark scene at once (AF locked in the first result) and every torch-lit
+ * photo was out of focus. While the torch is on, the app's AF trigger is held back and results
+ * report AF ACTIVE_SCAN; once TF_AF_FRAMES results have come back with the torch on, the wrapper
+ * sends AF mode AUTO + AF trigger START itself (a full scan under the torch light) and passes the
+ * HAL's AF state through from that request on. AF mode AUTO stays until the torch is off, so the
+ * lens stays where it focused for the still; results keep reporting the app's AF mode.
  */
 #define TF_SETTLE_MS 700
 #define TF_TIMEOUT_MS 5000
+#define TF_AF_FRAMES 2
 
 static int md_u8(const camera_metadata_t* m, uint32_t tag, uint8_t* v) {
     camera_metadata_ro_entry_t e;
@@ -468,6 +483,9 @@ static camera_metadata_t* tf_request(int s, const camera3_capture_request_t* r) 
         opened[s].tf_orig_ae = ae;
         opened[s].tf_start = t;
         opened[s].tf_still_set = 0;
+        opened[s].tf_af = 0;
+        opened[s].tf_af_ready = 0;
+        opened[s].tf_first_frame = r->frame_number;
         ALOGI("flash: torch for the precapture of frame %u (AE mode %u)", r->frame_number, ae);
     } else if (opened[s].tf_active &&
                (trig == ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER_CANCEL || !flash_ae ||
@@ -492,6 +510,36 @@ static camera_metadata_t* tf_request(int s, const camera3_capture_request_t* r) 
             free_camera_metadata(c);
             return NULL;
         }
+        /* local (231): focus under the torch light, not on the dark scene */
+        uint8_t afm = 0, aft = ANDROID_CONTROL_AF_TRIGGER_IDLE;
+        int have_afm = md_u8(app, ANDROID_CONTROL_AF_MODE, &afm);
+        md_u8(r->settings, ANDROID_CONTROL_AF_TRIGGER, &aft);
+        if (opened[s].tf_af == 0 && aft == ANDROID_CONTROL_AF_TRIGGER_START && have_afm &&
+            (afm == ANDROID_CONTROL_AF_MODE_AUTO || afm == ANDROID_CONTROL_AF_MODE_MACRO ||
+             afm == ANDROID_CONTROL_AF_MODE_CONTINUOUS_PICTURE ||
+             afm == ANDROID_CONTROL_AF_MODE_CONTINUOUS_VIDEO)) {
+            opened[s].tf_af = 1;
+            opened[s].tf_orig_af = afm;
+            ALOGI("flash: AF trigger of frame %u held until the torch lights the scene",
+                  r->frame_number);
+        }
+        if (opened[s].tf_af == 1 && opened[s].tf_af_ready) {
+            opened[s].tf_af = 2;
+            opened[s].tf_af_frame = r->frame_number;
+            if (md_set_u8(c, ANDROID_CONTROL_AF_MODE, ANDROID_CONTROL_AF_MODE_AUTO) ||
+                md_set_u8(c, ANDROID_CONTROL_AF_TRIGGER, ANDROID_CONTROL_AF_TRIGGER_START)) {
+                free_camera_metadata(c);
+                return NULL;
+            }
+            ALOGI("flash: AF scan under the torch at frame %u", r->frame_number);
+        } else if (opened[s].tf_af) {
+            if ((opened[s].tf_af == 2 &&
+                 md_set_u8(c, ANDROID_CONTROL_AF_MODE, ANDROID_CONTROL_AF_MODE_AUTO)) ||
+                md_set_u8(c, ANDROID_CONTROL_AF_TRIGGER, ANDROID_CONTROL_AF_TRIGGER_IDLE)) {
+                free_camera_metadata(c);
+                return NULL;
+            }
+        }
         opened[s].hal_has_ours = 1;
         return c;
     }
@@ -515,11 +563,23 @@ static camera_metadata_t* tf_result(int s, const camera3_capture_result_t* r) {
     int settle = have_st && now_ms() - opened[s].tf_start < TF_SETTLE_MS;
     uint8_t ae;
     int fix_ae = md_u8(r->result, ANDROID_CONTROL_AE_MODE, &ae) && ae != opened[s].tf_orig_ae;
-    if (!settle && !fix_ae) return NULL;
+    /* local (231) */
+    uint8_t afs, afm;
+    int have_afs = md_u8(r->result, ANDROID_CONTROL_AF_STATE, &afs);
+    if (opened[s].tf_af == 1 && have_afs &&
+        r->frame_number >= opened[s].tf_first_frame + TF_AF_FRAMES)
+        opened[s].tf_af_ready = 1;
+    int scan = have_afs && (opened[s].tf_af == 1 ||
+               (opened[s].tf_af == 2 && r->frame_number < opened[s].tf_af_frame));
+    int fix_af = opened[s].tf_af && md_u8(r->result, ANDROID_CONTROL_AF_MODE, &afm) &&
+                 afm != opened[s].tf_orig_af;
+    if (!settle && !fix_ae && !scan && !fix_af) return NULL;
     camera_metadata_t* c = md_copy(r->result);
     if (!c) return NULL;
     if (settle) md_set_u8(c, ANDROID_CONTROL_AE_STATE, ANDROID_CONTROL_AE_STATE_PRECAPTURE);
     if (fix_ae) md_set_u8(c, ANDROID_CONTROL_AE_MODE, opened[s].tf_orig_ae);
+    if (scan) md_set_u8(c, ANDROID_CONTROL_AF_STATE, ANDROID_CONTROL_AF_STATE_ACTIVE_SCAN);
+    if (fix_af) md_set_u8(c, ANDROID_CONTROL_AF_MODE, opened[s].tf_orig_af);
     return c;
 }
 
@@ -702,6 +762,7 @@ static int device_close(hw_device_t* dev) {
         if (opened[slot].last_settings) free_camera_metadata(opened[slot].last_settings);
         opened[slot].last_settings = NULL; /* local (230) */
         opened[slot].tf_active = 0;
+        opened[slot].tf_af = 0; /* local (231) */
     }
     if (orig && --open_count == 0) torch_status(TORCH_MODE_STATUS_AVAILABLE_OFF);
     pthread_mutex_unlock(&lock);
@@ -740,6 +801,7 @@ static int device_open(const hw_module_t* module, const char* name, hw_device_t*
         opened[slot].hal_has_ours = 0;
         opened[slot].last_ae_state = ANDROID_CONTROL_AE_STATE_INACTIVE;
         opened[slot].tf_active = 0;
+        opened[slot].tf_af = 0; /* local (231) */
         (*device)->close = device_close;
         camera3_device_t* d3 = (camera3_device_t*)*device;
         if ((*device)->version >= CAMERA_DEVICE_API_VERSION_3_0 && d3->ops && d3->ops->flush) {
