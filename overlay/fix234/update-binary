@@ -1,0 +1,91 @@
+#!/sbin/sh
+# athene GApps fix (234): Play Services without EROFS.
+#
+# Android 17 GApps ship Play Services (GmsCore) inside an APEX whose payload is EROFS.
+# The Moto G4 kernel (3.10) has no EROFS, so apexd cannot mount it ("No such device") and
+# Play Services never appears. This zip unpacks that APEX in the recovery and installs the
+# Google-signed GmsCore APK as a normal priv-app on the product partition (the oem partition
+# on athene), with its permission allowlist and sysconfig. Flash it right after the GApps zip.
+
+OUTFD=$2
+ZIP=$3
+
+ui_print() { echo "ui_print $1" >&"$OUTFD"; echo "ui_print" >&"$OUTFD"; }
+
+P=/tmp/gmsfix_product
+T=
+
+cleanup() {
+  [ -n "$T" ] && rm -rf "$T"
+  umount "$P" 2>/dev/null
+}
+
+abort() { ui_print " ERROR: $1"; cleanup; exit 1; }
+
+ui_print " =============================================="
+ui_print "   athene GApps fix: Play Services without EROFS"
+ui_print " =============================================="
+
+BLK=/dev/block/bootdevice/by-name/oem
+[ -b "$BLK" ] || abort "no oem partition ($BLK)"
+umount /product 2>/dev/null
+mkdir -p "$P"
+mount -t ext4 -o rw "$BLK" "$P" || abort "cannot mount the product (oem) partition"
+
+APEX=$(ls "$P"/apex/com.google.android.gmssystem*.apex 2>/dev/null | head -n 1)
+if [ -z "$APEX" ]; then
+  if [ -f "$P/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk" ]; then
+    ui_print " Play Services is already installed as an app."
+  else
+    ui_print " No Play Services APEX found: flash the GApps zip first."
+  fi
+  cleanup
+  exit 0
+fi
+ui_print " Found $(basename "$APEX")"
+
+# Work on /data when it is mounted (the payload and the APK are about 360 MB), else in RAM.
+if grep -q " /data " /proc/mounts; then T=/data/gmsfix.$$; else T=/tmp/gmsfix.$$; fi
+mkdir -p "$T" || abort "cannot create $T"
+
+ui_print " >> Unpacking the APEX..."
+unzip -o -q "$ZIP" fsck.erofs -d "$T" || abort "fsck.erofs missing from this zip"
+chmod 755 "$T/fsck.erofs"
+unzip -p "$APEX" apex_payload.img > "$T/payload.img" || abort "cannot read apex_payload.img"
+"$T/fsck.erofs" --extract="$T/x" "$T/payload.img" > /dev/null 2>&1 || abort "fsck.erofs could not unpack the payload"
+rm -f "$T/payload.img"
+
+APK=$(ls "$T"/x/priv-app/*/*.apk 2>/dev/null | head -n 1)
+[ -f "$APK" ] || abort "no APK inside the APEX"
+PERM=$(ls "$T"/x/etc/permissions/*.xml 2>/dev/null | head -n 1)
+SYSC=$(ls "$T"/x/etc/sysconfig/*.xml 2>/dev/null | head -n 1)
+
+# Space: the APEX is removed, the APK goes in its place.
+NEED=$(( $(stat -c %s "$APK") / 1024 + 2048 ))
+set -- $(df -k "$P" | tail -n 1)
+FREE=$4
+HAVE=$(( FREE + $(stat -c %s "$APEX") / 1024 ))
+[ "$HAVE" -gt "$NEED" ] || abort "not enough space on product: need ${NEED}K, have ${HAVE}K"
+
+ui_print " >> Installing Play Services as an app..."
+rm -f "$APEX"
+D="$P/priv-app/PrebuiltGmsCore"
+mkdir -p "$D"
+cp "$APK" "$D/PrebuiltGmsCore.apk" || abort "copy failed (product full?)"
+[ -n "$PERM" ] && cp "$PERM" "$P/etc/permissions/privapp-permissions-gmscore-athene.xml"
+[ -n "$SYSC" ] && mkdir -p "$P/etc/sysconfig" && cp "$SYSC" "$P/etc/sysconfig/preinstalled-packages-gmscore-athene.xml"
+chmod 755 "$D"
+chmod 644 "$D/PrebuiltGmsCore.apk" "$P"/etc/permissions/privapp-permissions-gmscore-athene.xml "$P"/etc/sysconfig/preinstalled-packages-gmscore-athene.xml 2>/dev/null
+chown -R 0:0 "$D" "$P"/etc/permissions/privapp-permissions-gmscore-athene.xml "$P"/etc/sysconfig/preinstalled-packages-gmscore-athene.xml 2>/dev/null
+chcon -R u:object_r:system_file:s0 "$D" "$P"/etc/permissions/privapp-permissions-gmscore-athene.xml "$P"/etc/sysconfig/preinstalled-packages-gmscore-athene.xml 2>/dev/null
+sync
+
+ui_print "   PrebuiltGmsCore.apk $(( $(stat -c %s "$D/PrebuiltGmsCore.apk") / 1048576 )) MB"
+set -- $(df -h "$P" | tail -n 1)
+ui_print "   Free on product: $4"
+cleanup
+ui_print ""
+ui_print "   Done. The first boot takes longer while"
+ui_print "   Play Services is optimized."
+ui_print " =============================================="
+exit 0

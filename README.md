@@ -115,7 +115,9 @@ that needed it and stays active for later versions unless its version gate says 
    `oem` partition; the zip does all three). Never flash the 23.x/24 recovery image (no device
    tree, does not boot); use a LOS 21 recovery or TWRP for maintenance.
    The zip shows the ROM version, build info and each step in the recovery while it installs (232).
-   GApps: MindTheGapps 17.0.0 arm64, flashed right after the ROM zip, with TWRP build 4 or newer (233).
+   GApps: MindTheGapps 17.0.0 arm64, flashed right after the ROM zip, with TWRP build 4 or newer (233),
+   then `athene-gapps-fix-<date>.zip` right after it (234: Play Services ships as an EROFS APEX,
+   which the 3.10 kernel cannot mount; the add-on installs it as a normal app).
 
 ## Credits
 

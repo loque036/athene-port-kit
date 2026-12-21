@@ -22,6 +22,8 @@ Z=$(ls $P/lineage-24.0-*-UNOFFICIAL-athene.zip | sort | tail -1)
 D=/out-zips/athene/$(basename "$Z" | cut -d- -f3)-24.0-$(date +%H%M)
 mkdir -p "$D"; cp -v "$Z" $P/boot.img $P/recovery.img $P/system.img $P/dt.img "$D"/
 [ -f $P/product.img ] && cp -v $P/product.img "$D"/   # local (159): /product on oem
+# local (234): GApps add-on that installs Play Services from its EROFS APEX as a normal app
+bash /jobs/overlay/fix234/make-gapps-fix.sh /src "$D" || echo "!!! (234) athene-gapps-fix zip not built"
 (cd "$D" && sha256sum *.zip *.img > SHA256SUMS && cat SHA256SUMS)
 ls -l $P/recovery.img
 ccache -s | head -5
