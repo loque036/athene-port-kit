@@ -2,8 +2,8 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_44)-brightgreen)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--12--08-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_64)-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--12--21-brightgreen)
 ![SELinux](https://img.shields.io/badge/SELinux-enforcing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
@@ -38,7 +38,8 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 | 21.0 | 14 | yes | compressed APEX disabled (fix 67) |
 | 22.2 | 15 | yes | fsck.f2fs disabled on /data (fix 86) |
 | 23.2 | 16 | yes | |
-| 24.0 | 17 | yes | bug-fix phase, see below |
+| 24.0 | 17 | yes | finished on run 64 (clean install with GApps tested), see below |
+| CM 11 | 4.4 | not yet | KitKat port started: `scripts/athene-cm11-sync.sh`, `tools/server/Dockerfile.athene-cm11` (Ubuntu 14.04, Java 7) |
 
 ### What works on LineageOS 24
 
