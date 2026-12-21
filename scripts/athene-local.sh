@@ -666,4 +666,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix227.py || echo "!!! PATCH FAILED: (227)"; fi
 # local (228): Moto Camera panorama ends with the Motorola start tone instead of VideoStop.ogg (MediaActionSound, overlay/fix228.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix228.py || echo "!!! PATCH FAILED: (228)"; fi
+# local (232): the zip shows the ROM version, build info and each install step in the recovery console (overlay/fix232/releasetools.py)
+if [[ ${PV%%.*} -ge 24 ]]; then cp /jobs/overlay/fix232/releasetools.py device/motorola/athene/releasetools/releasetools.py || echo "!!! PATCH FAILED: (232)"; fi
 echo "local patches applied"

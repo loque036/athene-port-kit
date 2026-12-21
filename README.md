@@ -114,6 +114,7 @@ that needed it and stays active for later versions unless its version gate says 
 3. Flash **boot and system** (and on LineageOS 24 from run 19 also **product**, which goes to the
    `oem` partition; the zip does all three). Never flash the 23.x/24 recovery image (no device
    tree, does not boot); use a LOS 21 recovery or TWRP for maintenance.
+   The zip shows the ROM version, build info and each step in the recovery while it installs (232).
 
 ## Credits
 
