@@ -28,11 +28,14 @@ for c in releasekey platform shared media networkstack sdk_sandbox bluetooth nfc
 done
 
 if [ -n "$TF" ]; then
+  # the same list the sign script uses: every APEX in META/apexkeys.txt (also APEXes nested deeper,
+  # e.g. SYSTEM/system_ext/apex or VENDOR/apex, which a */apex/*.apex file match misses)
   if [ -d "$TF" ]; then
-    APEXES=$(cd "$TF" && ls */apex/*.apex 2>/dev/null | xargs -n1 basename | sed 's/\.apex$//' | sort -u)
+    AK=$(cat "$TF/META/apexkeys.txt")
   else
-    APEXES=$(unzip -Z1 "$TF" | grep -E '^[A-Z_]+/apex/[^/]+\.apex$' | xargs -n1 basename | sed 's/\.apex$//' | sort -u)
+    AK=$(unzip -p "$TF" META/apexkeys.txt)
   fi
+  APEXES=$(sed -n 's/^name="\([^"]*\)\.apex".*/\1/p' <<<"$AK" | sort -u)
   for a in $APEXES; do
     [ "$a" = com.android.apex.cts.shim ] && continue   # presigned test shim, left as is
     newkey "$a" 4096
