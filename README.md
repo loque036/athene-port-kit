@@ -1,0 +1,63 @@
+# athene port kit: CyanogenMod
+
+<!-- badges: static shields.io images, updated after every build -->
+![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
+![Status](https://img.shields.io/badge/status-not_booting_yet-lightgrey)
+![License](https://img.shields.io/badge/license-Apache_2.0-blue)
+
+How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
+to a phone that shipped with Android 6.0.1 in 2016: first **CyanogenMod 11 (Android 4.4 KitKat)**,
+later **CyanogenMod 12.1 (Android 5.1)**.
+
+The LineageOS builds (17.1 to 24, Android 10 to 17) are on the
+[`lineageos`](https://github.com/loque036/athene-port-kit/tree/lineageos) branch; that line is
+finished. This branch shares no code with it: different build system, a 32-bit build, older HALs.
+
+> **Made by an AI.** The build scripts, fixes and docs in this repository are written by **Claude**
+> (Anthropic's AI model, working through Claude Code), the debugging and root-cause analysis too.
+> [@loque036](https://github.com/loque036) owns the project and the phone, decides what to work on
+> and tests every build on the real device.
+
+## Status
+
+| Version | Android | Boots | Notes |
+|---|---|---|---|
+| CM 11 | 4.4 | not yet | tree synced, build environment ready |
+| CM 12.1 | 5.1 | not started | after CM 11 |
+
+## Why it is hard
+
+- **No blobs for these versions.** Motorola never shipped KitKat or Lollipop for athene: its
+  proprietary files start at Marshmallow and expect a newer Android. Other Snapdragon 615/617
+  phones shipped 4.4 and 5.x, so drivers of that era exist for this GPU family.
+- **32-bit only on KitKat.** Android 4.4 has no 64-bit support. Motorola's own firmware for the G4
+  was 32-bit too, so the kernel can be built the same way.
+- **Old platform code.** CM 11's Qualcomm display HAL knows the msm8974/8226 generation, not the
+  msm8952; audio and media need the same kind of bring-up.
+
+## Layout
+
+```
+scripts/     athene-cm11-sync.sh (source sync)
+tools/       server/Dockerfile.athene-cm11 (Ubuntu 14.04, Java 7, make 3.81, Python 2.7)
+docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
+```
+
+## Building (so far)
+
+```
+docker build -t rom-build:athene-cm11 -f tools/server/Dockerfile.athene-cm11 tools/server
+```
+
+The tree is synced with `scripts/athene-cm11-sync.sh` in a container with a current `repo`
+(LineageOS keeps the old `cm-11.0` branches); building needs the Ubuntu 14.04 image above, because
+KitKat does not build on current hosts.
+
+## Credits
+
+CyanogenMod and LineageOS (archived cm-11.0 sources), AOSP, Moto-G4-Plus-CAF (athene device tree,
+vendor and kernel).
+
+## License
+
+Apache License 2.0: see [LICENSE](LICENSE).
