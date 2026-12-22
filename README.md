@@ -120,7 +120,7 @@ recovery image of 23.x/24 (no device tree, does not boot).
 **[docs/BUILDING.md](docs/BUILDING.md)**: build host, Docker image, source sync with the local
 manifest, the kernel (prebuilt, source in the release), release keys, test and release builds.
 In short: `athene-local.sh` applies the fixes, `athene-24.0-rebuild.sh` makes a test build
-(userdebug, test keys) and `athene-24.0-release.sh` the signed release build (235, 236).
+(userdebug, test keys) and `athene-24.0-release.sh` the signed release build (235-237).
 
 ## Credits
 

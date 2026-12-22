@@ -25,6 +25,23 @@ while read -r line; do
   ARGS+=(--extra_apks "$n=$K/releasekey")
 done < $W/META/apkcerts.txt
 
+# local (237): athene has no AVB (3.10 kernel, BOARD_AVB_ENABLE unset), so misc_info.txt has no
+# avb_avbtool line, but sign_target_files_apks reads misc_info['avb_avbtool'] for every APEX payload
+# (KeyError on run 66). Sign a copy whose misc_info.txt names avbtool; AVB stays off.
+if ! unzip -p "$TF" META/misc_info.txt | grep -q '^avb_avbtool='; then
+  python3 - "$TF" $W/target_files.zip <<'PY'
+import sys, zipfile
+src, dst = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(src) as zi, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, allowZip64=True) as zo:
+    for info in zi.infolist():
+        data = zi.read(info)
+        if info.filename == "META/misc_info.txt":
+            data = data.rstrip(b"\n") + b"\navb_avbtool=avbtool\n"
+        zo.writestr(info, data)
+PY
+  TF=$W/target_files.zip
+fi
+
 S=$W/signed-target_files.zip
 PATH=$PWD/$B:$PATH $B/sign_target_files_apks "${ARGS[@]}" "$TF" $S
 DATE=$(date -u +%Y%m%d)
