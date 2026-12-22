@@ -54,24 +54,27 @@ idempotent and gated by version, so it can run before every build.
 
 LineageOS 24 builds kernels with clang only, and the 3.10 kernel needs GCC 4.9, so the kernel is
 built separately and used as a prebuilt (fix 113): `overlay/kernel-prebuilt/Image.gz` and
-`overlay/kernel-prebuilt/dt.img`. The release's exact kernel source, with its config, is attached
-to the release as `kernel-athene-3.10.108-source.tar.xz` (Moto-G4-Plus-CAF's athene kernel,
-the backports listed in `kernel/BACKPORTS.txt`, and `kernel/local-patches/`). To build it:
+`overlay/kernel-prebuilt/dt.img`. Its source, with every commit, is
+[loque036/android_kernel_motorola_athene](https://github.com/loque036/android_kernel_motorola_athene),
+branch `lineage-24.0` (tag `los-24.0-release`): Moto-G4-Plus-CAF's athene kernel, the backports
+listed in `kernel/BACKPORTS.txt` and the commits in `kernel/local-patches/`. To build it:
 
 ```
-tar -xJf kernel-athene-3.10.108-source.tar.xz && cd kernel-athene-3.10.108
+git clone -b los-24.0-release https://github.com/loque036/android_kernel_motorola_athene.git
+cd android_kernel_motorola_athene
 export ARCH=arm64 CROSS_COMPILE=<aarch64-linux-android-4.9>/bin/aarch64-linux-android-
-mkdir -p ../kout && cp athene_release.config ../kout/.config
+mkdir -p ../kout && cp athene/los24-release.config ../kout/.config
 make O=../kout oldconfig && make O=../kout -j8
 ```
 
-`athene_release.config` is the exact `.config` of the shipped kernel (also readable from the
-kernel itself, which has `CONFIG_IKCONFIG`). It came from `athene_defconfig` plus the fragment
+`athene/los24-release.config` is the exact `.config` of the shipped kernel (also readable from
+the kernel itself, which has `CONFIG_IKCONFIG`). It came from `athene_defconfig` plus the fragment
 `athene_local.config` (eBPF, cgroup, kernfs, cpuset, memcg and the other options the Android 17
-userspace needs), both included. The GCC 4.9 toolchain is AOSP's `prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9`
+userspace needs). The GCC 4.9 toolchain is AOSP's `prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9`
 (removed from current trees; take it from an Android 10/11 tree). Copy `arch/arm64/boot/Image.gz`
 to `overlay/kernel-prebuilt/`; `dt.img` is made with `dtbToolCM` from the board's `.dtb` files
-(or take both from the release's `boot.img` with any boot image unpacker).
+(or take both from the release's `boot.img` with any boot image unpacker). The shipped `Image.gz` names
+a neutral build user in its version string (`athene@…`); a kernel you build names yours.
 
 ## 4. Release keys
 
