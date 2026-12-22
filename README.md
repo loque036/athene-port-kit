@@ -100,25 +100,26 @@ overlay/     fixNNN.py patch scripts and the files they install
 patches/     per-version patches for AOSP / LineageOS projects
 kernel/      our own kernel commits (local-patches/) and the list of backports used
 tools/       phone-side debugging (pc/) and build-server helpers (server/)
-docs/        FIXES.md (index), CHANGELOG.md (every working build), LESSONS.md (things that cost hours)
+docs/        INSTALL.md, BUILDING.md, FIXES.md (index), CHANGELOG.md (every working build),
+             LESSONS.md (things that cost hours)
 ```
 
 Fix numbers are global and in the order they were found. A fix is tagged with the first version
 that needed it and stays active for later versions unless its version gate says otherwise.
 
-## Building (outline)
+## Installing
 
-1. Build host with Docker (see `tools/server/Dockerfile.athene`), ~100 GB swap for the A17
-   Soong analysis, a few hundred GB of disk.
-2. `scripts/athene-<ver>.sh` syncs the LineageOS tree with the Moto-G4-Plus-CAF device repos and
-   builds; `athene-local.sh` applies the fixes; `athene-<ver>-rebuild.sh` rebuilds.
-3. Flash **boot and system** (and on LineageOS 24 from run 19 also **product**, which goes to the
-   `oem` partition; the zip does all three). Never flash the 23.x/24 recovery image (no device
-   tree, does not boot); use a LOS 21 recovery or TWRP for maintenance.
-   The zip shows the ROM version, build info and each step in the recovery while it installs (232).
-   GApps: MindTheGapps 17.0.0 arm64, flashed right after the ROM zip, with TWRP build 4 or newer (233),
-   then `athene-gapps-fix-<date>.zip` right after it (234: Play Services ships as an EROFS APEX,
-   which the 3.10 kernel cannot mount; the add-on installs it as a normal app).
+**[docs/INSTALL.md](docs/INSTALL.md)**: unlock, flash TWRP, wipe, install the ROM zip, optional
+Google apps (MindTheGapps 17.0.0 arm64 followed by the `athene-gapps-fix` add-on, 233/234),
+troubleshooting. Use the TWRP for athene from the release (build 5); never flash the LineageOS
+recovery image of 23.x/24 (no device tree, does not boot).
+
+## Building
+
+**[docs/BUILDING.md](docs/BUILDING.md)**: build host, Docker image, source sync with the local
+manifest, the kernel (prebuilt, source in the release), release keys, test and release builds.
+In short: `athene-local.sh` applies the fixes, `athene-24.0-rebuild.sh` makes a test build
+(userdebug, test keys) and `athene-24.0-release.sh` the signed release build (235).
 
 ## Credits
 
