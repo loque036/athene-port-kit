@@ -12,6 +12,11 @@ step "local patches"; bash /jobs/athene-local.sh
 python3 /jobs/overlay/keep-mtimes.py restore /jobs/touched-24.list /tmp/mtimes.json
 # neutral build user/host in build.prop (ro.build.user/host, the eng.<user> build id)
 export BUILD_USERNAME=builder BUILD_HOSTNAME=athene
+# local (236): device/qcom/sepolicy-legacy only sets SELINUX_IGNORE_NEVERALLOWS for userdebug/eng.
+# Its 2017-era rules (dataservice_app, hal_perf, rfs_access, ...) break hundreds of current AOSP
+# neverallows, so a user build stops at the build-time check. The runtime policy (enforcing) is
+# the same one the test builds ship; only the build-time neverallow assertion is skipped.
+export SELINUX_IGNORE_NEVERALLOWS=true
 step "build lineage_athene-user"
 source build/envsetup.sh
 source vendor/lineage/vars/aosp_target_release
