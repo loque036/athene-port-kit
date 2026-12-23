@@ -1,0 +1,12 @@
+# local (238): rules the phone needs that sepolicy-legacy only has inside userdebug_or_eng(),
+# so the release (user) build lost them. Debug-only access (diag, debugfs, su, sysrq) stays out.
+
+# The camera daemon reads and sets camera.* / persist.camera.* (749 denials on the first boot of run 66)
+set_prop(mm-qcamerad, camera_prop)
+
+# Display HAL buffers and fences used by other processes; camcorder path
+allow domain hal_graphics_composer:fd use;
+binder_call(cameraserver, hal_graphics_composer)
+
+# Kernel IPC router sockets (kworker, QMI clients in the kernel)
+allow kernel self:socket create_socket_perms_no_ioctl;

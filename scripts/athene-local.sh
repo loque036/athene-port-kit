@@ -670,4 +670,6 @@ if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/
 if [[ ${PV%%.*} -ge 24 ]]; then cp /jobs/overlay/fix232/releasetools.py device/motorola/athene/releasetools/releasetools.py || echo "!!! PATCH FAILED: (232)"; fi
 # local (233): WebView on system instead of product, so the product partition has room for GApps (overlay/fix233.py)
 if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix233.py || echo "!!! PATCH FAILED: (233)"; fi
+# local (238): needed SELinux rules that sepolicy-legacy only gives debug builds (overlay/fix238.py, overlay/fix238/)
+if [[ ${PV%%.*} -ge 24 ]]; then PYTHONDONTWRITEBYTECODE=1 python3 /jobs/overlay/fix238.py || echo "!!! PATCH FAILED: (238)"; fi
 echo "local patches applied"
