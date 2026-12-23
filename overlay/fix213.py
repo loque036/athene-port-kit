@@ -7,8 +7,9 @@
 #  - Storage.getExternalAltStorageDirectory() lists /storage to find an SD card; apps may not list
 #    /storage any more (null), and the app crashed on start with a NullPointerException.
 #    A null check now skips the SD card search (smali: if-eqz after File.listFiles()).
-#  - lib/armeabi (ARMv5) is dropped: Android 17 shows "This app isn't compatible with the latest
-#    version of Android" for any app that ships it. The armeabi-v7a libraries are kept and installed
+#  - lib/armeabi (ARMv5) is dropped, not needed. This does not avoid the notice "This app isn't
+#    compatible with the latest version of Android": it comes once for every app with only 32-bit
+#    libraries on a 64-bit phone. The armeabi-v7a libraries are kept and installed
 #    next to the APK (lib/arm), the APK keeps them too.
 #  - re-signed with the platform key by the build (LOCAL_CERTIFICATE := platform), as in stock.
 # Needs: java (prebuilts/jdk), smali/baksmali (prebuilts/extract-tools/common/smali).
