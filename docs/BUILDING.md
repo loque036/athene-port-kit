@@ -120,7 +120,7 @@ options as `m bacon`.
 | File | |
 |---|---|
 | `lineage-24.0-<date>-UNOFFICIAL-athene.zip` | flashable zip (system, oem/product, boot) |
-| `athene-gapps-fix-<date>.zip` | GApps add-on (fix 234), built by `overlay/fix234/make-gapps-fix.sh` |
+| `athene-gapps-fix-<date>.zip` | GApps add-on (fixes 234 and 239), built by `overlay/fix234/make-gapps-fix.sh` |
 | `boot.img`, `system.img`, `product.img` | the same images, for fastboot |
 | `SHA256SUMS` | |
 

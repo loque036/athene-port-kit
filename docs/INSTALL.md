@@ -60,7 +60,10 @@ Google apps (optional): **MindTheGapps 17.0.0, arm64** from the MindTheGapps Git
 
 6. **Optional: Google apps.** Before the first boot, in this order:
    1. Install **MindTheGapps-17.0.0-arm64-….zip**.
-   2. Install **athene-gapps-fix-….zip**. Android 17 Google apps pack Play Services in a
+   2. Leave the MindTheGapps zip on the phone and install **athene-gapps-fix-….zip**. It adds
+      two things MindTheGapps cannot do on this phone. First, Google's setup (sign-in, copying apps
+      and data): the add-on takes it from the MindTheGapps zip, so with `adb sideload` you only get
+      the LineageOS setup and sign in later. Second, Play Services: Android 17 Google apps pack it in a
       format (an EROFS APEX) this phone's 3.10 kernel cannot read; the add-on unpacks it and
       installs Play Services as a normal system app. Without it, Play Services is missing and
       apps ask you to install it.
