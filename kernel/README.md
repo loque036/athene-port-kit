@@ -14,4 +14,4 @@ They are listed in `BACKPORTS.txt` (hash, author, subject).
 
 `local-patches/` are our own commits, in order, on top of those backports (the `local:` commits
 in the kernel repository).
-Kernel config fragments live in `overlay/athene_bpf.config` (and `athene_debug.config`, debug only).
+Kernel config fragments live in `overlay/athene_bpf.config`.

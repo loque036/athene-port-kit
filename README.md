@@ -44,7 +44,7 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. The release kernel no longer has the debug settings that rebooted the phone on a stuck task (240, from the next build). Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
@@ -74,7 +74,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. Numbe
 | **Vibration** and **notification LED** |  |
 | **Alarms** (also when powered off), notifications, WebView (185) |  |
 | **Widevine DRM**: L3, standard definition streaming (138); ClearKey |  |
-| **USB**: MTP and PTP file transfer, adb, `adb install` (179, 211), switching modes without losing adb (164), USB tethering (mobile data to a PC) |  |
+| **USB**: MTP and PTP file transfer, adb, `adb install` (179, 211), switching modes without losing adb (164), USB tethering (mobile data to a PC) | **Freeze and reboot, seen once** (2026-12-25): right after moving the display size slider while connected to a PC in file transfer mode. Cause not known yet, being investigated |
 
 Everything in the list above has been tested on 24.
 The XT1622 has no fingerprint sensor (162), NFC, compass (154) or TV tuner; the Digital TV app for the Brazilian models (208) and two Motorola Settings plug-ins that cannot run without the Motorola Settings app (209) are no longer installed.
