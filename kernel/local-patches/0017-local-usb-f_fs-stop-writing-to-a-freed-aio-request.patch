@@ -1,0 +1,70 @@
+From 438c3e81ba8476a1110d65c233f16e746121b5e5 Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 06:10:07 +0100
+Subject: [PATCH] local: usb: f_fs: stop writing to a freed aio request
+
+ffs_user_copy_worker() cleared kiocb->private after aio_complete(), which
+frees the kiocb. kiocb and bio share one 192-byte slab cache here, and
+offset 64 is kiocb->private in one and bio->bi_end_io in the other. When
+a disk read reused the object in between, its completion callback became
+NULL: the page stayed locked forever and the phone froze. adb and MTP use
+this path.
+
+Same bug as upstream 38740a5b87d5 (CVE-2016-7912). Clear the pointer
+before completing, under eps_lock, so that ffs_aio_cancel() cannot use
+an io_data that the worker is about to free either.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/usb/gadget/f_fs.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/gadget/f_fs.c b/drivers/usb/gadget/f_fs.c
+index 09a280ac3c8..fc677e28d25 100644
+--- a/drivers/usb/gadget/f_fs.c
++++ b/drivers/usb/gadget/f_fs.c
+@@ -833,6 +833,7 @@ static void ffs_user_copy_worker(struct work_struct *work)
+ 						   work);
+ 	int ret = io_data->req->status ? io_data->req->status :
+ 					 io_data->req->actual;
++	struct ffs_epfile *epfile;
+ 	if (io_data->read && ret > 0) {
+ 		int i;
+ 		size_t pos = 0;
+@@ -848,9 +849,18 @@ static void ffs_user_copy_worker(struct work_struct *work)
+ 		}
+ 		unuse_mm(io_data->mm);
+ 	}
++	/*
++	 * aio_complete() frees the kiocb, so it must not be touched afterwards
++	 * (upstream 38740a5b87d5). Take the request away from ffs_aio_cancel()
++	 * first: it looks at ->private under the same lock.
++	 */
++	epfile = io_data->kiocb->ki_filp->private_data;
++	spin_lock_irq(&epfile->ffs->eps_lock);
++	io_data->kiocb->private = NULL;
++	spin_unlock_irq(&epfile->ffs->eps_lock);
++
+ 	aio_complete(io_data->kiocb, ret, ret);
+ 	usb_ep_free_request(io_data->ep, io_data->req);
+-	io_data->kiocb->private = NULL;
+ 	if (io_data->read)
+ 		kfree(io_data->iovec);
+ 	kfree(io_data->buf);
+@@ -1112,11 +1122,12 @@ ffs_epfile_open(struct inode *inode, struct file *file)
+ 
+ static int ffs_aio_cancel(struct kiocb *kiocb)
+ {
+-	struct ffs_io_data *io_data = kiocb->private;
++	struct ffs_io_data *io_data;
+ 	struct ffs_epfile *epfile = kiocb->ki_filp->private_data;
+ 	int value;
+ 	ENTER();
+ 	spin_lock_irq(&epfile->ffs->eps_lock);
++	io_data = kiocb->private;
+ 	if (likely(io_data && io_data->ep && io_data->req))
+ 		value = usb_ep_dequeue(io_data->ep, io_data->req);
+ 	else
+-- 
+2.43.0
+

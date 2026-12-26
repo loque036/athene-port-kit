@@ -59,6 +59,9 @@
   activities ship disabled and nothing enables them (fix 137).
 - VNDK-29 compat libs (`libprotobuf-cpp-lite-v29.so`) can serve Android 10 era vendor blobs: patchelf the
   NEEDED entry and declare the HAL at the version the blob really serves (fix 138).
+- A freed object can break an unrelated driver: SLUB merges caches of the same size, so a write through a stale USB
+  request cleared the completion callback of a disk read (fix 241). For a page that stays locked with no I/O
+  pending, boot with `SLUB_DEBUG` and `slub_debug=FPU slub_nomerge`; it names who freed the object.
 
 ## Build
 

@@ -74,7 +74,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. The r
 | **Vibration** and **notification LED** |  |
 | **Alarms** (also when powered off), notifications, WebView (185) |  |
 | **Widevine DRM**: L3, standard definition streaming (138); ClearKey |  |
-| **USB**: MTP and PTP file transfer, adb, `adb install` (179, 211), switching modes without losing adb (164), USB tethering (mobile data to a PC) | **Freeze and reboot, seen once** (2026-12-25): right after moving the display size slider while connected to a PC in file transfer mode. Cause not known yet, being investigated |
+| **USB**: MTP and PTP file transfer, adb, `adb install` (179, 211), switching modes without losing adb (164), USB tethering (mobile data to a PC) | **Freezes while connected to a PC** (file transfer or adb), sometimes with a reboot, in builds up to run 67. Cause found and fixed in the kernel (241), from the next build |
 
 Everything in the list above has been tested on 24.
 The XT1622 has no fingerprint sensor (162), NFC, compass (154) or TV tuner; the Digital TV app for the Brazilian models (208) and two Motorola Settings plug-ins that cannot run without the Motorola Settings app (209) are no longer installed.
