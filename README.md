@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
-![Build](https://img.shields.io/badge/build-passing_(run_64)-brightgreen)
+![Build](https://img.shields.io/badge/build-passing_(run_68)-brightgreen)
 ![Last good build](https://img.shields.io/badge/last_good_build-2026--12--21-brightgreen)
 ![SELinux](https://img.shields.io/badge/SELinux-enforcing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
@@ -38,13 +38,13 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 | 21.0 | 14 | yes | compressed APEX disabled (fix 67) |
 | 22.2 | 15 | yes | fsck.f2fs disabled on /data (fix 86) |
 | 23.2 | 16 | yes | |
-| 24.0 | 17 | yes | finished on run 64 (clean install with GApps tested), see below |
+| 24.0 | 17 | yes | run 68 (update install with GApps tested; clean install tested on run 64), see below |
 
 **CyanogenMod** (CM 11 = Android 4.4, then CM 12.1 = Android 5.1) is on the [`cyanogenmod`](https://github.com/loque036/athene-port-kit/tree/cyanogenmod) branch: how far back this phone can go.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. The release kernel no longer has the debug settings that rebooted the phone on a stuck task (240, from the next build). Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. The release kernel no longer has the debug settings that rebooted the phone on a stuck task (240, run 68). Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
@@ -74,7 +74,7 @@ Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. The r
 | **Vibration** and **notification LED** |  |
 | **Alarms** (also when powered off), notifications, WebView (185) |  |
 | **Widevine DRM**: L3, standard definition streaming (138); ClearKey |  |
-| **USB**: MTP and PTP file transfer, adb, `adb install` (179, 211), switching modes without losing adb (164), USB tethering (mobile data to a PC) | **Freezes while connected to a PC** (file transfer or adb), sometimes with a reboot, in builds up to run 67. Cause found and fixed in the kernel (241), from the next build |
+| **USB**: MTP and PTP file transfer, adb, `adb install` (179, 211), switching modes without losing adb (164), USB tethering (mobile data to a PC) | **Freezes while connected to a PC** (file transfer or adb), sometimes with a reboot, in builds up to run 67. Cause found and fixed in the kernel (241), from run 68 |
 
 Everything in the list above has been tested on 24.
 The XT1622 has no fingerprint sensor (162), NFC, compass (154) or TV tuner; the Digital TV app for the Brazilian models (208) and two Motorola Settings plug-ins that cannot run without the Motorola Settings app (209) are no longer installed.

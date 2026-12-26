@@ -72,6 +72,22 @@ Google apps (optional): **MindTheGapps 17.0.0, arm64** from the MindTheGapps Git
 
 7. **Reboot → System.** The first boot takes several minutes (longer with Google apps).
 
+## Updating to a newer build
+
+For release builds (signed with this project's release keys; run 64 and older need the clean
+install above). No wipe is needed: apps, accounts, settings and files stay.
+
+1. In TWRP, install the new `lineage-24.0-…-athene.zip`.
+2. **If you use Google apps, install MindTheGapps and then `athene-gapps-fix-….zip` again, before
+   you reboot.** The update removes them from the system. The installer's own backup of Google
+   apps does not run on this phone (TWRP's log says "Backup/restore is not possible.
+   Incompatible ROM version: 24"): it cannot find the product partition, and it would not keep
+   the unpacked Play Services either.
+3. Reboot → System.
+
+Tested from the 2026-12-23 build to the 2026-12-26 build, with Google apps installed but no Google
+account signed in.
+
 ## After installing
 
 - **USB debugging is off.** This is a release build: to turn adb on, tap Settings → About phone →
