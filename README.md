@@ -112,7 +112,7 @@ that needed it and stays active for later versions unless its version gate says 
 
 **[docs/INSTALL.md](docs/INSTALL.md)**: unlock, flash TWRP, wipe, install the ROM zip, optional
 Google apps (MindTheGapps 17.0.0 arm64 followed by the `athene-gapps-fix` add-on, 233/234/239),
-troubleshooting. Use the TWRP for athene from the release (build 5); never flash the LineageOS
+troubleshooting. Use the TWRP for athene from the release (build 6); never flash the LineageOS
 recovery image of 23.x/24 (no device tree, does not boot).
 
 ## Building

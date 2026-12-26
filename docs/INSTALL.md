@@ -23,7 +23,7 @@ From the [latest release](https://github.com/loque036/athene-port-kit/releases/l
 | File | What it is |
 |---|---|
 | `lineage-24.0-<date>-UNOFFICIAL-athene.zip` | the ROM |
-| `twrp-athene-build5.img` | TWRP recovery for athene (build 4 or newer is required; the release has build 5) |
+| `twrp-athene-build6.img` | TWRP recovery for athene (build 4 or newer is required; the release has build 6, with the USB freeze fix) |
 | `athene-gapps-fix-<date>.zip` | only if you install Google apps (see step 6) |
 | `SHA256SUMS` | checksums: compare them before you flash |
 
@@ -38,7 +38,7 @@ Google apps (optional): **MindTheGapps 17.0.0, arm64** from the MindTheGapps Git
    bootloader. On the PC:
 
    ```
-   fastboot flash recovery twrp-athene-build5.img
+   fastboot flash recovery twrp-athene-build6.img
    ```
 
    The bootloader prints `Image not signed or corrupt`: that is normal on an unlocked Moto.
@@ -89,7 +89,7 @@ Google apps (optional): **MindTheGapps 17.0.0, arm64** from the MindTheGapps Git
   System → **EXT4** → swipe. This erases all of Data, internal storage included, so the zips you
   copied are gone too: copy them again, or use ADB Sideload. This path is not tested on our phone.
 - **Install fails with `E1001` or "Failed to update system image":** you are using an older TWRP.
-  Flash `twrp-athene-build5.img` (step 2).
+  Flash `twrp-athene-build6.img` (step 2).
 - **Google apps installed but Play Services missing:** the add-on of step 6.2 was not flashed.
   Boot into TWRP, install `athene-gapps-fix-….zip`, reboot. No wipe is needed.
 - **Coming from an earlier build of this project (run 64 or older):** those were test-key

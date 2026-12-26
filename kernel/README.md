@@ -2,7 +2,7 @@
 
 Source: **[loque036/android_kernel_motorola_athene](https://github.com/loque036/android_kernel_motorola_athene)**,
 branch `lineage-24.0`, every commit with its original author. Tag `los-24.0-release` is the
-LineageOS 24 release kernel, tag `twrp-build5` the TWRP build 5 kernel; their exact configs are in
+LineageOS 24 release kernel, tag `twrp-build6` the TWRP build 6 kernel; their exact configs are in
 `athene/` there. Building it: [docs/BUILDING.md](../docs/BUILDING.md#kernel).
 
 Base: `Moto-G4-Plus-CAF/android_kernel_motorola_athene` (branch `main`, Linux 3.10.108; the
