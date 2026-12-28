@@ -63,3 +63,6 @@ BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_qcwcn
 TARGET_USES_WCNSS_CTRL := true
 WIFI_DRIVER_FW_PATH_STA := "sta"
 WIFI_DRIVER_FW_PATH_AP := "ap"
+
+# The original CyanogenMod 11 boot animation (Cid) instead of the LineageOS one
+TARGET_BOOTANIMATION := device/motorola/athene/bootanimation/bootanimation.zip

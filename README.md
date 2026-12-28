@@ -37,12 +37,13 @@ Status of build3 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Bluetooth** |
 | **Vibration** | **Mobile network**: calls, SMS and data |
 | **USB**: adb (9) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
+|  | **SD card**: the phone froze and shut down when a card was inserted while it was on; being investigated |
 |  | **Clock**: shows a date in 1971 |
 |  | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 
 Not confirmed yet: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19). GPS, FM radio, the flashlight and video playback have not been set up or tested.
 
-Next build: internal storage and SD card (23), Wi-Fi (24), Moto Settings with the burn-in workaround (25).
+Next build: internal storage and SD card (23), Wi-Fi (24), Moto Settings with the burn-in workaround (25), the original CyanogenMod boot animation (26).
 
 ## Why it is hard
 
