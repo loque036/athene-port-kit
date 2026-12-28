@@ -18,14 +18,14 @@ over-the-air updates. Read the whole page before you start.
 
 ## Files
 
-From the [latest release](https://github.com/loque036/athene-port-kit/releases/latest):
+From [SourceForge](https://sourceforge.net/projects/athene-port-kit/files/LineageOS-24.0-20261226/) (build of 2026-12-26):
 
 | File | What it is |
 |---|---|
-| `lineage-24.0-<date>-UNOFFICIAL-athene.zip` | the ROM |
+| [`lineage-24.0-20261226-UNOFFICIAL-athene.zip`](https://sourceforge.net/projects/athene-port-kit/files/LineageOS-24.0-20261226/lineage-24.0-20261226-UNOFFICIAL-athene.zip/download) | the ROM |
 | `twrp-athene-build6.img` | TWRP recovery for athene (build 4 or newer is required; [download build 6](https://github.com/loque036/android_device_motorola_athene-twrp/releases/latest), it has the USB freeze fix) |
-| `athene-gapps-fix-<date>.zip` | only if you install Google apps (see step 6) |
-| `SHA256SUMS` | checksums: compare them before you flash |
+| [`athene-gapps-fix-20261226.zip`](https://sourceforge.net/projects/athene-port-kit/files/LineageOS-24.0-20261226/athene-gapps-fix-20261226.zip/download) | only if you install Google apps (see step 6) |
+| [`SHA256SUMS`](https://sourceforge.net/projects/athene-port-kit/files/LineageOS-24.0-20261226/SHA256SUMS/download) | checksums: compare them before you flash |
 
 Google apps (optional): **MindTheGapps 17.0.0, arm64** from the MindTheGapps GitHub releases.
 

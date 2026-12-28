@@ -3,7 +3,7 @@
 <!-- badges: static shields.io images; the build badge is updated after every build -->
 ![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
 ![Build](https://img.shields.io/badge/build-passing_(run_68)-brightgreen)
-![Last good build](https://img.shields.io/badge/last_good_build-2026--12--21-brightgreen)
+![Last good build](https://img.shields.io/badge/last_good_build-2026--12--26-brightgreen)
 ![SELinux](https://img.shields.io/badge/SELinux-enforcing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
@@ -44,7 +44,7 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 
 ### What works on LineageOS 24
 
-Status of build 2026-12-08 run 44 (fixes up to 204), from on-device tests. The release kernel no longer has the debug settings that rebooted the phone on a stuck task (240, run 68). Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
+Status of the 2026-12-26 release (run 68). Each item was tested on the phone, on this build or an earlier one. The release kernel no longer has the debug settings that rebooted the phone on a stuck task (240, run 68). Numbers in brackets are fixes; see [docs/CHANGELOG.md](docs/CHANGELOG.md) for every build.
 
 | ✅ Working | ❌ Not working |
 |---|---|
@@ -109,6 +109,8 @@ Fix numbers are global and in the order they were found. A fix is tagged with th
 that needed it and stays active for later versions unless its version gate says otherwise.
 
 ## Installing
+
+**Download:** [LineageOS 24.0, 2026-12-26](https://sourceforge.net/projects/athene-port-kit/files/LineageOS-24.0-20261226/) on SourceForge (ROM, Google apps add-on, TWRP, checksums).
 
 **[docs/INSTALL.md](docs/INSTALL.md)**: unlock, flash TWRP, wipe, install the ROM zip, optional
 Google apps (MindTheGapps 17.0.0 arm64 followed by the `athene-gapps-fix` add-on, 233/234/239),
