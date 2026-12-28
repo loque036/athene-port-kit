@@ -1,0 +1,46 @@
+diff --git a/liboverlay/overlay.cpp b/liboverlay/overlay.cpp
+index 3e15e9c..113b992 100644
+--- a/liboverlay/overlay.cpp
++++ b/liboverlay/overlay.cpp
+@@ -479,10 +479,10 @@ bool Overlay::displayCommit(const int& fd, const utils::Dim& lRoi,
+     info.r_roi.w = rRoi.w;
+     info.r_roi.h = rRoi.h;
+ #else
+-    info.roi.x = lRoi.x;
+-    info.roi.y = lRoi.y;
+-    info.roi.w = lRoi.w;
+-    info.roi.h = lRoi.h;
++    info.l_roi.x = lRoi.x;
++    info.l_roi.y = lRoi.y;
++    info.l_roi.w = lRoi.w;
++    info.l_roi.h = lRoi.h;
+ #endif
+     info.wait_for_finish = wait;
+ 
+diff --git a/libqdutils/mdp_version.cpp b/libqdutils/mdp_version.cpp
+index c366f4e..d89aff4 100644
+--- a/libqdutils/mdp_version.cpp
++++ b/libqdutils/mdp_version.cpp
+@@ -68,6 +68,9 @@ namespace qdutils {
+ #ifndef MDSS_MDP_HW_REV_109
+ #define MDSS_MDP_HW_REV_109 0x10090000 //Next version
+ #endif
++#ifndef MDSS_MDP_HW_REV_112
++#define MDSS_MDP_HW_REV_112 0x100C0000 //8952
++#endif
+ #ifndef MDSS_MDP_HW_REV_200
+ #define MDSS_MDP_HW_REV_200 0x20000000 //8092
+ #endif
+@@ -441,8 +444,11 @@ bool MDPVersion::is8x16() {
+ }
+ 
+ bool MDPVersion::is8x39() {
++    // the 8952 has the same pipes and blend stages
+     return (mMdpRev >= MDSS_MDP_HW_REV_108 and
+-            mMdpRev < MDSS_MDP_HW_REV_109);
++            mMdpRev < MDSS_MDP_HW_REV_109) or
++           (mMdpRev >= MDSS_MDP_HW_REV_112 and
++            mMdpRev < MDSS_MDP_HW_REV_112 + 0x10000);
+ }
+ 
+ 

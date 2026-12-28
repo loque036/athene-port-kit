@@ -1,7 +1,9 @@
 LOCAL_PATH := device/motorola/athene
 
-# Platform: MSM8952 (Snapdragon 617), run as 32-bit
-TARGET_BOARD_PLATFORM := msm8952
+# Platform: MSM8952 (Snapdragon 617), run as 32-bit. Android 4.4 does not know it; msm8916 is
+# the platform name CM 11 uses for the MSM8939, which has the same GPU and display pipes
+TARGET_BOARD_PLATFORM := msm8916
+TARGET_BOARD_PLATFORM_GPU := qcom-adreno405
 TARGET_BOOTLOADER_BOARD_NAME := MSM8952
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_RADIOIMAGE := true
@@ -31,7 +33,18 @@ BOARD_USERDATAIMAGE_PARTITION_SIZE := 27258650624
 BOARD_CACHEIMAGE_PARTITION_SIZE := 260014080
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 
-# Graphics: software only for the first boot
+# Graphics: Adreno 405, set up as on the YU Yureka (CM 11). The kernel headers for the display
+# HAL come from our kernel (athene-cm11-build.sh)
+BOARD_USES_QCOM_HARDWARE := true
+TARGET_USES_QCOM_BSP := true
+TARGET_QCOM_DISPLAY_VARIANT := caf-new
+TARGET_HAVE_NEW_GRALLOC := true
+TARGET_USES_C2D_COMPOSITION := true
+TARGET_USES_ION := true
+USE_OPENGL_RENDERER := true
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl.cfg
+
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 

@@ -6,6 +6,9 @@ set -o pipefail; cd /src
 Z=/kout/arch/arm/boot/zImage; P=device/motorola/athene/prebuilt
 [ -s $Z ] || { echo "no kernel at $Z"; echo "EXIT=1"; exit 1; }
 cp $Z $P/zImage && [ -s $P/dt.img ] || { echo "no $P/dt.img"; echo "EXIT=1"; exit 1; }
+# the display HAL is built with the headers of our kernel
+[ -d /kout/usr/include/linux ] || { echo "no kernel headers: run athene-cm11-kernel.sh"; echo "EXIT=1"; exit 1; }
+H=out/target/product/athene/obj/KERNEL_OBJ/usr; mkdir -p $H && rsync -a --delete /kout/usr/include $H/ || { echo "EXIT=1"; exit 1; }
 export USE_CCACHE=1 CCACHE_DIR=/ccache BUILD_USERNAME=builder BUILD_HOSTNAME=athene LC_ALL=C
 prebuilts/misc/linux-x86/ccache/ccache -M 8G >/dev/null
 . build/envsetup.sh >/dev/null 2>&1

@@ -17,15 +17,15 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/handheld_core_hardware.xml:system/etc/permissions/handheld_core_hardware.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:system/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 
-# First boot: no GPU driver yet. The framebuffer gralloc and the software
-# GLES 1 renderer draw the screen; HWUI stays off (no USE_OPENGL_RENDERER).
+# Graphics
+$(call inherit-product, device/motorola/athene/gpu.mk)
+
+# Software renderer, listed in egl.cfg next to the GPU driver
 PRODUCT_PACKAGES += \
-    gralloc.default \
     libGLES_android
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sf.lcd_density=480 \
-    ro.opengles.version=65537
+    ro.sf.lcd_density=480
 
 # adb from the first second: needed until the screen works. The build adds
 # persist.sys.usb.config=adb itself; set here too, it becomes "adb,adb", which no init rule knows
