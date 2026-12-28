@@ -25,8 +25,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=480 \
-    ro.opengles.version=65537 \
-    debug.sf.nobootanimation=1
+    ro.opengles.version=65537
 
 # adb from the first second: needed until the screen works. The build adds
 # persist.sys.usb.config=adb itself; set here too, it becomes "adb,adb", which no init rule knows

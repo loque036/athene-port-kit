@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-boots,_early_bring--up-orange)
+![Status](https://img.shields.io/badge/status-build2:_picture_and_touch_work-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build1](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build1) (2026-12-28) | after build1: readable 60 Hz picture drawn by the CPU, SystemUI runs, no crash at screen off (12, 13); touch works (14); in the build now running: backlight off (14), navigation bar on by default (15), all eight CPU cores (16); very slow without a GPU driver; no Wi-Fi, sound or calls yet |
+| CM 11 | 4.4 | yes, [build2](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build2) (2026-12-28) | boots from the phone, picture, touch, screen off and on, navigation bar and all eight CPU cores work (12 to 16); very slow without a GPU driver; no Wi-Fi, sound, calls or camera yet; boot animation back in the next build (17) |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard
