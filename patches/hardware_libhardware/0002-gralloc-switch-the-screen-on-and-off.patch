@@ -1,0 +1,42 @@
+diff --git a/modules/gralloc/framebuffer.cpp b/modules/gralloc/framebuffer.cpp
+index 704ff56..05bab53 100644
+--- a/modules/gralloc/framebuffer.cpp
++++ b/modules/gralloc/framebuffer.cpp
+@@ -298,6 +298,20 @@ static int mapFrameBuffer(struct private_module_t* module)
+ 
+ /*****************************************************************************/
+ 
++static int fb_enableScreen(struct framebuffer_device_t* dev, int enable)
++{
++    private_module_t* m = reinterpret_cast<private_module_t*>(
++            dev->common.module);
++    if (!m->framebuffer)
++        return -EINVAL;
++    if (ioctl(m->framebuffer->fd, FBIOBLANK,
++            enable ? FB_BLANK_UNBLANK : FB_BLANK_POWERDOWN) == -1) {
++        ALOGE("FBIOBLANK(%d) failed (%s)", enable, strerror(errno));
++        return -errno;
++    }
++    return 0;
++}
++
+ static int fb_close(struct hw_device_t *dev)
+ {
+     fb_context_t* ctx = (fb_context_t*)dev;
+@@ -324,6 +338,7 @@ int fb_device_open(hw_module_t const* module, const char* name,
+         dev->device.setSwapInterval = fb_setSwapInterval;
+         dev->device.post            = fb_post;
+         dev->device.setUpdateRect = 0;
++        dev->device.enableScreen    = fb_enableScreen;
+ 
+         private_module_t* m = (private_module_t*)module;
+         status = mapFrameBuffer(m);
+@@ -343,6 +358,8 @@ int fb_device_open(hw_module_t const* module, const char* name,
+             const_cast<int&>(dev->device.minSwapInterval) = 1;
+             const_cast<int&>(dev->device.maxSwapInterval) = 1;
+             *device = &dev->device.common;
++            // the screen is on already, but the touch driver waits for this event
++            fb_enableScreen(&dev->device, 1);
+         }
+     }
+     return status;

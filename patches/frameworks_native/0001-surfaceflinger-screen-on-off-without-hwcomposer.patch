@@ -1,0 +1,25 @@
+diff --git a/services/surfaceflinger/DisplayHardware/HWComposer.cpp b/services/surfaceflinger/DisplayHardware/HWComposer.cpp
+index dd6865d..6e1aa5d 100644
+--- a/services/surfaceflinger/DisplayHardware/HWComposer.cpp
++++ b/services/surfaceflinger/DisplayHardware/HWComposer.cpp
+@@ -948,6 +948,10 @@ status_t HWComposer::release(int disp) {
+         }
+         return (status_t)hwcBlank(mHwc, disp, 1);
+     }
++    // no hwcomposer: the framebuffer HAL switches the screen
++    if (mFbDev && disp == HWC_DISPLAY_PRIMARY && mFbDev->enableScreen) {
++        return (status_t)mFbDev->enableScreen(mFbDev, 0);
++    }
+     return NO_ERROR;
+ }
+ 
+@@ -956,6 +960,9 @@ status_t HWComposer::acquire(int disp) {
+     if (mHwc) {
+         return (status_t)hwcBlank(mHwc, disp, 0);
+     }
++    if (mFbDev && disp == HWC_DISPLAY_PRIMARY && mFbDev->enableScreen) {
++        return (status_t)mFbDev->enableScreen(mFbDev, 1);
++    }
+     return NO_ERROR;
+ }
+ 
