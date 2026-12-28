@@ -40,7 +40,7 @@ It does **not** contain Motorola's proprietary blobs or any built images.
 | 23.2 | 16 | yes | |
 | 24.0 | 17 | yes | run 68 (update install with GApps tested; clean install tested on run 64), see below |
 
-**CyanogenMod** (CM 11 = Android 4.4, then CM 12.1 = Android 5.1) is on the [`cyanogenmod`](https://github.com/loque036/athene-port-kit/tree/cyanogenmod) branch: how far back this phone can go.
+**CyanogenMod 11** (Android 4.4) is on the [`cyanogenmod`](https://github.com/loque036/athene-port-kit/tree/cyanogenmod) branch: how far back this phone can go.
 
 ### What works on LineageOS 24
 
