@@ -32,17 +32,18 @@ Status of build3 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 |---|---|
 | **Start**: from the phone's own storage (10, 11) | **Wi-Fi**: in the next build (24) |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Settings → Apps**: crashes, and apps have no shared storage; fixed in the next build, with SD card support (23) |
-| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Camera**: no driver yet, so the camera app hides itself |
+| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Sound** |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Bluetooth** |
 | **Vibration** | **Mobile network**: calls, SMS and data |
 | **USB**: adb (9) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
 |  | **SD card**: the phone froze and shut down when a card was inserted while it was on; being investigated |
 |  | **Codec list**: missing, so apps that play video can crash; fixed in the next build (27) |
+|  | **GPS**: no driver yet, so apps find no GPS hardware |
 |  | **Clock**: shows a date in 1971 |
 |  | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 
-Not confirmed yet: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19). GPS, FM radio, the flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app and are not looked into yet.
+Not confirmed yet: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19). FM radio, the flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app and are not looked into yet.
 
 Next build: internal storage and SD card (23), Wi-Fi (24), Moto Settings with the burn-in workaround (25), the original CyanogenMod boot animation (26), codec list for apps (27).
 
@@ -76,7 +77,7 @@ docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
    alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
 2. A minimal device tree for the first boot (2, 8, 9). SELinux is permissive for now.
 3. Done after that: touch and GPU.
-4. Now, one at a time: Wi-Fi, sound, Bluetooth, calls, sensors, camera, clock. Then make it stable.
+4. Now, one at a time: Wi-Fi, sound, Bluetooth, calls, GPS, sensors, cameras, clock. Then make it stable.
 
 ## Building (so far)
 
