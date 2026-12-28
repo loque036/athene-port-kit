@@ -41,6 +41,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 kernel/      patches/: our changes on top of Moto-G4-Plus-CAF's 3.10 kernel (branch main)
 scripts/     athene-cm11-sync.sh (source sync), athene-cm11-kernel.sh (32-bit kernel),
              athene-cm11-build.sh (boot.img and system.img), athene-cm11-repack.sh (boot.img only)
+patches/     changes to the CM 11 platform, one folder per project; the sync script applies them
 device/      motorola/athene: the CM 11 device tree (first boot: adb and a software-drawn screen)
 tools/       server/Dockerfile.athene-cm11 (Ubuntu 14.04, Java 7, make 3.81, Python 2.7)
 docs/        FIXES.md (index of every fix, numbered from 1 on this branch)

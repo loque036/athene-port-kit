@@ -1,0 +1,32 @@
+diff --git a/modules/gralloc/framebuffer.cpp b/modules/gralloc/framebuffer.cpp
+index 326f2ae..704ff56 100644
+--- a/modules/gralloc/framebuffer.cpp
++++ b/modules/gralloc/framebuffer.cpp
+@@ -206,8 +206,8 @@ int mapFrameBufferLocked(struct private_module_t* module)
+      * division-by-0 here (SIGFPE on ARM) */
+     int refreshRate = refreshQuotient > 0 ? (int)(1000000000000000LLU / refreshQuotient) : 0;
+ 
+-    if (refreshRate == 0) {
+-        // bleagh, bad info from the driver
++    if (refreshRate < 10*1000 || refreshRate > 240*1000) {
++        // bleagh, bad info from the driver (mdss reports pixclock in kHz, not in ps)
+         refreshRate = 60*1000;  // 60 Hz
+     }
+ 
+diff --git a/modules/gralloc/gralloc.cpp b/modules/gralloc/gralloc.cpp
+index a2dec6b..e44e7e4 100644
+--- a/modules/gralloc/gralloc.cpp
++++ b/modules/gralloc/gralloc.cpp
+@@ -230,6 +230,12 @@ static int gralloc_alloc(alloc_device_t* dev,
+     int err;
+     if (usage & GRALLOC_USAGE_HW_FB) {
+         err = gralloc_alloc_framebuffer(dev, size, usage, pHandle);
++        if (err == 0) {
++            // the rows of the framebuffer can be longer than the screen is wide
++            private_module_t* m = reinterpret_cast<private_module_t*>(
++                    dev->common.module);
++            stride = m->finfo.line_length / bpp;
++        }
+     } else {
+         err = gralloc_alloc_buffer(dev, size, usage, pHandle);
+     }
