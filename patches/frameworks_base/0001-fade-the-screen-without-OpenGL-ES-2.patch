@@ -1,0 +1,14 @@
+diff --git a/services/java/com/android/server/power/DisplayPowerController.java b/services/java/com/android/server/power/DisplayPowerController.java
+index 093df066..ced04a9e 100644
+--- a/services/java/com/android/server/power/DisplayPowerController.java
++++ b/services/java/com/android/server/power/DisplayPowerController.java
+@@ -238,7 +238,8 @@ final class DisplayPowerController {
+     // True if we should fade the screen while turning it off, false if we should play
+     // a stylish electron beam animation instead.
+     private boolean mElectronBeamFadesConfig() {
+-        return Settings.System.getInt(mContext.getContentResolver(),
++        // the other animations need OpenGL ES 2; the software renderer crashes on them
++        return !android.app.ActivityManager.isHighEndGfx() || Settings.System.getInt(mContext.getContentResolver(),
+                 Settings.System.SCREEN_ANIMATION_STYLE, 0) == 1;
+     }
+ 
