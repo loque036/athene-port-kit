@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-builds,_not_booted_yet-yellow)
+![Status](https://img.shields.io/badge/status-first_boot_in_progress-yellow)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | not yet | first complete build (boot.img and system.img); two first-boot problems found in it before flashing (8, 9), rebuilding |
+| CM 11 | 4.4 | not yet | first boot tried on the phone: the kernel crashed in the camera driver (10); fixed, new kernel building |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard

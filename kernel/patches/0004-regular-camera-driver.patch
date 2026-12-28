@@ -1,0 +1,38 @@
+From 821d7ee0d898eb2cdf10015e0aedb2ecdb7111aa Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 19:12:25 +0100
+Subject: [PATCH] arm: athene_defconfig: use the regular camera driver
+
+The 2016 driver crashes at boot (NULL pointer in vfe_hw_probe): it uses shared
+data that its parent device only sets later. The 64-bit config and Motorola's
+own kernels use the regular driver.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ arch/arm/configs/athene_defconfig | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/configs/athene_defconfig b/arch/arm/configs/athene_defconfig
+index 0be6a69f..26307d70 100644
+--- a/arch/arm/configs/athene_defconfig
++++ b/arch/arm/configs/athene_defconfig
+@@ -384,7 +384,7 @@ CONFIG_MEDIA_CONTROLLER=y
+ CONFIG_VIDEO_V4L2_SUBDEV_API=y
+ CONFIG_VIDEOBUF2_MSM_MEM=y
+ CONFIG_V4L_PLATFORM_DRIVERS=y
+-CONFIG_MSMB_CAMERA_2016=y
++CONFIG_MSMB_CAMERA=y
+ CONFIG_MSM_CAMERA_SENSOR=y
+ CONFIG_MSM_CPP=y
+ CONFIG_MSM_CCI=y
+@@ -393,6 +393,7 @@ CONFIG_MSM_CSIPHY=y
+ CONFIG_MSM_CSID=y
+ CONFIG_MSM_EEPROM=y
+ CONFIG_MSM_ISPIF=y
++CONFIG_MSM_ISPIF_V2=y
+ CONFIG_MSMB_JPEG=y
+ CONFIG_MSM_VIDC_V4L2=y
+ CONFIG_RADIO_IRIS=y
+-- 
+2.43.0
+
