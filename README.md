@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-first_boot_in_progress-yellow)
+![Status](https://img.shields.io/badge/status-boots,_picture_broken-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | not yet | first boot tried on the phone: the kernel crashed in the camera driver (10); fixed, new kernel building |
+| CM 11 | 4.4 | yes (first boot 2026-12-28) | boots fully with adb; the picture is slanted and slow, SystemUI crashes; no touch, Wi-Fi, sound or calls yet |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard
@@ -40,7 +40,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 ```
 kernel/      patches/: our changes on top of Moto-G4-Plus-CAF's 3.10 kernel (branch main)
 scripts/     athene-cm11-sync.sh (source sync), athene-cm11-kernel.sh (32-bit kernel),
-             athene-cm11-build.sh (boot.img and system.img)
+             athene-cm11-build.sh (boot.img and system.img), athene-cm11-repack.sh (boot.img only)
 device/      motorola/athene: the CM 11 device tree (first boot: adb and a software-drawn screen)
 tools/       server/Dockerfile.athene-cm11 (Ubuntu 14.04, Java 7, make 3.81, Python 2.7)
 docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
