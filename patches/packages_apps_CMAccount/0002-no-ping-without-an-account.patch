@@ -1,0 +1,12 @@
+diff --git a/src/com/cyanogenmod/account/api/PingService.java b/src/com/cyanogenmod/account/api/PingService.java
+index 2a3052b..c101c07 100644
+--- a/src/com/cyanogenmod/account/api/PingService.java
++++ b/src/com/cyanogenmod/account/api/PingService.java
+@@ -64,6 +64,7 @@ public class PingService extends Service implements Response.ErrorListener, Resp
+         if (CMAccountUtils.getCMAccountAccount(context) == null) {
+             CMAccountUtils.cancelCMAccountPing(context, intent);
+             stopSelf();
++            return START_NOT_STICKY;
+         }
+         mAuthClient = AuthClient.getInstance(context);
+         boolean retry = intent.getBooleanExtra(EXTRA_RETRY, false);

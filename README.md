@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build2](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build2) (2026-12-28) | boots from the phone, picture, touch, screen off and on, navigation bar and all eight CPU cores work (12 to 16); very slow without a GPU driver; no Wi-Fi, sound, calls or camera yet; next build: boot animation (17), CyanogenMod name in Settings and setup (18) |
+| CM 11 | 4.4 | yes, [build2](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build2) (2026-12-28) | boots from the phone, picture, touch, screen off and on, navigation bar and all eight CPU cores work (12 to 16); very slow without a GPU driver; no Wi-Fi, sound, calls or camera yet; next build: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19) |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard

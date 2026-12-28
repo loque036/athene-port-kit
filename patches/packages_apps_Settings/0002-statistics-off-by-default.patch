@@ -1,0 +1,13 @@
+diff --git a/src/com/android/settings/cmstats/Utilities.java b/src/com/android/settings/cmstats/Utilities.java
+index 45c843e..ecc2dd8 100644
+--- a/src/com/android/settings/cmstats/Utilities.java
++++ b/src/com/android/settings/cmstats/Utilities.java
+@@ -84,7 +84,7 @@ public class Utilities {
+      */
+     public static boolean isStatsCollectionEnabled(Context context) {
+         return Settings.System.getInt(context.getContentResolver(),
+-                Settings.System.STATS_COLLECTION, 1) != 0;
++                Settings.System.STATS_COLLECTION, 0) != 0;
+     }
+ 
+     /**
