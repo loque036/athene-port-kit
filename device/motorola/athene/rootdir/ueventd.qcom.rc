@@ -1,0 +1,5 @@
+/dev/kgsl-3d0             0666   system     system
+/dev/ion                  0664   system     system
+/dev/alarm                0664   system     radio
+/dev/rtc0                 0640   system     system
+/dev/uhid                 0660   system     net_bt_stack

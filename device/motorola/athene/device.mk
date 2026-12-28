@@ -1,0 +1,35 @@
+LOCAL_PATH := device/motorola/athene
+
+PRODUCT_AAPT_CONFIG := normal hdpi xhdpi xxhdpi
+PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+PRODUCT_CHARACTERISTICS := nosdcard
+
+# Start files. The ramdisk names come from androidboot.hardware=qcom
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/fstab.qcom:root/fstab.qcom \
+    $(LOCAL_PATH)/rootdir/init.qcom.rc:root/init.qcom.rc \
+    $(LOCAL_PATH)/rootdir/init.qcom.usb.rc:root/init.qcom.usb.rc \
+    $(LOCAL_PATH)/rootdir/ueventd.qcom.rc:root/ueventd.qcom.rc
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/handheld_core_hardware.xml:system/etc/permissions/handheld_core_hardware.xml \
+    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:system/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
+
+# First boot: no GPU driver yet. The framebuffer gralloc and the software
+# GLES 1 renderer draw the screen; HWUI stays off (no USE_OPENGL_RENDERER).
+PRODUCT_PACKAGES += \
+    gralloc.default \
+    libGLES_android
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.sf.lcd_density=480 \
+    ro.opengles.version=65537 \
+    debug.sf.nobootanimation=1
+
+# adb from the first second: needed until the screen works
+ADDITIONAL_DEFAULT_PROPERTIES += \
+    ro.secure=0 \
+    ro.adb.secure=0 \
+    persist.sys.usb.config=adb
+
+$(call inherit-product, frameworks/native/build/phone-xxhdpi-2048-dalvik-heap.mk)
