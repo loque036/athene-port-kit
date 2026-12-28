@@ -20,6 +20,9 @@ PRODUCT_COPY_FILES += \
 # Graphics
 $(call inherit-product, device/motorola/athene/gpu.mk)
 
+# Wi-Fi
+$(call inherit-product, device/motorola/athene/wifi.mk)
+
 # Software renderer, listed in egl.cfg next to the GPU driver
 PRODUCT_PACKAGES += \
     libGLES_android
