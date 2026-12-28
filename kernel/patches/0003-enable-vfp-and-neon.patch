@@ -1,0 +1,27 @@
+From 858a88ed7b1dfc560876bf0940d1fd37f5ac1517 Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 14:03:33 +0100
+Subject: [PATCH] arm: athene_defconfig: enable VFP and NEON
+
+Android's armv7-a-neon userspace needs both. Motorola's 32-bit kernels
+for this phone have them on.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ arch/arm/configs/athene_defconfig | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/arch/arm/configs/athene_defconfig b/arch/arm/configs/athene_defconfig
+index e7824102..0be6a69f 100644
+--- a/arch/arm/configs/athene_defconfig
++++ b/arch/arm/configs/athene_defconfig
+@@ -591,3 +591,6 @@ CONFIG_PUBLIC_KEY_ALGO_RSA=y
+ CONFIG_X509_CERTIFICATE_PARSER=y
+ CONFIG_ANDROID_LOGGER=y
+ CONFIG_ANDROID_INTF_ALARM_DEV=y
++CONFIG_VFP=y
++CONFIG_NEON=y
++CONFIG_KERNEL_MODE_NEON=y
+-- 
+2.43.0
+
