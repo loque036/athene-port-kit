@@ -23,7 +23,7 @@ From the [latest release](https://github.com/loque036/athene-port-kit/releases/l
 | File | What it is |
 |---|---|
 | `lineage-24.0-<date>-UNOFFICIAL-athene.zip` | the ROM |
-| `twrp-athene-build6.img` | TWRP recovery for athene (build 4 or newer is required; the release has build 6, with the USB freeze fix) |
+| `twrp-athene-build6.img` | TWRP recovery for athene (build 4 or newer is required; [download build 6](https://github.com/loque036/android_device_motorola_athene-twrp/releases/latest), it has the USB freeze fix) |
 | `athene-gapps-fix-<date>.zip` | only if you install Google apps (see step 6) |
 | `SHA256SUMS` | checksums: compare them before you flash |
 
