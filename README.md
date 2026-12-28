@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build3](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build3) (2026-12-28) | boots from the phone, picture, touch, navigation bar and all eight CPU cores work (12 to 16); the GPU driver works, with smooth scrolling, see-through bars and brightness control (20 to 22); also new, not confirmed yet: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19); no Wi-Fi, sound, calls, sensors or camera yet; next build: internal storage and SD card (23), Wi-Fi (24) |
+| CM 11 | 4.4 | yes, [build3](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build3) (2026-12-28) | boots from the phone, picture, touch, navigation bar and all eight CPU cores work (12 to 16); the GPU driver works, with smooth scrolling, see-through bars and brightness control (20 to 22); also new, not confirmed yet: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19); no Wi-Fi, sound, calls, sensors or camera yet; next build: internal storage and SD card (23), Wi-Fi (24), Moto Settings with the burn-in workaround (25) |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard

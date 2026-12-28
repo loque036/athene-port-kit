@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Moto Settings</string>
+    <string name="display_title">Display</string>
+    <string name="burnin_title">Burn-in workaround</string>
+    <string name="burnin_summary">For panels with burn-in. Limits how bright the pixels get, so the picture is darker.</string>
+</resources>

@@ -23,6 +23,10 @@ $(call inherit-product, device/motorola/athene/gpu.mk)
 # Wi-Fi
 $(call inherit-product, device/motorola/athene/wifi.mk)
 
+# Settings of the G4: burn-in protection
+PRODUCT_PACKAGES += \
+    MotoSettings
+
 # Software renderer, listed in egl.cfg next to the GPU driver
 PRODUCT_PACKAGES += \
     libGLES_android

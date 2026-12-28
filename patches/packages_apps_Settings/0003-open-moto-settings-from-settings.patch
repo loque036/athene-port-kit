@@ -1,0 +1,21 @@
+diff --git a/res/xml/settings_headers.xml b/res/xml/settings_headers.xml
+index 1a6d3fb..1f7df0a 100644
+--- a/res/xml/settings_headers.xml
++++ b/res/xml/settings_headers.xml
+@@ -155,6 +155,16 @@
+         android:fragment="com.android.settings.DisplaySettings"
+         android:title="@string/display_settings" />
+ 
++    <!-- Moto Settings of the Moto G4 -->
++    <header
++        android:icon="@drawable/ic_settings_gestures"
++        android:title="Moto Settings">
++        <intent
++            android:action="android.intent.action.MAIN"
++            android:targetPackage="com.moto.settings"
++            android:targetClass="com.moto.settings.MotoSettings" />
++    </header>
++
+     <!-- Buttons -->
+     <header
+         settings:includeXmlForSearch="@xml/button_settings"

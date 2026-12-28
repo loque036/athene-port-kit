@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/display_title">
+        <SwitchPreference
+            android:key="display_burnin"
+            android:defaultValue="false"
+            android:title="@string/burnin_title"
+            android:summary="@string/burnin_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>
