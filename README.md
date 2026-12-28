@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build3:_GPU_driver_works-orange)
+![Status](https://img.shields.io/badge/status-build4:_Wi--Fi_works-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,30 +22,27 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build3](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build3) (2026-12-28) | early test build, see below |
+| CM 11 | 4.4 | yes, [build4](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build4) (2026-12-28) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build3 (2026-12-28), checked on an XT1622. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start**: from the phone's own storage (10, 11) | **Wi-Fi**: in the next build (24) |
-| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Settings → Apps**: crashes, and apps have no shared storage; fixed in the next build, with SD card support (23) |
-| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
-| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Sound** |
-| **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Bluetooth** |
-| **Vibration** | **Mobile network**: calls, SMS and data |
-| **USB**: adb (9) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
-|  | **SD card**: the phone froze and shut down once when a card was inserted while it was on. Two later tries, with the card in at startup, worked; being investigated |
-|  | **Codec list**: missing, so apps that play video can crash; fixed in the next build (27) |
-|  | **GPS**: no driver yet, so apps find no GPS hardware |
-|  | **Clock**: shows a date in 1971 |
-|  | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
+| **Start**: from the phone's own storage in under 30 seconds (10, 11) | **Sound** |
+| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Bluetooth** |
+| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Mobile network**: calls, SMS and data |
+| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **GPS**: no driver yet, so apps find no GPS hardware |
+| **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
+| **Storage**: internal storage and SD card (23) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
+| **Moto Settings** with the burn-in workaround (25) | **SD card, inserting it while the phone is on**: froze and shut down the phone once on build3, worked in two later tries; being investigated |
+| **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 |
+| **Software codecs** for apps (27) | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
+| **Vibration** |  |
+| **USB**: adb (9) |  |
 
-Not confirmed yet: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19). FM radio, the flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app and are not looked into yet.
-
-Next build: internal storage and SD card (23), Wi-Fi (24), Moto Settings with the burn-in workaround (25), the original CyanogenMod boot animation (26), codec list for apps (27).
+Not confirmed yet: boot animation (17, 26), CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct. FM radio, the flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
 
 ## Why it is hard
 
@@ -76,8 +73,8 @@ docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
 1. The 3.10 kernel built as 32-bit from Motorola's own 32-bit `athene_defconfig`, plus the log and
    alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
 2. A minimal device tree for the first boot (2, 8, 9). SELinux is permissive for now.
-3. Done after that: touch and GPU.
-4. Now, one at a time: Wi-Fi, sound, Bluetooth, calls, GPS, sensors, cameras, clock. Then make it stable.
+3. Done after that: touch, GPU, storage and Wi-Fi.
+4. Now, one at a time: sound, Bluetooth, calls, GPS, sensors, cameras, clock. Then make it stable.
 
 ## Building (so far)
 
