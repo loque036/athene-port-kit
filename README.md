@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-not_booting_yet-lightgrey)
+![Status](https://img.shields.io/badge/status-builds,_not_booted_yet-yellow)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | not yet | 32-bit kernel and first-boot device tree written, first build queued |
+| CM 11 | 4.4 | not yet | first complete build (boot.img and system.img); two first-boot problems found in it before flashing (8, 9), rebuilding |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard
@@ -51,7 +51,7 @@ docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
 1. The 3.10 kernel built as 32-bit from Motorola's own 32-bit `athene_defconfig`, plus the log and
    alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
 2. A minimal device tree: adb from the start, the screen drawn by the CPU (software GLES), no
-   vendor blobs (2). SELinux is permissive for now.
+   vendor blobs (2, 8, 9). SELinux is permissive for now.
 3. After that: GPU, touch, Wi-Fi, sound, calls, one at a time.
 
 ## Building (so far)
