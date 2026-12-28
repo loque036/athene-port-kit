@@ -15,6 +15,8 @@ prebuilts/misc/linux-x86/ccache/ccache -M 8G >/dev/null
 # not in a pipe: lunch must set the product in this shell
 lunch cm_athene-${VARIANT:-userdebug} >/tmp/lunch.txt 2>&1; tail -18 /tmp/lunch.txt
 [ "$TARGET_PRODUCT" = cm_athene ] || { echo "lunch failed: $TARGET_PRODUCT"; echo "EXIT=1"; exit 1; }
+# make does not notice changed properties: without this, build.prop and default.prop stay as they were
+rm -f out/target/product/athene/system/build.prop out/target/product/athene/root/default.prop
 echo "##### make $(date '+%F %T')"
 make -k -j${JOBS:-3} ${TARGETS:-bootimage systemimage} 2>&1; rc=$?
 ls -l out/target/product/athene/*.img; echo "EXIT=$rc $(date '+%F %T')"; exit $rc
