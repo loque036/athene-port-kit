@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes (first boot 2026-12-28) | boots fully with adb; the picture is slanted and slow, SystemUI crashes; no touch, Wi-Fi, sound or calls yet |
+| CM 11 | 4.4 | yes, [build1](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build1) (2026-12-28) | boots fully with adb; the picture is slanted and slow, SystemUI crashes; no touch, Wi-Fi, sound or calls yet |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard
