@@ -3,4 +3,7 @@
     <!-- No GPU driver yet: the wallpaper and the screen-off animation must not use OpenGL ES 2.
          Goes away with the GPU driver. -->
     <bool name="config_avoidGfxAccel">true</bool>
+    <!-- No physical Home, Back, Menu or Search keys: show the navigation bar -->
+    <bool name="config_showNavigationBar">true</bool>
+    <integer name="config_deviceHardwareKeys">0</integer>
 </resources>
