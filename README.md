@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | not yet | tree synced, build environment ready |
+| CM 11 | 4.4 | not yet | 32-bit kernel and first-boot device tree written, first build queued |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard
@@ -38,10 +38,21 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 ## Layout
 
 ```
-scripts/     athene-cm11-sync.sh (source sync)
+kernel/      patches/: our changes on top of Moto-G4-Plus-CAF's 3.10 kernel (branch main)
+scripts/     athene-cm11-sync.sh (source sync), athene-cm11-kernel.sh (32-bit kernel),
+             athene-cm11-build.sh (boot.img and system.img)
+device/      motorola/athene: the CM 11 device tree (first boot: adb and a software-drawn screen)
 tools/       server/Dockerfile.athene-cm11 (Ubuntu 14.04, Java 7, make 3.81, Python 2.7)
 docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
 ```
+
+## First goal: first boot
+
+1. The 3.10 kernel built as 32-bit from Motorola's own 32-bit `athene_defconfig`, plus the log and
+   alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
+2. A minimal device tree: adb from the start, the screen drawn by the CPU (software GLES), no
+   vendor blobs (2). SELinux is permissive for now.
+3. After that: GPU, touch, Wi-Fi, sound, calls, one at a time.
 
 ## Building (so far)
 
