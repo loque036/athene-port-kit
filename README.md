@@ -38,7 +38,7 @@ Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | **Storage**: internal storage and SD card (23) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
 | **Moto Settings** with the burn-in workaround (25) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4; cause unknown |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
-| **Software codecs** for apps (27) | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
+| **Software codecs** for apps (27); build4 can crash apps that use them, fixed for build5 (29) | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 

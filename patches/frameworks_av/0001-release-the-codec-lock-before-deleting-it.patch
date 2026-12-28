@@ -1,0 +1,32 @@
+diff --git a/media/libstagefright/omx/OMXNodeInstance.cpp b/media/libstagefright/omx/OMXNodeInstance.cpp
+index bcc1462..b101860 100644
+--- a/media/libstagefright/omx/OMXNodeInstance.cpp
++++ b/media/libstagefright/omx/OMXNodeInstance.cpp
+@@ -266,16 +266,21 @@ status_t OMXNodeInstance::freeNode(OMXMaster *master) {
+             break;
+     }
+ 
++    OMX_ERRORTYPE err;
++    {
++        // mLock is a member: it has to be released before "delete this" below,
++        // or the unlock writes into freed memory and corrupts the heap.
+ #ifndef SKIP_CVE_2017_13154
+-    Mutex::Autolock _l(mLock);
++        Mutex::Autolock _l(mLock);
+ #endif
+ 
+-    ALOGV("calling destroyComponentInstance");
+-    OMX_ERRORTYPE err = master->destroyComponentInstance(
+-            static_cast<OMX_COMPONENTTYPE *>(mHandle));
+-    ALOGV("destroyComponentInstance returned err %d", err);
++        ALOGV("calling destroyComponentInstance");
++        err = master->destroyComponentInstance(
++                static_cast<OMX_COMPONENTTYPE *>(mHandle));
++        ALOGV("destroyComponentInstance returned err %d", err);
+ 
+-    mHandle = NULL;
++        mHandle = NULL;
++    }
+ 
+     if (err != OMX_ErrorNone) {
+         ALOGE("FreeHandle FAILED with error 0x%08x.", err);
