@@ -1,0 +1,13 @@
+diff --git a/minui/graphics_overlay.c b/minui/graphics_overlay.c
+index 7e00bc4..f0f1d77 100644
+--- a/minui/graphics_overlay.c
++++ b/minui/graphics_overlay.c
+@@ -161,7 +161,7 @@ int alloc_ion_mem(unsigned int size)
+     ionAllocData.flags = 0;
+     ionAllocData.len = size;
+     ionAllocData.align = sysconf(_SC_PAGESIZE);
+-    ionAllocData.heap_mask =
++    ionAllocData.heap_id_mask =
+             ION_HEAP(ION_IOMMU_HEAP_ID) |
+             ION_HEAP(ION_SYSTEM_CONTIG_HEAP_ID);
+ 
