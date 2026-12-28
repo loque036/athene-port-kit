@@ -20,7 +20,7 @@ step "projects: $(repo list | wc -l)"
 # our changes to the platform: patches/<project with _ for />/NNNN-*.patch, mounted at /patches
 for d in /patches/*/; do
   [ -d "$d" ] || continue
-  p=$(basename "$d"); p=${p/_/\/}
+  p=$(basename "$d"); p=${p//_/\/}
   for f in "$d"*.patch; do step "patch $p: $(basename "$f")"; git -C "$p" apply "$f" || exit 1; done
 done
 du -sh /src
