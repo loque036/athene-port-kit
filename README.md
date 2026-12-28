@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build2:_picture_and_touch_work-orange)
+![Status](https://img.shields.io/badge/status-build3:_GPU_driver_works-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,7 +22,7 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build2](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build2) (2026-12-28) | boots from the phone, picture, touch, screen off and on, navigation bar and all eight CPU cores work (12 to 16); very slow without a GPU driver; no Wi-Fi, sound, calls or camera yet; next build: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19), GPU driver (20, 21) |
+| CM 11 | 4.4 | yes, [build3](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build3) (2026-12-28) | boots from the phone, picture, touch, navigation bar and all eight CPU cores work (12 to 16); the GPU driver works, with smooth scrolling, see-through bars and brightness control (20 to 22); also new, not confirmed yet: boot animation (17), CyanogenMod name in Settings and setup (18), statistics off by default (19); no Wi-Fi, sound, calls, sensors or camera yet |
 | CM 12.1 | 5.1 | not started | after CM 11 |
 
 ## Why it is hard
@@ -43,7 +43,7 @@ scripts/     athene-cm11-sync.sh (source sync), athene-cm11-kernel.sh (32-bit ke
              athene-cm11-build.sh (boot.img and system.img), athene-cm11-repack.sh (boot.img only),
              athene-cm11-gpu-driver.sh (fetches the closed Adreno driver into the synced tree)
 patches/     changes to the CM 11 platform, one folder per project; the sync script applies them
-device/      motorola/athene: the CM 11 device tree (first boot: adb and a software-drawn screen)
+device/      motorola/athene: the CM 11 device tree (display and GPU driver, touch, adb)
 tools/       server/Dockerfile.athene-cm11 (Ubuntu 14.04, Java 7, make 3.81, Python 2.7)
 docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
 ```
