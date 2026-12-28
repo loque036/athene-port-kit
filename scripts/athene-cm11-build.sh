@@ -7,7 +7,10 @@ Z=/kout/arch/arm/boot/zImage; P=device/motorola/athene/prebuilt
 cp $Z $P/zImage && [ -s $P/dt.img ] || { echo "no $P/dt.img"; echo "EXIT=1"; exit 1; }
 export USE_CCACHE=1 CCACHE_DIR=/ccache BUILD_USERNAME=builder BUILD_HOSTNAME=athene LC_ALL=C
 prebuilts/misc/linux-x86/ccache/ccache -M 8G >/dev/null
-. build/envsetup.sh >/dev/null 2>&1; lunch cm_athene-${VARIANT:-userdebug} 2>/dev/null | tail -18
+. build/envsetup.sh >/dev/null 2>&1
+# not in a pipe: lunch must set the product in this shell
+lunch cm_athene-${VARIANT:-userdebug} >/tmp/lunch.txt 2>&1; tail -18 /tmp/lunch.txt
+[ "$TARGET_PRODUCT" = cm_athene ] || { echo "lunch failed: $TARGET_PRODUCT"; echo "EXIT=1"; exit 1; }
 echo "##### make $(date '+%F %T')"
 make -j${JOBS:-3} ${TARGETS:-bootimage systemimage} 2>&1; rc=$?
 ls -l out/target/product/athene/*.img; echo "EXIT=$rc $(date '+%F %T')"; exit $rc
