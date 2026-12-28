@@ -27,6 +27,10 @@ $(call inherit-product, device/motorola/athene/wifi.mk)
 PRODUCT_PACKAGES += \
     MotoSettings
 
+# The list of codecs for apps (software codecs for now)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media_codecs.xml:system/etc/media_codecs.xml
+
 # Software renderer, listed in egl.cfg next to the GPU driver
 PRODUCT_PACKAGES += \
     libGLES_android
