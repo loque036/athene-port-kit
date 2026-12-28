@@ -1,0 +1,18 @@
+diff --git a/media/libstagefright/ACodec.cpp b/media/libstagefright/ACodec.cpp
+index 7e31dfb..0a9f5a3 100755
+--- a/media/libstagefright/ACodec.cpp
++++ b/media/libstagefright/ACodec.cpp
+@@ -1958,6 +1958,13 @@ status_t ACodec::setupVideoDecoder(
+             return err;
+     }
+ 
++    // ExtendedCodec answers with the QCOM number for HEVC, the FFmpeg
++    // component registers the OpenMAX one.
++    if (!strcasecmp(MEDIA_MIMETYPE_VIDEO_HEVC, mime)
++            && !strncmp("OMX.ffmpeg.", mComponentName.c_str(), 11)) {
++        compressionFormat = OMX_VIDEO_CodingHEVC;
++    }
++
+     err = setVideoPortFormatType(
+             kPortIndexInput, compressionFormat, OMX_COLOR_FormatUnused);
+ 
