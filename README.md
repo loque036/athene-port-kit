@@ -30,19 +30,19 @@ Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start**: from the phone's own storage in under 30 seconds (10, 11) | **Sound** |
+| **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Sound** |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Bluetooth** |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Mobile network**: calls, SMS and data |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **GPS**: no driver yet, so apps find no GPS hardware |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
 | **Storage**: internal storage and SD card (23) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
-| **Moto Settings** with the burn-in workaround (25) | **SD card, inserting it while the phone is on**: froze and shut down the phone once on build3, worked in two later tries; being investigated |
+| **Moto Settings** with the burn-in workaround (25) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4; cause unknown |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27) | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 
-Not confirmed yet: boot animation (17, 26), CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct. FM radio, the flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
+Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct. FM radio, the flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
 
 ## Why it is hard
 
