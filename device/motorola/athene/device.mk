@@ -26,10 +26,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.opengles.version=65537 \
     debug.sf.nobootanimation=1
 
-# adb from the first second: needed until the screen works
+# adb from the first second: needed until the screen works. The build adds
+# persist.sys.usb.config=adb itself; set here too, it becomes "adb,adb", which no init rule knows
 ADDITIONAL_DEFAULT_PROPERTIES += \
     ro.secure=0 \
-    ro.adb.secure=0 \
-    persist.sys.usb.config=adb
+    ro.adb.secure=0
 
 $(call inherit-product, frameworks/native/build/phone-xxhdpi-2048-dalvik-heap.mk)
