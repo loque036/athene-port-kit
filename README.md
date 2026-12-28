@@ -37,7 +37,7 @@ Status of build3 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Bluetooth** |
 | **Vibration** | **Mobile network**: calls, SMS and data |
 | **USB**: adb (9) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
-|  | **SD card**: the phone froze and shut down when a card was inserted while it was on; being investigated |
+|  | **SD card**: the phone froze and shut down once when a card was inserted while it was on. Two later tries, with the card in at startup, worked; being investigated |
 |  | **Codec list**: missing, so apps that play video can crash; fixed in the next build (27) |
 |  | **GPS**: no driver yet, so apps find no GPS hardware |
 |  | **Clock**: shows a date in 1971 |
