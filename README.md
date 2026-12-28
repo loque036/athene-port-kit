@@ -37,7 +37,7 @@ Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
 | **Storage**: internal storage and SD card (23) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
 | **Moto Settings** with the burn-in workaround (25) | **SD card, inserting it while the phone is on**: froze and shut down the phone once on build3, worked in two later tries; being investigated |
-| **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 |
+| **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27) | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Vibration** |  |
 | **USB**: adb (9) |  |
