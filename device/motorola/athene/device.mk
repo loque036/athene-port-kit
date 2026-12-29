@@ -30,6 +30,9 @@ $(call inherit-product, device/motorola/athene/fm.mk)
 # Bluetooth
 $(call inherit-product, device/motorola/athene/bluetooth.mk)
 
+# Sensors
+$(call inherit-product, device/motorola/athene/sensors.mk)
+
 # Settings of the G4: burn-in protection
 PRODUCT_PACKAGES += \
     MotoSettings

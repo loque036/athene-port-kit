@@ -30,6 +30,7 @@ on post-fs-data
     mkdir /data/misc/dhcp 0770 dhcp dhcp
     mkdir /data/hostapd 0770 system wifi
     mkdir /data/misc/audio 0770 media audio
+    mkdir /data/misc/sensorhub 0770 system system
     setprop installd.post_fs_data_ready 1
 
 on boot
