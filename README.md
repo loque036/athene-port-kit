@@ -31,7 +31,7 @@ Status of build8 (2026-12-29), checked on an XT1622. What did not change since a
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
-| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **GPS**: the receiver starts and takes orbit data, but it found no satellites indoors; a test outside is still to come (38) |
+| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **GPS**: the receiver starts and takes orbit data, but it found no satellites indoors; a test outside is still to come (38, 39) |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** are not there yet |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
