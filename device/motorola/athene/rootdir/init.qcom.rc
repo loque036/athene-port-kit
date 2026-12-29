@@ -3,6 +3,7 @@ import init.qcom.usb.rc
 
 on early-init
     mkdir /firmware 0771 system system
+    mkdir /fsg 0755 root root
     mkdir /persist 0771 system system
 
 on init
@@ -21,6 +22,8 @@ on init
 
 on fs
     mount_all fstab.qcom
+    # radio profiles of the modem; noload: nothing is ever written there
+    mount ext4 /dev/block/platform/soc.0/7824900.sdhci/by-name/fsg /fsg ro nosuid nodev noload
 
 on post-fs-data
     mkdir /data/media 0770 media_rw media_rw
@@ -31,6 +34,8 @@ on post-fs-data
     mkdir /data/hostapd 0770 system wifi
     mkdir /data/misc/audio 0770 media audio
     mkdir /data/misc/sensorhub 0770 system system
+    # what the modem writes; its own files in /persist stay as they are
+    mkdir /data/misc/modem 0700 root root
     setprop installd.post_fs_data_ready 1
 
 on boot
@@ -154,3 +159,7 @@ service sensorhub_start /system/bin/sensorhub_start
     user system
     group system
     oneshot
+
+# The modem, for GPS: starts it and serves its settings and files
+service modem_start /system/bin/modem_start
+    class main

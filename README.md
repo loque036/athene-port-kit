@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build7:_Bluetooth_works-orange)
+![Status](https://img.shields.io/badge/status-build8:_sensors_work-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,17 +22,17 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build7](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261229-build7) (2026-12-29) | early test build, see below |
+| CM 11 | 4.4 | yes, [build8](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261229-build8) (2026-12-29) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build7 (2026-12-29), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build8 (2026-12-29), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
-| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **GPS**: no driver yet, so apps find no GPS hardware |
-| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Sensors**: no rotation or auto-brightness on build7; the driver (36) comes with the next build. No Moto Actions yet |
+| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **GPS**: the receiver starts and takes orbit data, but it found no satellites indoors; a test outside is still to come (38) |
+| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** are not there yet |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
@@ -43,10 +43,11 @@ Status of build7 (2026-12-29), checked on an XT1622. What did not change since a
 | **Headphone jack**: headphones, their microphone and button; sound moves over and back (33) |  |
 | **Bluetooth**: on and off, search, pairing, music, file transfer, internet sharing (34, 35) |  |
 | **FM radio** with headphones, which are its antenna (32, 33) |  |
+| **Sensors**: accelerometer and light sensor, automatic brightness (36) |  |
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 
-Tap sounds are missing while a Bluetooth headset is connected; the fix (37) comes with the next build.
+Not tested yet on build8: rotation, proximity, steps and gestures (36), and tap sounds while a Bluetooth headset is connected (37).
 
 Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. The flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
 
@@ -80,7 +81,7 @@ docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
    alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
 2. A minimal device tree for the first boot (2, 8, 9). SELinux is permissive for now.
 3. Done after that: touch, GPU, storage, Wi-Fi and sound.
-4. Now, one at a time: headphone jack and FM radio, Bluetooth, calls, GPS, sensors, cameras, clock. Then make it stable.
+4. Now, one at a time: sensors, GPS, cameras, clock. Then make it stable; calls come last.
 
 ## Building (so far)
 
