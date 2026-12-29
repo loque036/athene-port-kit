@@ -1,0 +1,14 @@
+diff --git a/services/audioflinger/Threads.cpp b/services/audioflinger/Threads.cpp
+index a055dc5..2d88e24 100644
+--- a/services/audioflinger/Threads.cpp
++++ b/services/audioflinger/Threads.cpp
+@@ -1351,7 +1351,8 @@ sp<AudioFlinger::PlaybackThread::Track> AudioFlinger::PlaybackThread::createTrac
+             minBufCount = 2;
+         }
+         size_t minFrameCount = mNormalFrameCount * minBufCount;
+-        if (frameCount < minFrameCount) {
++        // A shared buffer has a fixed size: a larger frame count is rejected later.
++        if (sharedBuffer == 0 && frameCount < minFrameCount) {
+             frameCount = minFrameCount;
+         }
+       }

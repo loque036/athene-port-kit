@@ -46,6 +46,8 @@ Status of build7 (2026-12-29), checked on an XT1622. What did not change since a
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 
+Tap sounds are missing while a Bluetooth headset is connected; the fix (37) comes with the next build.
+
 Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. The flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
 
 ## Why it is hard
