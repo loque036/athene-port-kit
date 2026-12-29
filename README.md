@@ -50,7 +50,7 @@ Status of build8 (2026-12-29), checked on an XT1622. What did not change since a
 
 Not tested yet on build8: tap sounds while a Bluetooth headset is connected (37).
 
-Coming in build9, not tested yet: orbit data after a reset of the GPS (40), flashlight (41), Moto Actions (42).
+Coming in build9, not tested yet: orbit data after a reset of the GPS (40), flashlight (41), Moto Actions (42), notification LED (43).
 
 Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. The flashlight and hardware video codecs have not been set up.
 

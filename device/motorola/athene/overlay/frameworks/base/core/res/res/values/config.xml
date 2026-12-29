@@ -12,6 +12,9 @@
     <string-array translatable="false" name="config_tether_bluetooth_regexs">
         <item>"bt-pan"</item>
     </string-array>
+    <!-- Notification LED: one colour, white -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
+    <bool name="config_multiColorNotificationLed">false</bool>
     <!-- Automatic brightness: lux steps and curve of the LineageOS builds, as backlight values -->
     <bool name="config_automatic_brightness_available">true</bool>
     <integer-array name="config_autoBrightnessLevels">

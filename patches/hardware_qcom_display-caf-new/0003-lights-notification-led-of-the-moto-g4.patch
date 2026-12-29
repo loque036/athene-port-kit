@@ -1,0 +1,58 @@
+diff --git a/liblight/lights.c b/liblight/lights.c
+index 1aa0b58..94c2418 100644
+--- a/liblight/lights.c
++++ b/liblight/lights.c
+@@ -49,6 +49,13 @@ char const*const GREEN_LED_FILE
+ char const*const BLUE_LED_FILE
+         = "/sys/class/leds/blue/brightness";
+ 
++/* The only LED of the Moto G4: white */
++char const*const WHITE_LED_FILE
++        = "/sys/class/leds/charging/brightness";
++
++char const*const WHITE_BLINK_FILE
++        = "/sys/class/leds/charging/blink";
++
+ char const*const LCD_FILE
+         = "/sys/class/leds/lcd-backlight/brightness";
+ 
+@@ -96,6 +103,29 @@ write_int(char const* path, int value)
+     }
+ }
+ 
++/* Returns 0 when there is no such LED */
++static int
++set_white_led(struct light_state_t const* state, int onMS, int offMS)
++{
++    char buffer[32];
++    int fd, bytes, lit = (state->color & 0x00ffffff) != 0;
++
++    fd = open(WHITE_BLINK_FILE, O_WRONLY);
++    if (fd < 0)
++        return 0;
++    /* on and off time in ms; 0,0 stops the blinking and switches the LED off */
++    if (lit && onMS > 0 && offMS > 0)
++        bytes = snprintf(buffer, sizeof(buffer), "%d,%d", onMS, offMS);
++    else
++        bytes = snprintf(buffer, sizeof(buffer), "0,0");
++    if (write(fd, buffer, (size_t)bytes) < 0)
++        ALOGE("cannot set %s: %s", WHITE_BLINK_FILE, strerror(errno));
++    close(fd);
++    if (lit && !(onMS > 0 && offMS > 0))
++        write_int(WHITE_LED_FILE, 255);
++    return 1;
++}
++
+ static int
+ is_lit(struct light_state_t const* state)
+ {
+@@ -150,6 +180,9 @@ set_speaker_light_locked(struct light_device_t* dev,
+             break;
+     }
+ 
++    if (set_white_led(state, onMS, offMS))
++        return 0;
++
+     colorRGB = state->color;
+ 
+ #if 0
