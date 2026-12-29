@@ -1,0 +1,83 @@
+diff --git a/hal/msm8916/hw_info.c b/hal/msm8916/hw_info.c
+index 723881f..1fb7ca8 100644
+--- a/hal/msm8916/hw_info.c
++++ b/hal/msm8916/hw_info.c
+@@ -167,6 +167,12 @@ static void update_hardware_info_8x16(struct hardware_info *hw_info, const char
+         hw_info->snd_devices = NULL;
+         hw_info->num_snd_devices = 0;
+         strlcpy(hw_info->dev_extn, "", sizeof(hw_info->dev_extn));
++    } else if (!strcmp(snd_card_name, "msm8952-cs35l34-snd-card")) {
++        strlcpy(hw_info->type, "", sizeof(hw_info->type));
++        strlcpy(hw_info->name, "msm8952", sizeof(hw_info->name));
++        hw_info->snd_devices = NULL;
++        hw_info->num_snd_devices = 0;
++        strlcpy(hw_info->dev_extn, "", sizeof(hw_info->dev_extn));
+     } else if (!strcmp(snd_card_name, "msm8939-snd-card-skuk")) {
+         strlcpy(hw_info->type, "skuk", sizeof(hw_info->type));
+         strlcpy(hw_info->name, "msm8939", sizeof(hw_info->name));
+@@ -184,7 +190,8 @@ void *hw_info_init(const char *snd_card_name)
+ 
+     hw_info = malloc(sizeof(struct hardware_info));
+ 
+-    if(strstr(snd_card_name, "msm8x16") || strstr(snd_card_name, "msm8939")) {
++    if(strstr(snd_card_name, "msm8x16") || strstr(snd_card_name, "msm8939") ||
++            strstr(snd_card_name, "msm8952")) {
+         ALOGV("8x16 - variant soundcard");
+         update_hardware_info_8x16(hw_info, snd_card_name);
+     } else {
+diff --git a/hal/msm8916/platform.c b/hal/msm8916/platform.c
+index eb845b0..b1de2a2 100644
+--- a/hal/msm8916/platform.c
++++ b/hal/msm8916/platform.c
+@@ -104,6 +104,10 @@ typedef void (*acdb_send_audio_cal_t)(int, int);
+ typedef void (*acdb_send_voice_cal_t)(int, int);
+ typedef int (*acdb_reload_vocvoltable_t)(int);
+ 
++/* Moto G4: speaker and earpiece are behind a CS35L34 amplifier on the quinary
++ * MI2S, everything else is on the codec */
++static bool cirrus_backend = false;
++
+ struct platform_data {
+     struct audio_device *adev;
+     bool fluence_in_spkr_mode;
+@@ -631,6 +635,7 @@ void *platform_init(struct audio_device *adev)
+         ALOGV("%s: snd_card_name: %s", __func__, snd_card_name);
+ 
+         my_data->hw_info = hw_info_init(snd_card_name);
++        cirrus_backend = !strcmp(snd_card_name, "msm8952-cs35l34-snd-card");
+         if (!my_data->hw_info) {
+             ALOGE("%s: Failed to init hardware info", __func__);
+         } else {
+@@ -792,8 +797,32 @@ int platform_get_snd_device_name_extn(void *platform, snd_device_t snd_device,
+     return 0;
+ }
+ 
++static const char *cirrus_backend_name(snd_device_t snd_device)
++{
++    switch (snd_device) {
++    case SND_DEVICE_OUT_HANDSET:
++    case SND_DEVICE_OUT_SPEAKER:
++    case SND_DEVICE_OUT_SPEAKER_REVERSE:
++    case SND_DEVICE_OUT_SPEAKER_PROTECTED:
++    case SND_DEVICE_OUT_VOICE_HANDSET:
++    case SND_DEVICE_OUT_VOICE_SPEAKER:
++    case SND_DEVICE_OUT_VOICE_TTY_HCO_HANDSET:
++    case SND_DEVICE_OUT_ANC_HANDSET:
++        return " cirrus";
++    case SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES:
++        return " cirrus-and-headphones";
++    default:
++        return NULL;
++    }
++}
++
+ void platform_add_backend_name(char *mixer_path, snd_device_t snd_device)
+ {
++    if (cirrus_backend && cirrus_backend_name(snd_device) != NULL) {
++        strlcat(mixer_path, cirrus_backend_name(snd_device), MIXER_PATH_MAX_LENGTH);
++        return;
++    }
++
+     if (snd_device == SND_DEVICE_IN_BT_SCO_MIC)
+         strlcat(mixer_path, " bt-sco", MIXER_PATH_MAX_LENGTH);
+     else if (snd_device == SND_DEVICE_IN_BT_SCO_MIC_WB)

@@ -30,7 +30,7 @@ Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Sound** |
+| **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Headphone jack** on build5: plugging in is not noticed, so sound stays on the speaker |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Bluetooth** |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Mobile network**: calls, SMS and data |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **GPS**: no driver yet, so apps find no GPS hardware |
@@ -39,6 +39,7 @@ Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | **Moto Settings** with the burn-in workaround (25) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4; cause unknown |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27); build4 can crash apps that use them, fixed for build5 (29), as is the HEVC decoder (30) | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
+| **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 

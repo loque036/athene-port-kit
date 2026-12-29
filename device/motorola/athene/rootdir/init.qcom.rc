@@ -29,6 +29,7 @@ on post-fs-data
     mkdir /data/misc/wifi/wpa_supplicant 0770 wifi wifi
     mkdir /data/misc/dhcp 0770 dhcp dhcp
     mkdir /data/hostapd 0770 system wifi
+    mkdir /data/misc/audio 0770 media audio
     setprop installd.post_fs_data_ready 1
 
 on boot
@@ -36,6 +37,8 @@ on boot
     write /sys/class/leds/lcd-backlight/brightness 120
     # colour limits, for the burn-in protection in Moto Settings
     chown system system /sys/devices/platform/kcal_ctrl.0/kcal
+    # start the sound processor: the sound card appears when it runs
+    write /sys/kernel/boot_adsp/boot 1
     # the bootloader starts only cores 0 and 4 to 7
     write /sys/devices/system/cpu/cpu1/online 1
     write /sys/devices/system/cpu/cpu2/online 1

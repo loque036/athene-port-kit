@@ -45,7 +45,10 @@ USE_OPENGL_RENDERER := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl.cfg
 
-BOARD_USES_GENERIC_AUDIO := true
+# Sound: the CAF driver, the only one in CM 11 that knows the msm8916 platform
+BOARD_USES_ALSA_AUDIO := true
+TARGET_QCOM_AUDIO_VARIANT := caf
+
 USE_CAMERA_STUB := true
 
 TARGET_RECOVERY_FSTAB := $(LOCAL_PATH)/rootdir/fstab.qcom
