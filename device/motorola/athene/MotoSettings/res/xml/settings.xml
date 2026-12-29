@@ -7,4 +7,16 @@
             android:title="@string/burnin_title"
             android:summary="@string/burnin_summary" />
     </PreferenceCategory>
+    <PreferenceCategory android:title="@string/actions_title">
+        <SwitchPreference
+            android:key="gesture_chop_chop"
+            android:defaultValue="true"
+            android:title="@string/chop_chop_title"
+            android:summary="@string/chop_chop_summary" />
+        <SwitchPreference
+            android:key="gesture_flip_to_mute"
+            android:defaultValue="false"
+            android:title="@string/flip_title"
+            android:summary="@string/flip_summary" />
+    </PreferenceCategory>
 </PreferenceScreen>

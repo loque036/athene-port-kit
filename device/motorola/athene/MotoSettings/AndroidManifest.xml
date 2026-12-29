@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Moto Settings of the LineageOS builds, rewritten for Android 4.4. Opened from Settings -->
+<!-- Moto Settings and Moto Actions of the LineageOS builds, rewritten for Android 4.4. Opened from Settings -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.moto.settings"
     android:sharedUserId="android.uid.system">
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <application android:icon="@drawable/ic_launcher"
+    <application android:name=".MotoApplication" android:persistent="true"
+        android:icon="@drawable/ic_launcher"
         android:label="@string/app_name" android:allowBackup="true">
         <activity android:name=".MotoSettings" android:exported="true"
             android:theme="@android:style/Theme.Holo" />

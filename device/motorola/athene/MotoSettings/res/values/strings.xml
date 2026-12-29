@@ -4,4 +4,9 @@
     <string name="display_title">Display</string>
     <string name="burnin_title">Burn-in workaround</string>
     <string name="burnin_summary">For panels with burn-in. Limits how bright the pixels get, so the picture is darker.</string>
+    <string name="actions_title">Moto Actions</string>
+    <string name="chop_chop_title">Chop-chop</string>
+    <string name="chop_chop_summary">Make a chopping motion twice to switch the flashlight on or off</string>
+    <string name="flip_title">Flip to silence</string>
+    <string name="flip_summary">Put the phone face down to silence notifications and calls</string>
 </resources>
