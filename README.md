@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build4:_Wi--Fi_works-orange)
+![Status](https://img.shields.io/badge/status-build5:_sound_works-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,11 +22,11 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build4](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build4) (2026-12-28) | early test build, see below |
+| CM 11 | 4.4 | yes, [build5](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build5) (2026-12-28) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build5 (2026-12-28), checked on an XT1622. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
@@ -36,9 +36,9 @@ Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **GPS**: no driver yet, so apps find no GPS hardware |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
 | **Storage**: internal storage and SD card (23) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
-| **Moto Settings** with the burn-in workaround (25) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4; cause unknown |
+| **Moto Settings** with the burn-in workaround (25) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
-| **Software codecs** for apps (27); build4 can crash apps that use them, fixed for build5 (29), as is the HEVC decoder (30) | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
+| **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
 | **Vibration** | **FM radio** on build5: the app is there (32), but it needs headphones as antenna and they are not detected. Through the loudspeaker it is not set up |
 | **USB**: adb (9) |  |
@@ -74,8 +74,8 @@ docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
 1. The 3.10 kernel built as 32-bit from Motorola's own 32-bit `athene_defconfig`, plus the log and
    alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
 2. A minimal device tree for the first boot (2, 8, 9). SELinux is permissive for now.
-3. Done after that: touch, GPU, storage and Wi-Fi.
-4. Now, one at a time: sound, Bluetooth, calls, GPS, sensors, cameras, clock. Then make it stable.
+3. Done after that: touch, GPU, storage, Wi-Fi and sound.
+4. Now, one at a time: headphone jack and FM radio, Bluetooth, calls, GPS, sensors, cameras, clock. Then make it stable.
 
 ## Building (so far)
 
