@@ -39,6 +39,8 @@ on boot
     chown system system /sys/devices/platform/kcal_ctrl.0/kcal
     # start the sound processor: the sound card appears when it runs
     write /sys/kernel/boot_adsp/boot 1
+    # Bluetooth address of the phone, from the bootloader
+    setprop persist.service.bdroid.bdaddr ${ro.boot.btmacaddr}
     # the bootloader starts only cores 0 and 4 to 7
     write /sys/devices/system/cpu/cpu1/online 1
     write /sys/devices/system/cpu/cpu2/online 1

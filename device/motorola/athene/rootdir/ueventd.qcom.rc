@@ -7,3 +7,5 @@
 /dev/wcnss_ctrl           0660   system     system
 /dev/radio0               0660   system     system
 /dev/stml0xx              0660   system     system
+/dev/smd2                 0660   bluetooth  bluetooth
+/dev/smd3                 0660   bluetooth  bluetooth

@@ -49,6 +49,12 @@ BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl.cfg
 BOARD_USES_ALSA_AUDIO := true
 TARGET_QCOM_AUDIO_VARIANT := caf
 
+# Bluetooth: WCN36xx over shared memory; BOARD_BLUETOOTH_QCOM_PRONTO_INIT is ours (patches/hardware_qcom_bt)
+BOARD_HAVE_BLUETOOTH := true
+BOARD_HAVE_BLUETOOTH_QCOM := true
+QCOM_BT_USE_SMD_TTY := true
+BOARD_BLUETOOTH_QCOM_PRONTO_INIT := true
+
 # FM radio
 TARGET_QCOM_NO_FM_FIRMWARE := true
 USE_CAMERA_STUB := true

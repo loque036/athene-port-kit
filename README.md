@@ -31,7 +31,7 @@ Status of build5 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Headphone jack** on build5: plugging in is not noticed, so sound stays on the speaker. Fixed for build6 (33) |
-| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Bluetooth** |
+| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Bluetooth**: a first version is written for build6 (34), not tested yet |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Mobile network**: calls, SMS and data |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **GPS**: no driver yet, so apps find no GPS hardware |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
