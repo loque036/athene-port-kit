@@ -1,0 +1,19 @@
+diff --git a/jni/android_hardware_fm.cpp b/jni/android_hardware_fm.cpp
+index 1dd25d2..79a607c 100644
+--- a/jni/android_hardware_fm.cpp
++++ b/jni/android_hardware_fm.cpp
+@@ -141,8 +141,14 @@ static jint android_hardware_fmradio_FmReceiverJNI_closeFdNative
+     int cleanup_success = 0;
+     char value = 0, retval =0;
+ 
++#ifndef QCOM_NO_FM_FIRMWARE
+     property_set("ctl.stop", "fm_dl");
+     close(fd);
++#else
++    close(fd);
++    // init closes the connection to the radio chip
++    property_set("hw.fm.mode", "off");
++#endif
+     return FM_JNI_SUCCESS;
+ }
+ 

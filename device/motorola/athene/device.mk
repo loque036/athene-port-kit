@@ -25,6 +25,7 @@ $(call inherit-product, device/motorola/athene/wifi.mk)
 
 # Sound
 $(call inherit-product, device/motorola/athene/audio.mk)
+$(call inherit-product, device/motorola/athene/fm.mk)
 
 # Settings of the G4: burn-in protection
 PRODUCT_PACKAGES += \

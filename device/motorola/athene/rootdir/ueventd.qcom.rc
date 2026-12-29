@@ -5,3 +5,4 @@
 /dev/uhid                 0660   system     net_bt_stack
 /dev/wcnss_wlan           0660   system     system
 /dev/wcnss_ctrl           0660   system     system
+/dev/radio0               0660   system     system

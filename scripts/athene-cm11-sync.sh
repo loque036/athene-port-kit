@@ -20,6 +20,9 @@ step "projects: $(repo list | wc -l)"
 # display HAL that CM 11 used for the MSM8939 (same GPU and display pipes as the MSM8952)
 X=hardware/qcom/display-caf-new; rm -rf $X
 git clone -q -b cm-11.0 https://github.com/LineageOS/android_hardware_qcom_display-caf-new "$X" && git -C "$X" checkout -q 99b51dd || exit 1
+# FM radio: app, helper library and Java library; not in the CM 11 manifest
+X=hardware/qcom/fm; rm -rf $X
+git clone -q -b cm-11.0 https://github.com/LineageOS/android_hardware_qcom_fm "$X" && git -C "$X" checkout -q 5b44962 || exit 1
 # our changes to the platform: patches/<project with _ for />/NNNN-*.patch, mounted at /patches
 for d in /patches/*/; do
   [ -d "$d" ] || continue

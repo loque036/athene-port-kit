@@ -40,10 +40,10 @@ Status of build4 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27); build4 can crash apps that use them, fixed for build5 (29), as is the HEVC decoder (30) | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
-| **Vibration** |  |
+| **Vibration** | **FM radio** on build5: the app is there (32), but it needs headphones as antenna and they are not detected. Through the loudspeaker it is not set up |
 | **USB**: adb (9) |  |
 
-Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct. FM radio, the flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
+Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct. The flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
 
 ## Why it is hard
 

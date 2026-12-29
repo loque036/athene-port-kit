@@ -49,6 +49,8 @@ BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl.cfg
 BOARD_USES_ALSA_AUDIO := true
 TARGET_QCOM_AUDIO_VARIANT := caf
 
+# FM radio
+TARGET_QCOM_NO_FM_FIRMWARE := true
 USE_CAMERA_STUB := true
 
 TARGET_RECOVERY_FSTAB := $(LOCAL_PATH)/rootdir/fstab.qcom
