@@ -552,16 +552,14 @@ static int xtra_init(GpsXtraCallbacks *cb)
     return 0;
 }
 
-/* Predicted orbits, in parts; the modem confirms each one */
-static int xtra_inject(char *data, int length)
+/* Predicted orbits, in parts; the modem confirms each one: 0, or why it refused */
+static int send_orbits(const char *data, int length)
 {
     struct message m;
     struct timespec until;
     uint8_t part[2 + ORBITS_PART];
     int i, parts = (length + ORBITS_PART - 1) / ORBITS_PART, status = 0;
 
-    if (length <= 0 || length > ORBITS_MAX)
-        return -1;
     for (i = 0; i < parts && !status; i++) {
         int n = length - i * ORBITS_PART;
         if (n > ORBITS_PART)
@@ -589,6 +587,24 @@ static int xtra_inject(char *data, int length)
         pthread_mutex_unlock(&lock);
     }
     ALOGI("orbit data: %d bytes, status %d", length, status);
+    return status;
+}
+
+static int xtra_inject(char *data, int length)
+{
+    static pthread_mutex_t one_file = PTHREAD_MUTEX_INITIALIZER;
+    int tries, status = -1;
+
+    if (length <= 0 || length > ORBITS_MAX)
+        return -1;
+    /* A busy modem, for example right after its data was deleted, refuses good files */
+    pthread_mutex_lock(&one_file);
+    for (tries = 0; tries < 3 && status; tries++) {
+        if (tries)
+            sleep(2);
+        status = send_orbits(data, length);
+    }
+    pthread_mutex_unlock(&one_file);
     return status ? -1 : 0;
 }
 
