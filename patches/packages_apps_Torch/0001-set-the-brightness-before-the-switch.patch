@@ -1,0 +1,27 @@
+diff --git a/src/net/cactii/flash2/FlashDevice.java b/src/net/cactii/flash2/FlashDevice.java
+index fa7a76b..8ed3d05 100644
+--- a/src/net/cactii/flash2/FlashDevice.java
++++ b/src/net/cactii/flash2/FlashDevice.java
+@@ -175,9 +175,6 @@ public class FlashDevice {
+                         mFlashDeviceLuminosityWriter2 = new FileWriter(mFlashDeviceLuminosity2);
+                     }
+ 
+-                    mFlashDeviceWriter.write(String.valueOf(mValueOn));
+-                    mFlashDeviceWriter.flush();
+-
+                     switch (mode) {
+                         case ON:
+                             mFlashDeviceLuminosityWriter.write(String.valueOf(mValueLow));
+@@ -241,6 +238,12 @@ public class FlashDevice {
+                             }
+                             break;
+                     }
++                    // The switch comes last: the LED driver of the MSM8952 takes over the
++                    // brightness when the switch is set
++                    if (mode != OFF) {
++                        mFlashDeviceWriter.write(String.valueOf(mValueOn));
++                        mFlashDeviceWriter.flush();
++                    }
+                 } else {
+ 
+                     if (mode != OFF) {

@@ -35,9 +35,10 @@ $(call inherit-product, device/motorola/athene/bluetooth.mk)
 # Sensors
 $(call inherit-product, device/motorola/athene/sensors.mk)
 
-# Settings of the G4: burn-in protection
+# Settings of the G4: burn-in protection and gestures
 PRODUCT_PACKAGES += \
-    MotoSettings
+    MotoSettings \
+    Torch
 
 # The list of codecs for apps (software codecs for now)
 PRODUCT_COPY_FILES += \

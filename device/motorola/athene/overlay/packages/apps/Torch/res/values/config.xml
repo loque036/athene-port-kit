@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two LEDs, at most 200 mA each as a torch. They light when the switch is set -->
+<resources>
+    <string name="flashDevice">/sys/class/leds/led:switch/brightness</string>
+    <string name="flashDeviceLuminosity">/sys/class/leds/led:torch_0/brightness</string>
+    <string name="flashDeviceLuminosity2">/sys/class/leds/led:torch_1/brightness</string>
+    <integer name="valueLow">100</integer>
+    <integer name="valueHigh">200</integer>
+    <integer name="valueDeathRay">200</integer>
+    <bool name="hasHighBrightness">true</bool>
+</resources>

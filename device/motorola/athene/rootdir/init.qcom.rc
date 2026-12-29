@@ -41,6 +41,15 @@ on post-fs-data
 on boot
     # no light HAL yet: a readable, fixed brightness
     write /sys/class/leds/lcd-backlight/brightness 120
+    # notification LED, and the flashlight for the Torch app
+    chown system system /sys/class/leds/charging/brightness
+    chown system system /sys/class/leds/charging/blink
+    chown system camera /sys/class/leds/led:switch/brightness
+    chmod 0664 /sys/class/leds/led:switch/brightness
+    chown system camera /sys/class/leds/led:torch_0/brightness
+    chmod 0664 /sys/class/leds/led:torch_0/brightness
+    chown system camera /sys/class/leds/led:torch_1/brightness
+    chmod 0664 /sys/class/leds/led:torch_1/brightness
     # colour limits, for the burn-in protection in Moto Settings
     chown system system /sys/devices/platform/kcal_ctrl.0/kcal
     # start the sound processor: the sound card appears when it runs
