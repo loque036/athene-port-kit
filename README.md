@@ -45,11 +45,11 @@ Status of build9 (2026-12-30), checked on an XT1622. What did not change since a
 | **FM radio** with headphones, which are its antenna (32, 33) |  |
 | **Sensors**: rotation, automatic brightness, proximity, gyroscope, steps and Moto gestures (36) |  |
 | **GPS**: tested with 8 satellites; first position after about 2 minutes from a cold start, 4 seconds from a warm one (38, 39) |  |
-| **Flashlight** in the Torch app, and **chop-chop** to switch it, in Moto Settings (41, 42) |  |
+| **Flashlight** in the Torch app, and **Moto Actions** in Moto Settings: chop-chop for the flashlight, flip to silence (41, 42) |  |
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 
-Not tested yet on build9: notification LED (43), flip to silence (42), orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
+Not tested yet on build9: notification LED (43), orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
 
 Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. Hardware video codecs have not been set up.
 
