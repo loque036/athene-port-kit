@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build5:_sound_works-orange)
+![Status](https://img.shields.io/badge/status-build7:_Bluetooth_works-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,28 +22,31 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build5](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261228-build5) (2026-12-28) | early test build, see below |
+| CM 11 | 4.4 | yes, [build7](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261229-build7) (2026-12-29) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build5 (2026-12-28), checked on an XT1622. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build7 (2026-12-29), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Headphone jack** on build5: plugging in is not noticed, so sound stays on the speaker. Fixed for build6 (33) |
-| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Bluetooth**: does not turn on in build6; fixed for build7 (34, 35), pairing and sound not tested yet |
-| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Mobile network**: calls, SMS and data |
-| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **GPS**: no driver yet, so apps find no GPS hardware |
-| **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
-| **Storage**: internal storage and SD card (23) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
+| **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
+| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **GPS**: no driver yet, so apps find no GPS hardware |
+| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Sensors**, so no rotation or auto-brightness, and no Moto Actions |
+| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
+| **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
+| **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
 | **Moto Settings** with the burn-in workaround (25) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
-| **Vibration** | **FM radio** on build5: the app is there (32), but it needs headphones as antenna and they are not detected. Fixed for build6 (33). Through the loudspeaker it is not set up |
+| **Headphone jack**: headphones, their microphone and button; sound moves over and back (33) |  |
+| **Bluetooth**: on and off, search, pairing, music, file transfer, internet sharing (34, 35) |  |
+| **FM radio** with headphones, which are its antenna (32, 33) |  |
+| **Vibration** |  |
 | **USB**: adb (9) |  |
 
-Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct. The flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
+Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. The flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.
 
 ## Why it is hard
 
