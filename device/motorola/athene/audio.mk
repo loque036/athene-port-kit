@@ -14,3 +14,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio_policy.conf:system/etc/audio_policy.conf \
     $(LOCAL_PATH)/configs/mixer_paths.xml:system/etc/mixer_paths.xml
+
+# Starts the sensor hub, which also watches the headphone jack
+PRODUCT_PACKAGES += \
+    sensorhub_start

@@ -144,3 +144,10 @@ on property:hw.fm.mode=normal
 
 on property:hw.fm.mode=off
     write /sys/module/radio_iris_transport/parameters/fmsmd_set 0
+
+# Sensor hub: also detects the headphones and their button
+service sensorhub_start /system/bin/sensorhub_start
+    class main
+    user system
+    group system
+    oneshot

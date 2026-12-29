@@ -30,7 +30,7 @@ Status of build5 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Headphone jack** on build5: plugging in is not noticed, so sound stays on the speaker |
+| **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Headphone jack** on build5: plugging in is not noticed, so sound stays on the speaker. Fixed for build6 (33) |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Bluetooth** |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Mobile network**: calls, SMS and data |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **GPS**: no driver yet, so apps find no GPS hardware |
@@ -40,7 +40,7 @@ Status of build5 (2026-12-28), checked on an XT1622. Numbers in brackets are fix
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
-| **Vibration** | **FM radio** on build5: the app is there (32), but it needs headphones as antenna and they are not detected. Through the loudspeaker it is not set up |
+| **Vibration** | **FM radio** on build5: the app is there (32), but it needs headphones as antenna and they are not detected. Fixed for build6 (33). Through the loudspeaker it is not set up |
 | **USB**: adb (9) |  |
 
 Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct. The flashlight and hardware video codecs have not been set up. Notification LED, USB modes and USB OTG failed in the ROM test app on build3 and are not looked into yet.

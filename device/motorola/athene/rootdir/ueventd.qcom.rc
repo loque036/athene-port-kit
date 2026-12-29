@@ -6,3 +6,4 @@
 /dev/wcnss_wlan           0660   system     system
 /dev/wcnss_ctrl           0660   system     system
 /dev/radio0               0660   system     system
+/dev/stml0xx              0660   system     system
