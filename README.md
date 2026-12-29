@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build8:_sensors_%2B_GPS_work-orange)
+![Status](https://img.shields.io/badge/status-build9:_flashlight_%2B_Moto_Actions-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,17 +22,17 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build8](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261229-build8) (2026-12-29) | early test build, see below |
+| CM 11 | 4.4 | yes, [build9](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261229-build9) (2026-12-29) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build8 (2026-12-29), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build9 (2026-12-30), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
-| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **Notification LED, USB modes and USB OTG** failed in the ROM test app; not looked into yet |
-| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** are not there yet |
+| **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB modes and USB OTG** failed in the ROM test app; not looked into yet |
+| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need cameras, calls or Ambient display |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
@@ -45,14 +45,13 @@ Status of build8 (2026-12-29), checked on an XT1622. What did not change since a
 | **FM radio** with headphones, which are its antenna (32, 33) |  |
 | **Sensors**: rotation, automatic brightness, proximity, gyroscope, steps and Moto gestures (36) |  |
 | **GPS**: tested with 8 satellites; first position after about 2 minutes from a cold start, 4 seconds from a warm one (38, 39) |  |
+| **Flashlight** in the Torch app, and **chop-chop** to switch it, in Moto Settings (41, 42) |  |
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 
-Not tested yet on build8: tap sounds while a Bluetooth headset is connected (37).
+Not tested yet on build9: notification LED (43), flip to silence (42), orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
 
-Coming in build9, not tested yet: orbit data after a reset of the GPS (40), flashlight (41), Moto Actions (42), notification LED (43).
-
-Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. The flashlight and hardware video codecs have not been set up.
+Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. Hardware video codecs have not been set up.
 
 ## Why it is hard
 
