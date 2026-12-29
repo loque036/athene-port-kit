@@ -61,10 +61,10 @@ index e21a5b8..04aadf0 100644
                                      (*fd_array)[CH_CMD] = pFd[0];
 diff --git a/libbt-vendor/src/hw_pronto.c b/libbt-vendor/src/hw_pronto.c
 new file mode 100644
-index 0000000..1b5ae83
+index 0000000..2c0dfd0
 --- /dev/null
 +++ b/libbt-vendor/src/hw_pronto.c
-@@ -0,0 +1,142 @@
+@@ -0,0 +1,147 @@
 +/*
 + * Copyright (C) 2026 The athene port kit authors
 + *
@@ -172,10 +172,15 @@ index 0000000..1b5ae83
 +            ALOGE("%s: no answer: %s", name, strerror(-r));
 +            return r;
 +        }
-+        /* event, length, number of packets, opcode (2 bytes), status */
-+        if (evt[0] == EVT_CMD_COMPLETE && evt[1] >= 3 && evt[3] == cmd[0] && evt[4] == cmd[1])
++        /*
++         * event, length, number of packets, opcode (2 bytes), status. The chip first repeats an NVM
++         * setting in a vendor event (0xff), then completes it with opcode 0.
++         */
++        if (evt[0] == EVT_CMD_COMPLETE && evt[1] >= 3 &&
++            ((evt[3] == cmd[0] && evt[4] == cmd[1]) ||
++             (cmd[1] == 0xfc && evt[3] == 0 && evt[4] == 0)))
 +            break;
-+        ALOGW("%s: skipping event 0x%02x", name, evt[0]);
++        ALOGV("%s: skipping event 0x%02x", name, evt[0]);
 +    }
 +    r = evt[1] >= 4 ? evt[5] : 0;
 +    ALOGI("%s: status 0x%02x", name, r);
