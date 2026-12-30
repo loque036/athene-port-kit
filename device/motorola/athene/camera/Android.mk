@@ -8,7 +8,7 @@ LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE_PATH := $(TARGET_OUT_SHARED_LIBRARIES)/hw
 LOCAL_SRC_FILES := camera_hal.c
 LOCAL_C_INCLUDES := hardware/qcom/display-caf-new/libgralloc
-LOCAL_SHARED_LIBRARIES := liblog
+LOCAL_SHARED_LIBRARIES := libcutils liblog
 include $(BUILD_SHARED_LIBRARY)
 
 # Starts the programs below in the Android 8.1 tree

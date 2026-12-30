@@ -77,6 +77,10 @@ static pthread_mutex_t g_mem_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct msg g_wm, g_cm, g_bm;
 static struct wbuf g_buf[BRIDGE_BUFS];
 static struct mem *g_mem;
+static int g_meta;                  /* video frames are handles, not pictures */
+static int g_meta_fd[BRIDGE_BUFS];  /* frames that the other side knows */
+static int64_t g_flash_set;         /* when the flash was last switched on */
+static char g_flash[16] = "off";
 static int g_mem_id;
 static hw_module_t *g_mod;
 static struct camera_device *g_dev;
@@ -270,9 +274,32 @@ static void on_data(int32_t type, const camera_memory_t *cm, unsigned int index,
     pthread_mutex_unlock(&g_cb_lock);
 }
 
+/* A frame of Android 8.1 for the encoder: a type and a handle with fd, offset, size, ... */
+struct video_meta { uint32_t type; native_handle_t *handle; };
+
+static void on_video_meta(int64_t t, int32_t type, const camera_memory_t *cm, unsigned int index)
+{
+    const struct video_meta *v = (const struct video_meta *)cm->data + index;
+    const native_handle_t *h = v->handle;
+    int fd;
+    static int told;
+    if (index >= BRIDGE_BUFS || !h || h->numFds < 1 || h->numInts < 2) { ERR("unknown video frame"); return; }
+    if (!told++) LOG("video frames: type %u, %d+%d, offset %d size %d, %x %x %x", v->type, h->numFds, h->numInts,
+                     h->data[h->numFds], h->data[h->numFds + 1], h->numInts > 2 ? h->data[h->numFds + 2] : 0,
+                     h->numInts > 3 ? h->data[h->numFds + 3] : 0, h->numInts > 4 ? h->data[h->numFds + 4] : 0);
+    fd = h->data[0];
+    pthread_mutex_lock(&g_cb_lock);
+    g_bm.op = N_META; g_bm.a[0] = type; g_bm.a[1] = ((struct mem *)cm)->id; g_bm.a[2] = index;
+    g_bm.a[3] = h->data[h->numFds]; g_bm.a[4] = h->data[h->numFds + 1]; g_bm.t = t; g_bm.len = 0;
+    if (msg_send(g_cb, &g_bm, &fd, g_meta_fd[index] != fd + 1) || msg_recv(g_cb, &g_bm, NULL)) ERR("callback failed");
+    g_meta_fd[index] = fd + 1;
+    pthread_mutex_unlock(&g_cb_lock);
+}
+
 static void on_video(int64_t t, int32_t type, const camera_memory_t *cm, unsigned int index, void *user)
 {
     (void)user;
+    if (g_meta && cm) { on_video_meta(t, type, cm, index); return; }
     pthread_mutex_lock(&g_cb_lock);
     g_bm.op = N_VIDEO; g_bm.a[0] = type; g_bm.a[1] = cm ? ((struct mem *)cm)->id : 0;
     g_bm.a[2] = index; g_bm.t = t; g_bm.len = 0;
@@ -281,24 +308,74 @@ static void on_video(int64_t t, int32_t type, const camera_memory_t *cm, unsigne
 }
 
 /* ---- calls ---- */
-static void release_frame(int id, unsigned int offset)
+static int64_t now_ms(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec * 1000LL + t.tv_nsec / 1000000;
+}
+
+/* The camera decides from the frames after a change whether the flash is needed.
+ * An app that takes the picture right after switching the flash on would get a dark one. */
+#define FLASH_WAIT 700
+static void flash_watch(const char *p)
+{
+    const char *f = strstr(p, ";flash-mode=");
+    size_t n;
+    if (f) f += 12;
+    else if (!strncmp(p, "flash-mode=", 11)) f = p + 11;
+    else return;
+    n = strcspn(f, ";");
+    if (n >= sizeof(g_flash) || (strlen(g_flash) == n && !strncmp(g_flash, f, n))) return;
+    memcpy(g_flash, f, n);
+    g_flash[n] = 0;
+    g_flash_set = strcmp(g_flash, "off") ? now_ms() : 0;
+}
+
+static void flash_wait(void)
+{
+    int64_t left = g_flash_set ? g_flash_set + FLASH_WAIT - now_ms() : 0;
+    if (left > 0 && left <= FLASH_WAIT) usleep(left * 1000);
+}
+
+static void release_frame(int id, int offset, int index)
 {
     struct mem *m;
     const void *p = NULL;
     pthread_mutex_lock(&g_mem_lock);
-    for (m = g_mem; m; m = m->next) if (m->id == id && offset < m->m.size) p = (char *)m->m.data + offset;
+    if (offset < 0) offset = index * sizeof(struct video_meta);
+    for (m = g_mem; m; m = m->next) if (m->id == id && offset < (int)m->m.size) p = (char *)m->m.data + offset;
     pthread_mutex_unlock(&g_mem_lock);
     if (p) g_ops->release_recording_frame(g_dev, p);
+}
+
+/* Android 4.4 has another name for the frames of the video chip and stops at the new ones */
+static void old_video_format(char *p)
+{
+    static const char key[] = "video-frame-format=", old[] = "yuv420sp";
+    char *v = strstr(p, key);
+    size_t n;
+    if (!v) return;
+    v += sizeof(key) - 1;
+    n = strcspn(v, ";");
+    if (n < sizeof(old) - 1) return;
+    memcpy(v, old, sizeof(old) - 1);
+    memmove(v + sizeof(old) - 1, v + n, strlen(v + n) + 1);
 }
 
 static int open_camera(int id)
 {
     hw_device_t *d = NULL;
     char name[12];
-    int r;
+    int r, i;
     snprintf(name, sizeof(name), "%d", id);
-    r = g_mod->methods->open(g_mod, name, &d);
-    LOG("open camera %d: %d", id, r);
+    /* The camera that was used last may need a few seconds to close */
+    for (i = 0; i < 60; i++) {
+        r = g_mod->methods->open(g_mod, name, &d);
+        if (r != -EUSERS && r != -EBUSY) break;
+        usleep(100000);
+    }
+    LOG("open camera %d: %d, %d ms", id, r, i * 100);
     if (r || !d) return r ? r : -ENODEV;
     g_dev = (struct camera_device *)d;
     g_ops = (struct moto_ops *)g_dev->ops;
@@ -320,24 +397,39 @@ static int command(struct msg *m)
     case C_ENABLE_MSG: g_ops->enable_msg_type(g_dev, a[0]); break;
     case C_DISABLE_MSG: g_ops->disable_msg_type(g_dev, a[0]); break;
     case C_MSG_ENABLED: return g_ops->msg_type_enabled(g_dev, a[0]);
-    case C_START_PREVIEW: return g_ops->start_preview(g_dev);
+    case C_START_PREVIEW:
+        r = g_ops->start_preview(g_dev);
+        if (strcmp(g_flash, "off")) g_flash_set = now_ms();
+        return r;
     case C_STOP_PREVIEW: g_ops->stop_preview(g_dev); break;
     case C_PREVIEW_ENABLED: return g_ops->preview_enabled(g_dev);
-    case C_STORE_META: return a[0] ? -ENOSYS : g_ops->store_meta_data_in_buffers(g_dev, 0);
-    case C_START_REC: return g_ops->start_recording(g_dev);
+    case C_STORE_META:
+        r = g_ops->store_meta_data_in_buffers(g_dev, a[0]);
+        g_meta = !r && a[0];
+        return r;
+    case C_START_REC: memset(g_meta_fd, 0, sizeof(g_meta_fd)); return g_ops->start_recording(g_dev);
     case C_STOP_REC: g_ops->stop_recording(g_dev); break;
     case C_REC_ENABLED: return g_ops->recording_enabled(g_dev);
-    case C_RELEASE_FRAME: release_frame(a[0], a[1]); break;
+    case C_RELEASE_FRAME: release_frame(a[0], a[1], a[2]); break;
     case C_AF: return g_ops->auto_focus(g_dev);
     case C_CANCEL_AF: return g_ops->cancel_auto_focus(g_dev);
-    case C_PICTURE: return g_ops->take_picture(g_dev);
+    case C_PICTURE: flash_wait(); return g_ops->take_picture(g_dev);
     case C_CANCEL_PICTURE: return g_ops->cancel_picture(g_dev);
-    case C_SET_PARAMS: m->data[BRIDGE_DATA - 1] = 0; return g_ops->set_parameters(g_dev, m->data);
+    case C_SET_PARAMS:
+        m->data[BRIDGE_DATA - 1] = 0;
+        r = g_ops->set_parameters(g_dev, m->data);
+        flash_watch(m->data);       /* after the call: it restarts the preview */
+        return r;
     case C_GET_PARAMS: {
         char *p = g_ops->get_parameters(g_dev);
         size_t n = p ? strlen(p) + 1 : 0;
         if (!n || n > BRIDGE_DATA) r = -EINVAL;
-        else { memcpy(m->data, p, n); m->len = n; }
+        else {
+            memcpy(m->data, p, n);
+            m->data[n - 1] = 0;
+            old_video_format(m->data);
+            m->len = strlen(m->data) + 1;
+        }
         if (p) g_ops->put_parameters(g_dev, p);
         return r;
     }
@@ -366,9 +458,12 @@ static void worker(int listener, int busy)
     if (g_cmd < 0) _exit(1);
     while (!msg_recv(g_cmd, &g_cm, fds)) {
         int op = g_cm.op;
+        int64_t t;
         if (op == C_OPEN) { g_win = fds[0]; g_cb = fds[1]; }
         g_cm.len = op == C_SET_PARAMS ? g_cm.len : 0;
+        t = now_ms();
         g_cm.a[0] = command(&g_cm);
+        if (now_ms() - t > 1000) LOG("call %d took %d ms", op, (int)(now_ms() - t));
         if (op != C_GET_PARAMS) g_cm.len = 0;
         if (msg_send(g_cmd, &g_cm, NULL, 0) || op == C_CLOSE) break;
     }

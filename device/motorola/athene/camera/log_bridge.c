@@ -6,7 +6,18 @@
 #include <sys/socket.h>
 #include <sys/uio.h>
 #include <unistd.h>
+#include <cutils/properties.h>
 #include <cutils/sockets.h>
+
+/* The camera libraries write hundreds of lines a second. They are kept out of the log
+ * unless debug.camera81.log is 1. */
+static int chatty(const char *tag)
+{
+    char v[PROPERTY_VALUE_MAX];
+    if (strncmp(tag, "mm-camera", 9) && strncmp(tag, "QCamera", 7) && strncmp(tag, "mm-still", 8)) return 0;
+    property_get("debug.camera81.log", v, "0");
+    return v[0] != '1';
+}
 
 int main(void)
 {
@@ -23,6 +34,7 @@ int main(void)
         t = buf + 12;
         m = t + strlen(t) + 1;
         if (m > buf + n) continue;
+        if (chatty(t)) continue;
         snprintf(tag, sizeof(tag), "%s", t);
         v[0].iov_base = buf + 11; v[0].iov_len = 1;
         v[1].iov_base = tag;      v[1].iov_len = strlen(tag) + 1;

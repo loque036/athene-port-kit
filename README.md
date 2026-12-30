@@ -33,11 +33,11 @@ Status of build10 (2026-12-30), checked on an XT1622. What did not change since 
 | **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB modes and USB OTG** failed in the ROM test app; not looked into yet |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need cameras, calls or Ambient display |
-| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Video recording**: needs the hardware video encoder, which is not set up yet. **Camera icon**: missing after an update from build9 or older, see fix 46 |
+| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Video recording** and hardware video codecs: come with the next build (47). **Camera icon**: missing after an update from build9 or older, see fix 46 |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
 | **Moto Settings** with the burn-in workaround (25) and **Moto Actions**: chop-chop for the flashlight, flip to silence (42) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
-| **Cameras**: photos with the rear camera (13 MP, autofocus, flash) and the front camera (5 MP) (44). In apps that do not focus first, the flash photo can stay dark | **Restart**: the phone froze once while it was restarting; cause found, fix comes with the next build |
+| **Cameras**: photos with the rear camera (13 MP, autofocus, flash) and the front camera (5 MP) (44). In apps that do not focus first, the flash photo can stay dark; fixed in the next build (48) | **Restart**: the phone froze once while it was restarting; cause found, fix comes with the next build |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
@@ -53,7 +53,7 @@ Status of build10 (2026-12-30), checked on an XT1622. What did not change since 
 
 Not tested yet: orbit data after a reset of the GPS (40) and tap sounds while a Bluetooth headset is connected (37).
 
-Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. Hardware video codecs have not been set up.
+Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. Hardware video codecs come with the next build (47).
 
 ## Why it is hard
 

@@ -5,7 +5,9 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include <cutils/log.h>
+#include <cutils/native_handle.h>
 #include <hardware/camera.h>
+#include <media/hardware/MetadataBufferType.h>
 #include <gralloc_priv.h>
 #include "proto.h"
 
@@ -21,6 +23,9 @@ struct dev {
     preview_stream_ops_t *window;
     struct wbuf buf[BRIDGE_BUFS];
     struct mem *mem;
+    camera_memory_t *meta;          /* what the video encoder gets: struct video_meta per frame */
+    native_handle_t *vh[BRIDGE_BUFS];
+    int meta_id;                    /* the memory of these frames on the other side */
     camera_notify_callback notify;
     camera_data_callback data;
     camera_data_timestamp_callback video;
@@ -28,6 +33,9 @@ struct dev {
     void *user;
     struct msg cm, wm, bm;
 };
+
+/* A frame for the video encoder of Android 4.4, instead of the picture itself */
+struct video_meta { int type; native_handle_t *handle; };
 
 #define DEV(d) ((struct dev *)(d))
 
@@ -150,12 +158,46 @@ static void *win_loop(void *arg)
     return NULL;
 }
 
+/* ---- video frames ---- */
+static void forget_frames(struct dev *d)
+{
+    int i;
+    for (i = 0; i < BRIDGE_BUFS; i++) if (d->vh[i]) {
+        native_handle_close(d->vh[i]);
+        native_handle_delete(d->vh[i]);
+        d->vh[i] = NULL;
+    }
+}
+
+static void video_frame(struct dev *d, struct msg *m, int fd)
+{
+    int i = m->a[2];
+    struct video_meta *v;
+    if (i < 0 || i >= BRIDGE_BUFS || !d->get_memory) { if (fd >= 0) close(fd); return; }
+    if (!d->meta) d->meta = d->get_memory(-1, sizeof(*v), BRIDGE_BUFS, d->user);
+    if (fd >= 0) {                  /* first time that this frame is seen */
+        if (d->vh[i]) { native_handle_close(d->vh[i]); native_handle_delete(d->vh[i]); }
+        d->vh[i] = native_handle_create(1, 2);
+        if (!d->vh[i]) { close(fd); return; }
+        d->vh[i]->data[0] = fd;
+    }
+    if (!d->meta || !d->vh[i]) return;
+    d->vh[i]->data[1] = m->a[3];    /* offset */
+    d->vh[i]->data[2] = m->a[4];    /* size */
+    d->meta_id = m->a[1];
+    v = (struct video_meta *)d->meta->data + i;
+    v->type = kMetadataBufferTypeCameraSource;
+    v->handle = d->vh[i];
+    d->video(m->t, m->a[0], d->meta, i, d->user);
+}
+
 /* ---- notifications and pictures ---- */
 static void *cb_loop(void *arg)
 {
     struct dev *d = arg;
     struct msg *m = &d->bm;
-    while (!msg_recv(d->cb, m, NULL)) {
+    int fds[4];
+    while (!msg_recv(d->cb, m, fds)) {
         int32_t *a = m->a;
         struct mem *x = m->op == N_NOTIFY ? NULL : mem_find(d, a[1]);
         if (m->op == N_NOTIFY && d->notify) {
@@ -163,6 +205,8 @@ static void *cb_loop(void *arg)
         } else if (m->op == N_DATA && d->data) {
             camera_frame_metadata_t meta = { a[4], (camera_face_t *)m->data };
             d->data(a[0], x ? x->m : NULL, a[2], a[3] ? &meta : NULL, d->user);
+        } else if (m->op == N_META && d->video) {
+            video_frame(d, m, fds[0]);
         } else if (m->op == N_VIDEO && d->video && x) {
             d->video(m->t, a[0], x->m, a[2], d->user);
         }
@@ -203,6 +247,12 @@ static void release_recording_frame(struct camera_device *c, const void *p)
     struct dev *d = DEV(c);
     struct mem *m;
     int id = 0, off = 0;
+    if (d->meta && (const char *)p >= (const char *)d->meta->data &&
+        (const char *)p < (const char *)d->meta->data + sizeof(struct video_meta) * BRIDGE_BUFS) {
+        call(c, C_RELEASE_FRAME, d->meta_id, -1,
+             ((const char *)p - (const char *)d->meta->data) / sizeof(struct video_meta));
+        return;
+    }
     pthread_mutex_lock(&d->mem_lock);
     for (m = d->mem; m; m = m->next) {
         const char *s = m->m->data;
@@ -269,6 +319,8 @@ static int device_close(hw_device_t *h)
     pthread_join(d->cb_thread, NULL);
     close(d->win); close(d->cb); close(d->cmd);
     while (d->mem) mem_free(d, d->mem->id);
+    forget_frames(d);
+    if (d->meta) d->meta->release(d->meta);
     free(d);
     return 0;
 }
