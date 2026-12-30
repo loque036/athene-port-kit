@@ -16,6 +16,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:system/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 
+# USB: accessories, and devices on an OTG cable
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml \
+    frameworks/native/data/etc/android.hardware.usb.host.xml:system/etc/permissions/android.hardware.usb.host.xml
+
 # Graphics
 $(call inherit-product, device/motorola/athene/gpu.mk)
 
@@ -56,10 +61,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=480
 
-# adb from the first second: needed until the screen works. The build adds
-# persist.sys.usb.config=adb itself; set here too, it becomes "adb,adb", which no init rule knows
+# adb from the first second: needed until the screen works.
+# persist.sys.usb.config: files (MTP) when a cable is plugged in; the build adds ",adb"
 ADDITIONAL_DEFAULT_PROPERTIES += \
     ro.secure=0 \
-    ro.adb.secure=0
+    ro.adb.secure=0 \
+    persist.sys.usb.config=mtp
 
 $(call inherit-product, frameworks/native/build/phone-xxhdpi-2048-dalvik-heap.mk)
