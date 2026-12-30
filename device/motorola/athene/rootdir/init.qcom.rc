@@ -26,6 +26,9 @@ on fs
     mount ext4 /dev/block/platform/soc.0/7824900.sdhci/by-name/fsg /fsg ro nosuid nodev noload
 
 on post-fs-data
+    # the time of day, before Android starts
+    mkdir /data/misc/clock 0700 root root
+    start clock_keeper
     mkdir /data/media 0770 media_rw media_rw
     mkdir /data/misc/wifi 0770 wifi wifi
     mkdir /data/misc/wifi/sockets 0770 wifi wifi
@@ -103,6 +106,10 @@ on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/use_migration_notif 1
     write /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq 806400
     write /sys/module/msm_thermal/core_control/enabled 1
+
+# Sets the clock at boot and remembers when it changes (clock/)
+service clock_keeper /system/bin/clock_keeper
+    class core
 
 # internal storage of all users, from /data/media
 service sdcard /system/bin/sdcard -u 1023 -g 1023 -l /data/media /mnt/shell/emulated

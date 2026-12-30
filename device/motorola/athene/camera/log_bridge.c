@@ -14,7 +14,7 @@
 static int chatty(const char *tag)
 {
     char v[PROPERTY_VALUE_MAX];
-    if (strncmp(tag, "mm-camera", 9) && strncmp(tag, "QCamera", 7) && strncmp(tag, "mm-still", 8)) return 0;
+    if (*tag && *tag != ' ' && strncmp(tag, "mm-camera", 9) && strncmp(tag, "QCamera", 7) && strncmp(tag, "mm-still", 8)) return 0;
     property_get("debug.camera81.log", v, "0");
     return v[0] != '1';
 }
