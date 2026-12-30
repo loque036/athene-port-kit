@@ -1,0 +1,78 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index cb398c4..84cb893 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -142,7 +142,7 @@
+             android:configChanges="keyboardHidden|orientation|screenSize">
+         </activity>
+ 
+-        <receiver android:name="com.android.camera.DisableCameraReceiver">
++        <receiver android:name="com.android.camera.CameraIconReceiver">
+             <intent-filter>
+                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+             </intent-filter>
+diff --git a/src/com/android/camera/DisableCameraReceiver.java b/src/com/android/camera/CameraIconReceiver.java
+similarity index 70%
+rename from src/com/android/camera/DisableCameraReceiver.java
+rename to src/com/android/camera/CameraIconReceiver.java
+index 9418d65..a4266b4 100644
+--- a/src/com/android/camera/DisableCameraReceiver.java
++++ b/src/com/android/camera/CameraIconReceiver.java
+@@ -24,11 +24,10 @@ import android.content.pm.PackageManager;
+ import android.hardware.Camera.CameraInfo;
+ import android.util.Log;
+ 
+-// We want to disable camera-related activities if there is no camera. This
+-// receiver runs when BOOT_COMPLETED intent is received. After running once
+-// this receiver will be disabled, so it will not run again.
+-public class DisableCameraReceiver extends BroadcastReceiver {
+-    private static final String TAG = "DisableCameraReceiver";
++// Shows the camera in the app drawer only if there is a camera. It runs at every
++// start, so the icon comes back when a new system brings the camera driver.
++public class CameraIconReceiver extends BroadcastReceiver {
++    private static final String TAG = "CameraIconReceiver";
+     private static final boolean CHECK_BACK_CAMERA_ONLY = false;
+     private static final String ACTIVITIES[] = {
+         "com.android.camera.CameraLauncher",
+@@ -36,20 +35,14 @@ public class DisableCameraReceiver extends BroadcastReceiver {
+ 
+     @Override
+     public void onReceive(Context context, Intent intent) {
+-        // Disable camera-related activities if there is no camera.
++        // Camera-related activities are on only if there is a camera.
+         boolean needCameraActivity = CHECK_BACK_CAMERA_ONLY
+             ? hasBackCamera()
+             : hasCamera();
+ 
+-        if (!needCameraActivity) {
+-            Log.i(TAG, "No sensors detected and so, disable all camera activities/CameraLauncher");
+-            for (int i = 0; i < ACTIVITIES.length; i++) {
+-                disableComponent(context, ACTIVITIES[i]);
+-            }
++        for (int i = 0; i < ACTIVITIES.length; i++) {
++            setComponent(context, ACTIVITIES[i], needCameraActivity);
+         }
+-
+-        // Disable this receiver so it won't run again.
+-        disableComponent(context, "com.android.camera.DisableCameraReceiver");
+     }
+ 
+     private boolean hasCamera() {
+@@ -72,14 +65,15 @@ public class DisableCameraReceiver extends BroadcastReceiver {
+         return false;
+     }
+ 
+-    private void disableComponent(Context context, String klass) {
++    private void setComponent(Context context, String klass, boolean enable) {
+         ComponentName name = new ComponentName(context, klass);
+         PackageManager pm = context.getPackageManager();
+ 
+         // We need the DONT_KILL_APP flag, otherwise we will be killed
+         // immediately because we are in the same app.
+         pm.setComponentEnabledSetting(name,
+-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
++            enable ? PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
++                   : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+             PackageManager.DONT_KILL_APP);
+     }
+ }
