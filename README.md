@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build10:_cameras_take_photos-orange)
+![Status](https://img.shields.io/badge/status-build11:_video_recording-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,22 +22,23 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build10](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261229-build10) (2026-12-30) | early test build, see below |
+| CM 11 | 4.4 | yes, [build11](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261230-build11) (2026-12-30) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build10 (2026-12-30), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build11 (2026-12-30), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
+| **Start and restart**: in under 30 seconds from the phone's own storage (10, 11, 45), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB modes and USB OTG** failed in the ROM test app; not looked into yet |
-| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display; quick capture for the camera comes with the next build (51) |
-| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Video recording** and hardware video codecs: come with the next build (47). **Camera icon**: missing after an update from build9 or older, see fix 46 |
+| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display; quick capture for the camera is new and not tested yet (51) |
+| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) |  |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
 | **Moto Settings** with the burn-in workaround (25) and **Moto Actions**: chop-chop for the flashlight, flip to silence (42) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
-| **Cameras**: photos with the rear camera (13 MP, autofocus, flash) and the front camera (5 MP) (44). In apps that do not focus first, the flash photo can stay dark; fixed in the next build (48) | **Restart**: the phone froze once while it was restarting; cause found, fix comes with the next build |
+| **Cameras**: photos with the rear camera (13 MP, autofocus, flash) and the front camera (5 MP) (44, 48, 49) |  |
+| **Video**: recording in 1080p with both cameras, and hardware codecs for playback (47) |  |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
@@ -51,9 +52,9 @@ Status of build10 (2026-12-30), checked on an XT1622. What did not change since 
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 
-Not tested yet: orbit data after a reset of the GPS (40) and tap sounds while a Bluetooth headset is connected (37).
+Not tested yet: quick capture (51), orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
 
-Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. Hardware video codecs come with the next build (47).
+Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth.
 
 ## Why it is hard
 
