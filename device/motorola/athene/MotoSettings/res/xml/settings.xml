@@ -14,6 +14,11 @@
             android:title="@string/chop_chop_title"
             android:summary="@string/chop_chop_summary" />
         <SwitchPreference
+            android:key="gesture_twist_camera"
+            android:defaultValue="true"
+            android:title="@string/twist_title"
+            android:summary="@string/twist_summary" />
+        <SwitchPreference
             android:key="gesture_flip_to_mute"
             android:defaultValue="false"
             android:title="@string/flip_title"

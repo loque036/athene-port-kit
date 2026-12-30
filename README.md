@@ -32,7 +32,7 @@ Status of build10 (2026-12-30), checked on an XT1622. What did not change since 
 |---|---|
 | **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB modes and USB OTG** failed in the ROM test app; not looked into yet |
-| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need cameras, calls or Ambient display |
+| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display; quick capture for the camera comes with the next build (51) |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Video recording** and hardware video codecs: come with the next build (47). **Camera icon**: missing after an update from build9 or older, see fix 46 |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |

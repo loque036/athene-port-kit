@@ -7,6 +7,8 @@
     <string name="actions_title">Moto Actions</string>
     <string name="chop_chop_title">Chop-chop</string>
     <string name="chop_chop_summary">Make a chopping motion twice to switch the flashlight on or off</string>
+    <string name="twist_title">Quick capture</string>
+    <string name="twist_summary">Twist your wrist twice to open the camera</string>
     <string name="flip_title">Flip to silence</string>
     <string name="flip_summary">Put the phone face down to silence notifications and calls</string>
 </resources>
