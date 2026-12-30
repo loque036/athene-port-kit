@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build12:_clock_and_USB_modes-orange)
+![Status](https://img.shields.io/badge/status-build13:_SELinux-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,11 +22,11 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build12](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261230-build12) (2026-12-30) | early test build, see below |
+| CM 11 | 4.4 | yes, [build13](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261230-build13) (2026-12-30) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build12 (2026-12-30), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build13 (2026-12-30), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
@@ -34,13 +34,13 @@ Status of build12 (2026-12-30), checked on an XT1622. What did not change since 
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB OTG** failed in the ROM test app; set up in build12 (53), not tested yet |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display; quick capture for the camera is new and not tested yet (51) |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) |  |
-| **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
+| **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28); the hotspot starts, but no device has joined it yet | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
 | **Moto Settings** with the burn-in workaround (25) and **Moto Actions**: chop-chop for the flashlight, flip to silence (42) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
 | **Cameras**: photos with the rear camera (13 MP, autofocus, flash) and the front camera (5 MP) (44, 48, 49) |  |
 | **Video**: recording in 1080p with both cameras, and hardware codecs for playback (47) |  |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) |  |
-| **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
+| **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
 | **Headphone jack**: headphones, their microphone and button; sound moves over and back (33) |  |
 | **Bluetooth**: on and off, search, pairing, music, file transfer, internet sharing (34, 35) |  |
@@ -52,10 +52,11 @@ Status of build12 (2026-12-30), checked on an XT1622. What did not change since 
 | **Vibration** |  |
 | **USB**: adb (9), file transfer (MTP), camera (PTP) and tethering modes (53) |  |
 | **Clock**: keeps the time while the phone is off (52) |  |
+| **SELinux**: enforcing, with the rules of Android 4.4 (54) |  |
 
 Not tested yet: quick capture (51), orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
 
-Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth.
+Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi Direct, and call sound over Bluetooth.
 
 ## Why it is hard
 
@@ -86,7 +87,7 @@ docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
 
 1. The 3.10 kernel built as 32-bit from Motorola's own 32-bit `athene_defconfig`, plus the log and
    alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
-2. A minimal device tree for the first boot (2, 8, 9). SELinux is permissive for now.
+2. A minimal device tree for the first boot (2, 8, 9). SELinux was permissive until build13 (54).
 3. Done after that: touch, GPU, storage, Wi-Fi and sound.
 4. One at a time: sensors, GPS, cameras, video and clock (done). Now make it stable; calls come last.
 

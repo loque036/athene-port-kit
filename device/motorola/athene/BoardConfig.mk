@@ -18,7 +18,7 @@ TARGET_CPU_VARIANT := cortex-a7
 # Kernel: built apart (athene-cm11-kernel.sh). Same layout as Motorola's own
 # 32-bit boot image (Android 6.0.1).
 TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/prebuilt/zImage
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 vmalloc=300M androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 vmalloc=300M
 BOARD_KERNEL_BASE := 0x80000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --dt $(LOCAL_PATH)/prebuilt/dt.img
@@ -77,3 +77,7 @@ WIFI_DRIVER_FW_PATH_AP := "ap"
 
 # The original CyanogenMod 11 boot animation (Cid) instead of the LineageOS one
 TARGET_BOOTANIMATION := device/motorola/athene/bootanimation/bootanimation.zip
+
+# SELinux: the rules of Android 4.4, with the names of the devices of this phone
+BOARD_SEPOLICY_DIRS += device/motorola/athene/sepolicy
+BOARD_SEPOLICY_UNION += file_contexts gpu.te
