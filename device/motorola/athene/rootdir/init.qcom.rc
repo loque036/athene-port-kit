@@ -36,6 +36,14 @@ on post-fs-data
     mkdir /data/misc/sensorhub 0770 system system
     # what the modem writes; its own files in /persist stay as they are
     mkdir /data/misc/modem 0700 root root
+    # /data of the camera tree
+    mkdir /data/camera81 0770 camera camera
+    mkdir /data/camera81/misc 0770 camera camera
+    mkdir /data/camera81/misc/camera 0770 camera camera
+    mkdir /data/camera81/misc/imager 0770 camera camera
+    mkdir /data/camera81/vendor 0770 camera camera
+    mkdir /data/camera81/vendor/camera 0770 camera camera
+    mkdir /data/camera81/camera_dump 0770 camera camera
     setprop installd.post_fs_data_ready 1
 
 on boot
@@ -172,3 +180,18 @@ service sensorhub_start /system/bin/sensorhub_start
 # The modem, for GPS: starts it and serves its settings and files
 service modem_start /system/bin/modem_start
     class main
+
+# Cameras: programs of the stock Android 8.1, in a tree of their own
+service camera_log /system/bin/log_bridge
+    class late_start
+    user nobody
+    group nobody
+    socket logdw dgram 666 nobody nobody
+
+service camera_daemon /system/bin/camera_start /system/bin/mm-qcamera-daemon
+    class late_start
+    onrestart restart camera_server
+
+service camera_server /system/bin/camera_start /system/bin/camera_server
+    class late_start
+    socket camera_bridge seqpacket 660 media camera

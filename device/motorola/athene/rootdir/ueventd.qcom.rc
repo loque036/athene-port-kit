@@ -10,3 +10,7 @@
 /dev/stml0xx_as           0660   system     system
 /dev/smd2                 0660   bluetooth  bluetooth
 /dev/smd3                 0660   bluetooth  bluetooth
+/dev/video*               0660   system     camera
+/dev/media*               0660   system     camera
+/dev/v4l-subdev*          0660   system     camera
+/dev/jpeg0                0660   system     camera

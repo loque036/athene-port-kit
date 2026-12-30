@@ -21,6 +21,7 @@ $(call inherit-product, device/motorola/athene/gpu.mk)
 
 # GPS and the modem
 $(call inherit-product, device/motorola/athene/gps.mk)
+$(call inherit-product, device/motorola/athene/camera.mk)
 
 # Wi-Fi
 $(call inherit-product, device/motorola/athene/wifi.mk)

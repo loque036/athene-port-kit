@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build9:_flashlight_%2B_Moto_Actions-orange)
+![Status](https://img.shields.io/badge/status-build10:_cameras_take_photos-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,21 +22,22 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build9](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261229-build9) (2026-12-29) | early test build, see below |
+| CM 11 | 4.4 | yes, [build10](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20261229-build10) (2026-12-30) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build9 (2026-12-30), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build10 (2026-12-30), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
 | **Start**: from the phone's own storage in under 30 seconds (10, 11), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB modes and USB OTG** failed in the ROM test app; not looked into yet |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need cameras, calls or Ambient display |
-| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Cameras**: no driver yet, so apps find no cameras and the camera app hides itself |
+| **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) | **Video recording**: needs the hardware video encoder, which is not set up yet |
 | **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28) | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
 | **Moto Settings** with the burn-in workaround (25) and **Moto Actions**: chop-chop for the flashlight, flip to silence (42) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
+| **Cameras**: photos with the rear camera (13 MP, autofocus, flash) and the front camera (5 MP) (44) | **Restart**: the phone froze once while it was restarting; cause found, fix comes with the next build |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) | **Clock**: starts in 1971 until Wi-Fi sets it |
 | **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: SELinux is permissive, /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
@@ -49,7 +50,7 @@ Status of build9 (2026-12-30), checked on an XT1622. What did not change since a
 | **Vibration** |  |
 | **USB**: adb (9) |  |
 
-Not tested yet on build9: notification LED (43), orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
+Not tested yet: notification LED (43), orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
 
 Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi hotspot and Wi-Fi Direct, and call sound over Bluetooth. Hardware video codecs have not been set up.
 
@@ -70,7 +71,8 @@ kernel/      patches/: our changes on top of Moto-G4-Plus-CAF's 3.10 kernel (bra
 scripts/     athene-cm11-sync.sh (source sync), athene-cm11-kernel.sh (32-bit kernel),
              athene-cm11-build.sh (boot.img and system.img), athene-cm11-repack.sh (boot.img only),
              athene-cm11-gpu-driver.sh (fetches the closed Adreno driver into the synced tree),
-             athene-cm11-wifi-files.sh (copies the Wi-Fi calibration from a LineageOS vendor tree)
+             athene-cm11-wifi-files.sh (copies the Wi-Fi calibration from a LineageOS vendor tree),
+             athene-cm11-camera-files.sh (takes the closed camera files from the stock Android 8.1 image)
 patches/     changes to the CM 11 platform, one folder per project; the sync script applies them
 device/      motorola/athene: the CM 11 device tree (display and GPU driver, touch, adb)
 tools/       server/Dockerfile.athene-cm11 (Ubuntu 14.04, Java 7, make 3.81, Python 2.7)
@@ -83,7 +85,7 @@ docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
    alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
 2. A minimal device tree for the first boot (2, 8, 9). SELinux is permissive for now.
 3. Done after that: touch, GPU, storage, Wi-Fi and sound.
-4. Now, one at a time: sensors, GPS, cameras, clock. Then make it stable; calls come last.
+4. Now, one at a time: sensors (done), GPS (done), cameras (photos done), video, clock. Then make it stable; calls come last.
 
 ## Building (so far)
 
