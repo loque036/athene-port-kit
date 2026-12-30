@@ -1,0 +1,47 @@
+From c632c821cb182dd7b14aebd33deae47fe2055bd9 Mon Sep 17 00:00:00 2001
+From: loque036 <30961953+loque036@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 01:07:50 +0100
+Subject: [PATCH] msm: mdss_fb: do not wait for the display thread with its
+ lock held
+
+mdss_fb_stop_disp_thread() held sync_mutex while it waited for the thread
+to end, and the thread takes the same lock to signal its last frame. On a
+normal blank nothing is pending by then. At shutdown the wait for pending
+frames is skipped, so a restart could hang with the last picture on the
+screen.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/video/msm/mdss/mdss_fb.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/video/msm/mdss/mdss_fb.c b/drivers/video/msm/mdss/mdss_fb.c
+index 901e3660..28de69bd 100644
+--- a/drivers/video/msm/mdss/mdss_fb.c
++++ b/drivers/video/msm/mdss/mdss_fb.c
+@@ -1803,12 +1803,21 @@ static int mdss_fb_start_disp_thread(struct msm_fb_data_type *mfd)
+ 
+ static void mdss_fb_stop_disp_thread(struct msm_fb_data_type *mfd)
+ {
++	struct task_struct *disp_thread;
++
+ 	pr_debug("%pS: stop display thread fb%d\n",
+ 		__builtin_return_address(0), mfd->index);
+ 	mutex_lock(&mfd->mdp_sync_pt_data.sync_mutex);
+-	kthread_stop(mfd->disp_thread);
++	disp_thread = mfd->disp_thread;
+ 	mfd->disp_thread = NULL;
+ 	mutex_unlock(&mfd->mdp_sync_pt_data.sync_mutex);
++
++	/*
++	 * Wait without the lock: the thread takes it to finish its last frame.
++	 * At shutdown nobody has waited for that frame, so it can still run.
++	 */
++	if (disp_thread)
++		kthread_stop(disp_thread);
+ }
+ 
+ static void mdss_panel_validate_debugfs_info(struct msm_fb_data_type *mfd)
+-- 
+2.43.0
+
