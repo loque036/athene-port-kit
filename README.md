@@ -52,7 +52,7 @@ Status of build13 (2026-12-30), checked on an XT1622. What did not change since 
 | **Vibration** |  |
 | **USB**: adb (9), file transfer (MTP), camera (PTP) and tethering modes (53) |  |
 | **Clock**: keeps the time while the phone is off (52) |  |
-| **SELinux**: enforcing, with the rules of Android 4.4 (54) |  |
+| **SELinux**: enforcing, with the rules of Android 4.4 (54, 56) |  |
 
 Not tested yet: orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
 

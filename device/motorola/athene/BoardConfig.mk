@@ -80,4 +80,4 @@ TARGET_BOOTANIMATION := device/motorola/athene/bootanimation/bootanimation.zip
 
 # SELinux: the rules of Android 4.4, with the names of the devices of this phone
 BOARD_SEPOLICY_DIRS += device/motorola/athene/sepolicy
-BOARD_SEPOLICY_UNION += file_contexts gpu.te
+BOARD_SEPOLICY_UNION += file_contexts gpu.te vold.te
