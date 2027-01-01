@@ -349,10 +349,11 @@ static void release_frame(int id, int offset, int index)
     if (p) g_ops->release_recording_frame(g_dev, p);
 }
 
-/* Android 4.4 has another name for the frames of the video chip and stops at the new ones */
+/* Android 4.4 has another name for the frames of the video chip and stops at the new ones.
+ * They are NV21, Cr first (the driver labels them 7fa30c00); "yuv420sp" would mean Cb first */
 static void old_video_format(char *p)
 {
-    static const char key[] = "video-frame-format=", old[] = "yuv420sp";
+    static const char key[] = "video-frame-format=", old[] = "yvu420sp";
     char *v = strstr(p, key);
     size_t n;
     if (!v) return;

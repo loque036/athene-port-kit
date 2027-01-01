@@ -32,18 +32,18 @@ Status of build13 (2026-12-30), checked on an XT1622. What did not change since 
 |---|---|
 | **Start and restart**: in under 30 seconds from the phone's own storage (10, 11, 45), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB OTG** failed in the ROM test app; set up in build12 (53), not tested yet |
-| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display; quick capture for the camera is new and not tested yet (51) |
+| **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) |  |
-| **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28); the hotspot starts, but no device has joined it yet | **Bluetooth media buttons**: the ROM test app saw no button presses from a paired headset on build7; not looked into yet |
+| **Wi-Fi**: scan, connect, internet, reconnect after a restart (24, 28); the hotspot starts, but no device has joined it yet |  |
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
-| **Moto Settings** with the burn-in workaround (25) and **Moto Actions**: chop-chop for the flashlight, flip to silence (42) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
+| **Moto Settings** with the burn-in workaround (25) and **Moto Actions**: chop-chop for the flashlight, flip to silence (42), double twist for the camera (51) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
 | **Cameras**: photos with the rear camera (13 MP, autofocus, flash) and the front camera (5 MP) (44, 48, 49) |  |
-| **Video**: recording in 1080p with both cameras, and hardware codecs for playback (47) |  |
+| **Video**: recording in 1080p with both cameras, and hardware codecs for playback (47) | **Video colours**: saved videos have red and blue swapped on build11 to build13; fixed for the next build (55) |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) |  |
 | **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |
 | **Headphone jack**: headphones, their microphone and button; sound moves over and back (33) |  |
-| **Bluetooth**: on and off, search, pairing, music, file transfer, internet sharing (34, 35) |  |
+| **Bluetooth**: on and off, search, pairing, music, headset buttons, file transfer, internet sharing (34, 35) |  |
 | **FM radio** with headphones, which are its antenna (32, 33) |  |
 | **Sensors**: rotation, automatic brightness, proximity, gyroscope, steps and Moto gestures (36) |  |
 | **GPS**: tested with 8 satellites; first position after about 2 minutes from a cold start, 4 seconds from a warm one (38, 39) |  |
@@ -54,7 +54,7 @@ Status of build13 (2026-12-30), checked on an XT1622. What did not change since 
 | **Clock**: keeps the time while the phone is off (52) |  |
 | **SELinux**: enforcing, with the rules of Android 4.4 (54) |  |
 
-Not tested yet: quick capture (51), orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
+Not tested yet: orbit data after a reset of the GPS (40), and tap sounds while a Bluetooth headset is connected (37).
 
 Not confirmed yet: CyanogenMod name in Settings and setup (18), statistics off by default (19), Wi-Fi Direct, and call sound over Bluetooth.
 

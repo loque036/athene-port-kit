@@ -187,10 +187,28 @@ index 557ba2c..18fa328 100755
  
  #define TIMEOUT 5*60*1000
 diff --git a/mm-video-v4l2/vidc/venc/src/omx_video_base.cpp b/mm-video-v4l2/vidc/venc/src/omx_video_base.cpp
-index d51de80..07050ba 100644
+index d51de80..9e9380b 100644
 --- a/mm-video-v4l2/vidc/venc/src/omx_video_base.cpp
 +++ b/mm-video-v4l2/vidc/venc/src/omx_video_base.cpp
-@@ -4085,9 +4085,9 @@ int alloc_map_ion_memory(int size,struct ion_allocation_data *alloc_data,
+@@ -1463,14 +1463,16 @@ OMX_ERRORTYPE  omx_video::get_parameter(OMX_IN OMX_HANDLETYPE     hComp,
+                     //index 0 - Venus flavour of YUV420SP
+                     //index 1 - opaque which internally maps to YUV420SP.
+                     //index 2 - vannilla YUV420SP
++                    //index 3 - NV21, the order of the camera
+                     //this can be extended in the future
+                     int supportedFormats[] = {
+                         [0] = QOMX_COLOR_FORMATYUV420PackedSemiPlanar32m,
+                         [1] = QOMX_COLOR_FormatAndroidOpaque,
+                         [2] = OMX_COLOR_FormatYUV420SemiPlanar,
++                        [3] = QOMX_COLOR_FormatYVU420SemiPlanar,
+                     };
+ 
+-                    if (index > sizeof(supportedFormats)/sizeof(*supportedFormats))
++                    if (index >= (int)(sizeof(supportedFormats)/sizeof(*supportedFormats)))
+                         eRet = OMX_ErrorNoMore;
+                     else {
+                         memcpy(portFmt, &m_sInPortFormat, sizeof(m_sInPortFormat));
+@@ -4085,9 +4087,9 @@ int alloc_map_ion_memory(int size,struct ion_allocation_data *alloc_data,
      alloc_data->flags = flag;
  #ifdef MAX_RES_720P
      alloc_data->len = (size + (alloc_data->align - 1)) & ~(alloc_data->align - 1);
