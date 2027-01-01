@@ -125,6 +125,13 @@ static void drop_buffers(void)
     }
 }
 
+/* NV21 as the video chip wants it: width in steps of 128, height in steps of 32. The driver asks
+ * for it when preview and video have the same size, with both rounded up already. Android 4.4 does
+ * not know the name, but then its plain NV21 is the same; gralloc leaves the room at the end */
+#define NV21_VENUS 0x114
+#define NV21 0x11
+static int g_venus;
+
 static int w_dequeue(struct preview_stream_ops *w, buffer_handle_t **buffer, int *stride)
 {
     int r, fds[4], i;
@@ -153,7 +160,7 @@ static int w_dequeue(struct preview_stream_ops *w, buffer_handle_t **buffer, int
                 h->size = g_wm.a[4];
                 h->offset = g_wm.a[5];
                 h->buffer_type = g_wm.a[6];
-                h->format = g_wm.a[7];
+                h->format = g_venus && g_wm.a[7] == NV21 ? NV21_VENUS : g_wm.a[7];
                 h->width = h->unaligned_width = g_wm.a[8];
                 h->height = h->unaligned_height = g_wm.a[9];
                 b->handle = &h->h;
@@ -174,7 +181,17 @@ static int w_enqueue(struct preview_stream_ops *w, buffer_handle_t *b) { (void)w
 static int w_cancel(struct preview_stream_ops *w, buffer_handle_t *b) { (void)w; return win_simple(W_CANCEL, buf_index(b), 0, 0, 0, 0); }
 static int w_lock(struct preview_stream_ops *w, buffer_handle_t *b) { (void)w; return win_simple(W_LOCK, buf_index(b), 0, 0, 0, 0); }
 static int w_count(struct preview_stream_ops *w, int n) { (void)w; return win_simple(W_COUNT, n, 0, 0, 0, 0); }
-static int w_geometry(struct preview_stream_ops *w, int a, int b, int f) { (void)w; LOG("geometry %dx%d %x", a, b, f); return win_simple(W_GEOMETRY, a, b, f, 0, 0); }
+static int w_geometry(struct preview_stream_ops *w, int a, int b, int f)
+{
+    (void)w;
+    LOG("geometry %dx%d %x", a, b, f);
+    g_venus = f == NV21_VENUS;
+    if (g_venus) {
+        if (a % 128 || b % 32) { ERR("%dx%d is not rounded up for the video chip", a, b); return -EINVAL; }
+        f = NV21;
+    }
+    return win_simple(W_GEOMETRY, a, b, f, 0, 0);
+}
 static int w_crop(struct preview_stream_ops *w, int l, int t, int r, int b) { (void)w; return win_simple(W_CROP, l, t, r, b, 0); }
 static int w_usage(struct preview_stream_ops *w, int u) { (void)w; return win_simple(W_USAGE, u, 0, 0, 0, 0); }
 static int w_swap(struct preview_stream_ops *w, int i) { (void)w; return win_simple(W_SWAP, i, 0, 0, 0, 0); }

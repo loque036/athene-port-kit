@@ -1,2 +1,3 @@
 # The nightly clean-up of the storage (TRIM) keeps the phone awake while it runs
 allow vold sysfs_wake_lock:file rw_file_perms;
+allow vold self:capability2 block_suspend;

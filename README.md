@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build14:_video_colours-orange)
+![Status](https://img.shields.io/badge/status-build15:_video-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,11 +22,11 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build14](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20270101-build14) (2027-01-01) | early test build, see below |
+| CM 11 | 4.4 | yes, [build15](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20270101-build15) (2027-01-01) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build14 (2027-01-01), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build15 (2027-01-01), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
@@ -38,7 +38,7 @@ Status of build14 (2027-01-01), checked on an XT1622. What did not change since 
 | **Storage**: internal storage and SD card (23) | **FM radio through the loudspeaker** is not set up |
 | **Moto Settings** with the burn-in workaround (25) and **Moto Actions**: chop-chop for the flashlight, flip to silence (42), double twist for the camera (51) | **SD card**: works, but on build3 the phone froze and shut down once when a card was inserted while it was on. Not seen again since, also not on build4 or build5; cause unknown |
 | **Cameras**: photos with the rear camera (13 MP, autofocus, flash) and the front camera (5 MP) (44, 48, 49) |  |
-| **Video**: recording in 1080p with both cameras, and hardware codecs for playback (47, 55) | **Video in 720p** and other sizes that are the same as the live picture: the camera does not start in a test app (57, in work) |
+| **Video**: recording in 1080p, 720p and 480p with both cameras, and hardware codecs for playback (47, 55, 57) |  |
 | **Processor**: all eight cores, with the speed settings of LineageOS (16) |  |
 | **Software codecs** for apps (27); the crash when a codec is closed is fixed (29), the HEVC decoder fix (30) is not tested on this build yet | **Security**: /data is not encrypted, adb gives root without asking |
 | **Sound**: speaker, earpiece, microphones, ringtones, volume (31) |  |

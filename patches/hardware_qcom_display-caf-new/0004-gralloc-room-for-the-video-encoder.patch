@@ -1,0 +1,20 @@
+ libgralloc/alloc_controller.cpp |  3 +++
+ libgralloc/ionalloc.cpp         |  2 +-
+ liblight/lights.c               | 33 +++++++++++++++++++++++++++++++++
+ liboverlay/overlay.cpp          |  8 ++++----
+ libqdutils/mdp_version.cpp      |  8 +++++++-
+ 5 files changed, 48 insertions(+), 6 deletions(-)
+diff --git a/libgralloc/alloc_controller.cpp b/libgralloc/alloc_controller.cpp
+index bb76eb1..9e30129 100644
+--- a/libgralloc/alloc_controller.cpp
++++ b/libgralloc/alloc_controller.cpp
+@@ -438,6 +438,9 @@ size_t getSize(int format, int width, int height, const int alignedw,
+         case HAL_PIXEL_FORMAT_YCbCr_420_SP:
+         case HAL_PIXEL_FORMAT_YCrCb_420_SP:
+             size = ALIGN((alignedw*alignedh) + (alignedw* alignedh)/2 + 1, 4096);
++            // Camera frames that also go to the video encoder: it wants 16 KB more at the end
++            if (format == HAL_PIXEL_FORMAT_YCrCb_420_SP && !(alignedw % 128) && !(alignedh % 32))
++                size += 16384;
+             break;
+         case HAL_PIXEL_FORMAT_YCbCr_422_SP:
+         case HAL_PIXEL_FORMAT_YCrCb_422_SP:
