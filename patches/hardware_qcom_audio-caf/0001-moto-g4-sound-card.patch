@@ -1,3 +1,34 @@
+diff --git a/hal/Android.mk b/hal/Android.mk
+index e0d40f6..b49ec73 100644
+--- a/hal/Android.mk
++++ b/hal/Android.mk
+@@ -73,6 +73,10 @@ ifneq ($(strip $(AUDIO_FEATURE_DISABLED_CUSTOMSTEREO)),true)
+     LOCAL_CFLAGS += -DCUSTOM_STEREO_ENABLED
+ endif
+ 
++ifeq ($(strip $(AUDIO_FEATURE_VOICEMMODE1)),true)
++    LOCAL_CFLAGS += -DVOICEMMODE1_ENABLED
++endif
++
+ ifeq ($(strip $(AUDIO_FEATURE_ENABLED_SSR)),true)
+     LOCAL_CFLAGS += -DSSR_ENABLED
+     LOCAL_SRC_FILES += audio_extn/ssr.c
+diff --git a/hal/audio_hw.c b/hal/audio_hw.c
+index 7b86573..41b9d37 100644
+--- a/hal/audio_hw.c
++++ b/hal/audio_hw.c
+@@ -138,7 +138,11 @@ const char * const use_case_table[AUDIO_USECASE_MAX] = {
+     [USECASE_AUDIO_PLAYBACK_FM] = "play-fm",
+     [USECASE_AUDIO_HFP_SCO] = "hfp-sco",
+     [USECASE_AUDIO_HFP_SCO_WB] = "hfp-sco-wb",
++#ifdef VOICEMMODE1_ENABLED
++    [USECASE_VOICE_CALL] = "voicemmode1-call",
++#else
+     [USECASE_VOICE_CALL] = "voice-call",
++#endif
+     
+     [USECASE_VOICE2_CALL] = "voice2-call",
+     [USECASE_VOLTE_CALL] = "volte-call",
 diff --git a/hal/msm8916/hw_info.c b/hal/msm8916/hw_info.c
 index 723881f..1fb7ca8 100644
 --- a/hal/msm8916/hw_info.c
@@ -81,3 +112,36 @@ index eb845b0..b1de2a2 100644
      if (snd_device == SND_DEVICE_IN_BT_SCO_MIC)
          strlcat(mixer_path, " bt-sco", MIXER_PATH_MAX_LENGTH);
      else if (snd_device == SND_DEVICE_IN_BT_SCO_MIC_WB)
+diff --git a/hal/msm8916/platform.h b/hal/msm8916/platform.h
+index f081912..f80de93 100644
+--- a/hal/msm8916/platform.h
++++ b/hal/msm8916/platform.h
+@@ -183,7 +183,11 @@ enum {
+ #define EC_REF_RX "I2S_RX"
+ #define COMPRESS_CAPTURE_DEVICE 19
+ 
++#ifdef VOICEMMODE1_ENABLED
++#define VOICE_CALL_PCM_DEVICE 34
++#else
+ #define VOICE_CALL_PCM_DEVICE 2
++#endif
+ #define VOICE2_CALL_PCM_DEVICE 13
+ #define VOLTE_CALL_PCM_DEVICE 15
+ #define QCHAT_CALL_PCM_DEVICE 14
+diff --git a/hal/voice.h b/hal/voice.h
+index 4df2d6a..a39b524 100644
+--- a/hal/voice.h
++++ b/hal/voice.h
+@@ -33,7 +33,12 @@
+ #define CALL_INACTIVE       (BASE_CALL_STATE)
+ #define CALL_ACTIVE         (BASE_CALL_STATE + 1)
+ 
++/* newer modems: "VoiceMMode1", the calls of the first SIM card on every network */
++#ifdef VOICEMMODE1_ENABLED
++#define VOICE_VSID  0x11C05000
++#else
+ #define VOICE_VSID  0x10C01000
++#endif
+ 
+ #define AUDIO_PARAMETER_KEY_INCALLMUSIC "incall_music_enabled"
+ #define AUDIO_PARAMETER_VALUE_TRUE "true"

@@ -48,6 +48,8 @@ BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl.cfg
 # Sound: the CAF driver, the only one in CM 11 that knows the msm8916 platform
 BOARD_USES_ALSA_AUDIO := true
 TARGET_QCOM_AUDIO_VARIANT := caf
+# the modem carries calls in the "VoiceMMode1" session
+AUDIO_FEATURE_VOICEMMODE1 := true
 
 # Bluetooth: WCN36xx over shared memory; BOARD_BLUETOOTH_QCOM_PRONTO_INIT is ours (patches/hardware_qcom_bt)
 BOARD_HAVE_BLUETOOTH := true
