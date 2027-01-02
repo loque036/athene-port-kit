@@ -1,0 +1,82 @@
+diff --git a/rild/Android.mk b/rild/Android.mk
+index 1f616b1..a4a0b6f 100644
+--- a/rild/Android.mk
++++ b/rild/Android.mk
+@@ -19,6 +19,12 @@ LOCAL_WHOLE_STATIC_LIBRARIES := \
+ 
+ LOCAL_CFLAGS := -DRIL_SHLIB
+ 
++# a radio library that knows only the old channels of the modem: see qmi_router.c
++ifeq ($(BOARD_RIL_QMI_ROUTER),true)
++LOCAL_SRC_FILES += qmi_router.c
++LOCAL_LDFLAGS += -Wl,--export-dynamic
++endif
++
+ LOCAL_MODULE:= rild
+ LOCAL_MODULE_TAGS := optional
+ 
+diff --git a/rild/qmi_router.c b/rild/qmi_router.c
+new file mode 100644
+index 0000000..485365e
+--- /dev/null
++++ b/rild/qmi_router.c
+@@ -0,0 +1,59 @@
++/*
++ * Copyright (C) 2027 loque036
++ * SPDX-License-Identifier: Apache-2.0
++ *
++ * Lets a radio library from 2014 talk to the modem of the Moto G4.
++ *
++ * The library asks for each service of the modem at a fixed port of the old "QMUX"
++ * channels (/dev/smdcntl*). This modem does not open those channels: it offers the same
++ * services on the kernel's message router only. libqmi_cci.so can use the router, and
++ * does so when it is asked for "any" port.
++ *
++ * rild exports these functions, and the linker looks in the program first, so the radio
++ * library gets them in place of the ones in libqmi_cci.so.
++ */
++#include <dlfcn.h>
++#include <stdint.h>
++
++#define LOG_TAG "RILD"
++#include <utils/Log.h>
++
++#define ANY_PORT        0xffff
++#define QMUX_PORTS      0x80        /* 0x80 and up: the old channels */
++#define INTERNAL_ERROR  (-3)
++
++typedef int (*init_instance_t)(void *, uint32_t, void *, void *, void *, uint32_t, void *);
++typedef int (*get_instance_t)(void *, uint32_t, void *);
++
++static void *real(const char *name)
++{
++    static void *lib;
++    void *f;
++
++    if (!lib)
++        lib = dlopen("libqmi_cci.so", RTLD_NOW);
++    f = lib ? dlsym(lib, name) : NULL;
++    if (!f)
++        RLOGE("qmi_router: no %s", name);
++    return f;
++}
++
++static uint32_t port(uint32_t instance)
++{
++    return instance >= QMUX_PORTS ? ANY_PORT : instance;
++}
++
++int qmi_client_init_instance(void *service, uint32_t instance, void *callback, void *data,
++        void *signal, uint32_t timeout, void *client)
++{
++    init_instance_t f = (init_instance_t)real("qmi_client_init_instance");
++
++    return f ? f(service, port(instance), callback, data, signal, timeout, client) : INTERNAL_ERROR;
++}
++
++int qmi_client_get_service_instance(void *service, uint32_t instance, void *info)
++{
++    get_instance_t f = (get_instance_t)real("qmi_client_get_service_instance");
++
++    return f ? f(service, port(instance), info) : INTERNAL_ERROR;
++}

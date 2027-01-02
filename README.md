@@ -30,7 +30,7 @@ Status of build15 (2027-01-01), checked on an XT1622. What did not change since 
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start and restart**: in under 30 seconds from the phone's own storage (10, 11, 45), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: calls, SMS and data |
+| **Start and restart**: in under 30 seconds from the phone's own storage (10, 11, 45), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: the modem and the SIM card are found in the newest source (58 to 61); calls and SMS are not tested yet, and there is no data |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB OTG** failed in the ROM test app; set up in build12 (53), not tested yet |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) |  |
@@ -75,6 +75,7 @@ kernel/      patches/: our changes on top of Moto-G4-Plus-CAF's 3.10 kernel (bra
 scripts/     athene-cm11-sync.sh (source sync), athene-cm11-kernel.sh (32-bit kernel),
              athene-cm11-build.sh (boot.img and system.img), athene-cm11-repack.sh (boot.img only),
              athene-cm11-gpu-driver.sh (fetches the closed Adreno driver into the synced tree),
+             athene-cm11-radio-files.sh (fetches the closed radio files into the synced tree),
              athene-cm11-wifi-files.sh (copies the Wi-Fi calibration from a LineageOS vendor tree),
              athene-cm11-camera-files.sh (takes the closed camera files from the stock Android 8.1 image)
 patches/     changes to the CM 11 platform, one folder per project; the sync script applies them
@@ -89,7 +90,7 @@ docs/        FIXES.md (index of every fix, numbered from 1 on this branch)
    alarm drivers (`/dev/log`, `/dev/alarm`) that Android 4.4 needs and later kernels dropped (1).
 2. A minimal device tree for the first boot (2, 8, 9). SELinux was permissive until build13 (54).
 3. Done after that: touch, GPU, storage, Wi-Fi and sound.
-4. One at a time: sensors, GPS, cameras, video and clock (done). Now make it stable; calls come last.
+4. One at a time: sensors, GPS, cameras, video and clock (done). Now calls, SMS and mobile data.
 
 ## Building (so far)
 

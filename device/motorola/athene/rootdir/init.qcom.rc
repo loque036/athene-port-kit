@@ -28,6 +28,15 @@ on fs
     mount ext4 /dev/block/platform/soc.0/7824900.sdhci/by-name/fsg /fsg ro nosuid nodev noload
 
 on post-fs-data
+    # sockets of qmuxd, one folder for each kind of program
+    mkdir /dev/socket/qmux_radio 0770 radio radio
+    chmod 2770 /dev/socket/qmux_radio
+    mkdir /dev/socket/qmux_audio 0770 media audio
+    chmod 2770 /dev/socket/qmux_audio
+    mkdir /dev/socket/qmux_bluetooth 0770 bluetooth bluetooth
+    chmod 2770 /dev/socket/qmux_bluetooth
+    mkdir /dev/socket/qmux_gps 0770 gps gps
+    chmod 2770 /dev/socket/qmux_gps
     # the time of day, before Android starts
     mkdir /data/misc/clock 0700 root root
     start clock_keeper
@@ -194,6 +203,28 @@ service sensorhub_start /system/bin/sensorhub_start
 # The modem, for GPS: starts it and serves its settings and files
 service modem_start /system/bin/modem_start
     class main
+
+# Radio: messages to the modem, and its data connections. ril-daemon is in init.rc
+service qmuxd /system/bin/qmuxd
+    class main
+    user root
+    group radio audio bluetooth gps qcom_diag
+
+# mobile data does not work yet
+service netmgrd /system/bin/netmgrd
+    class main
+    disabled
+
+# the radio service may send messages to the modem
+service modem_access /system/bin/modem_access
+    class core
+    oneshot
+
+# uses the SIM card as soon as the modem finds one
+service sim_start /system/bin/sim_start
+    class main
+    user radio
+    group radio
 
 # Cameras: programs of the stock Android 8.1, in a tree of their own
 service camera_log /system/bin/log_bridge

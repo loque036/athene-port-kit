@@ -14,3 +14,6 @@
 /dev/media*               0660   system     camera
 /dev/v4l-subdev*          0660   system     camera
 /dev/jpeg0                0660   system     camera
+# Channels to the modem
+/dev/smdcntl0              0640   radio      radio
+/dev/smdcntl8              0640   radio      radio

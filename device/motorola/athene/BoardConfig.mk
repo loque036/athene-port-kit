@@ -79,5 +79,8 @@ WIFI_DRIVER_FW_PATH_AP := "ap"
 TARGET_BOOTANIMATION := device/motorola/athene/bootanimation/bootanimation.zip
 
 # SELinux: the rules of Android 4.4, with the names of the devices of this phone
+# The modem offers its services on the message router only
+BOARD_RIL_QMI_ROUTER := true
+
 BOARD_SEPOLICY_DIRS += device/motorola/athene/sepolicy
 BOARD_SEPOLICY_UNION += file_contexts gpu.te vold.te
