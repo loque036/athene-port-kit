@@ -50,6 +50,9 @@ BOARD_USES_ALSA_AUDIO := true
 TARGET_QCOM_AUDIO_VARIANT := caf
 # the modem carries calls in the "VoiceMMode1" session
 AUDIO_FEATURE_VOICEMMODE1 := true
+# the phone app of CM 11 does not tell the driver which session a call uses, so the
+# driver has to start the call itself
+AUDIO_FEATURE_DISABLED_MULTI_VOICE_SESSIONS := true
 
 # Bluetooth: WCN36xx over shared memory; BOARD_BLUETOOTH_QCOM_PRONTO_INIT is ours (patches/hardware_qcom_bt)
 BOARD_HAVE_BLUETOOTH := true
