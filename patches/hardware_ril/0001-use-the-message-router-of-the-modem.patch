@@ -6,9 +6,9 @@ index 1f616b1..f49e484 100644
  
  LOCAL_CFLAGS := -DRIL_SHLIB
  
-+# a radio library from 2014: see qmi_router.c and log_lock.c
++# a radio library from 2014: see qmi_router.c, log_lock.c and no_qmux.c
 +ifeq ($(BOARD_RIL_QMI_ROUTER),true)
-+LOCAL_SRC_FILES += qmi_router.c log_lock.c
++LOCAL_SRC_FILES += qmi_router.c log_lock.c no_qmux.c
 +LOCAL_LDFLAGS += -Wl,--export-dynamic
 +endif
 +
@@ -62,6 +62,40 @@ index 0000000..6b6dc5d
 +        RLOGI("log_lock: the log lock of the radio library may be taken twice");
 +    }
 +    return libc_init(mutex, attr);
++}
+diff --git a/rild/no_qmux.c b/rild/no_qmux.c
+new file mode 100644
+index 0000000..d94decf
+--- /dev/null
++++ b/rild/no_qmux.c
+@@ -0,0 +1,28 @@
++/*
++ * Copyright (C) 2027 loque036
++ * SPDX-License-Identifier: Apache-2.0
++ *
++ * The radio library also connects to qmuxd, the daemon for the old "QMUX" channels of the
++ * modem. The modem of the Moto G4 does not open those channels, so the library waited
++ * almost a minute at every start for a connection that is of no use, and Android asked
++ * for the PIN only after that. These functions say at once that there is none.
++ *
++ * rild exports them, and the linker looks in the program first, so the library gets them
++ * in place of the ones in libqmi_client_qmux.so.
++ */
++#define FAILED  (-1)
++
++int qmi_qmux_if_pwr_up_init(const char *port, void *params);
++int qmi_qmux_if_pwr_up_init_ex(const char *port, void *params, unsigned int flags);
++
++int qmi_qmux_if_pwr_up_init(const char *port, void *params)
++{
++    (void)port; (void)params;
++    return FAILED;
++}
++
++int qmi_qmux_if_pwr_up_init_ex(const char *port, void *params, unsigned int flags)
++{
++    (void)port; (void)params; (void)flags;
++    return FAILED;
 +}
 diff --git a/rild/qmi_router.c b/rild/qmi_router.c
 new file mode 100644
