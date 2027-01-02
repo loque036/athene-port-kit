@@ -2,7 +2,7 @@
 
 <!-- badges: static shields.io images, updated after every build -->
 ![CyanogenMod](https://img.shields.io/badge/CyanogenMod-11_(Android_4.4)-0E9C8F)
-![Status](https://img.shields.io/badge/status-build22:_mobile_network-orange)
+![Status](https://img.shields.io/badge/status-build23:_mobile_network-orange)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 How far back can the **Motorola Moto G4 (athene, XT1622)** go? This branch ports **CyanogenMod**
@@ -22,15 +22,15 @@ finished. This branch shares no code with it: different build system, a 32-bit b
 
 | Version | Android | Boots | Notes |
 |---|---|---|---|
-| CM 11 | 4.4 | yes, [build22](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20270102-build22) (2027-01-02) | early test build, see below |
+| CM 11 | 4.4 | yes, [build23](https://github.com/loque036/athene-port-kit/releases/tag/cm-11-20270102-build23) (2027-01-02) | early test build, see below |
 
 ### What works on CyanogenMod 11
 
-Status of build22 (2027-01-02), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
+Status of build23 (2027-01-02), checked on an XT1622. What did not change since an earlier build was not tested again. Numbers in brackets are fixes; see [docs/FIXES.md](docs/FIXES.md).
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start and restart**: in under 30 seconds from the phone's own storage (10, 11, 45), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: registers on 4G and 2G and shows the operator, but 4G reception is noisy, cause not known yet (67). Calls connect; they were silent until build21, and the fix in build22 is not tested with a real call yet (68). SMS is not tested, mobile data does not work |
+| **Start and restart**: in under 30 seconds from the phone's own storage (10, 11, 45), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: registers on 4G and 2G and shows the operator, but 4G reception is noisy, cause not known yet (67). Calls connect; they were silent until build21, and the fix in build22 is not tested with a real call yet (68). SMS is not tested. Mobile data has a first version, IPv4 only, not tested with a network yet (69) |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB OTG** failed in the ROM test app; set up in build12 (53), not tested yet |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) |  |

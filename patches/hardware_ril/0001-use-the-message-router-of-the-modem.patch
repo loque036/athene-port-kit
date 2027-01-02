@@ -1,20 +1,860 @@
 diff --git a/rild/Android.mk b/rild/Android.mk
-index 1f616b1..f49e484 100644
+index 1f616b1..23f9873 100644
 --- a/rild/Android.mk
 +++ b/rild/Android.mk
-@@ -19,6 +19,12 @@ LOCAL_WHOLE_STATIC_LIBRARIES := \
+@@ -19,6 +19,16 @@ LOCAL_WHOLE_STATIC_LIBRARIES := \
  
  LOCAL_CFLAGS := -DRIL_SHLIB
  
 +# a radio library from 2014: see qmi_router.c, log_lock.c and no_qmux.c
 +ifeq ($(BOARD_RIL_QMI_ROUTER),true)
 +LOCAL_SRC_FILES += qmi_router.c log_lock.c no_qmux.c
++# mobile data without QMUX: see data_calls.c
++LOCAL_SRC_FILES += data_calls.c
++LOCAL_CFLAGS += -DOWN_DATA_CALLS
++LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
 +LOCAL_LDFLAGS += -Wl,--export-dynamic
 +endif
 +
  LOCAL_MODULE:= rild
  LOCAL_MODULE_TAGS := optional
  
+diff --git a/rild/data_calls.c b/rild/data_calls.c
+new file mode 100644
+index 0000000..65257bb
+--- /dev/null
++++ b/rild/data_calls.c
+@@ -0,0 +1,830 @@
++/*
++ * Copyright (C) 2027 loque036
++ * SPDX-License-Identifier: Apache-2.0
++ *
++ * Mobile data for the Moto G4.
++ *
++ * The radio library from 2014 and its helper netmgrd set up data connections over the old
++ * "QMUX" channels, which this modem does not open. So rild answers Android's requests for
++ * data connections itself and passes all others on to the library:
++ *
++ *  - once: the data path. The modem sends packets with a small header (QMAP) through the
++ *    IPA hardware to the network device rmnet_ipa0; the kernel's rmnet_data driver sorts
++ *    them into one device for each connection.
++ *  - for each connection: the "WDS" service of the modem starts it and gives the address.
++ *
++ * The layout of the modem's messages is the one documented by the libqmi project, the rest
++ * comes from the headers of the kernel. Only IPv4 for now.
++ */
++#include <arpa/inet.h>
++#include <errno.h>
++#include <linux/netlink.h>
++#include <net/if.h>
++#include <netinet/in.h>
++#include <poll.h>
++#include <pthread.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/socket.h>
++#include <time.h>
++#include <unistd.h>
++
++#include <linux/msm_ipc.h>
++#include <linux/msm_rmnet.h>
++#include <linux/rmnet_data.h>
++
++#define LOG_TAG "data_calls"
++#include <utils/Log.h>
++
++#include <telephony/ril.h>
++
++#define WDS     0x01
++#define WDA     0x1a
++#define DPM     0x2f
++
++#define WDS_START           0x0020
++#define WDS_STOP            0x0021
++#define WDS_STATUS          0x0022
++#define WDS_SETTINGS        0x002d
++#define WDS_SET_FAMILY      0x004d
++#define WDS_BIND_MUX        0x00a2
++#define WDA_SET_FORMAT      0x0020
++#define DPM_OPEN_PORT       0x0020
++
++#define ENDPOINT_EMBEDDED   4
++#define ENDPOINT_ID         1
++#define LINK_IP             2
++#define QMAP                5
++
++#define DEVICE  "rmnet_ipa0"
++#define CALLS   3
++#define UNKNOWN_CAUSE   0xffff
++
++enum { REQUEST = 0, RESPONSE = 2, INDICATION = 4 };
++
++struct service {
++    int s;
++    uint16_t transaction;
++    struct sockaddr_msm_ipc to;
++};
++
++struct msg {
++    uint8_t data[1024];
++    int len;
++};
++
++struct call {
++    struct service wds;
++    uint32_t handle;
++    volatile int used, up, closing;
++    int mtu;
++    char ifname[IFNAMSIZ], address[32], gateway[20], dns[44];
++};
++
++static struct call calls[CALLS];
++static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
++
++static uint32_t get(const uint8_t *p, int len)
++{
++    uint32_t v = 0;
++
++    while (len--)
++        v = v << 8 | p[len];
++    return v;
++}
++
++static void tlv(struct msg *m, int type, const void *data, int len)
++{
++    if (m->len + 3 + len > (int)sizeof(m->data))
++        return;
++    m->data[m->len++] = type;
++    m->data[m->len++] = len;
++    m->data[m->len++] = len >> 8;
++    memcpy(m->data + m->len, data, len);
++    m->len += len;
++}
++
++static void tlv8(struct msg *m, int type, uint8_t v)
++{
++    tlv(m, type, &v, 1);
++}
++
++static void tlv32(struct msg *m, int type, uint32_t v)
++{
++    tlv(m, type, &v, 4);        /* this phone is little endian, like the messages */
++}
++
++/* A value of at least min bytes in a received message, or NULL */
++static const uint8_t *value(const struct msg *m, int type, int min)
++{
++    const uint8_t *p = m->data + 7;
++    int len = m->len - 7;
++
++    while (len >= 3) {
++        int l = get(p + 1, 2);
++
++        if (l > len - 3)
++            return NULL;
++        if (p[0] == type)
++            return l >= min ? p + 3 : NULL;
++        p += 3 + l;
++        len -= 3 + l;
++    }
++    return NULL;
++}
++
++static int service_open(struct service *v, unsigned id)
++{
++    union {
++        struct server_lookup_args a;
++        uint8_t room[sizeof(struct server_lookup_args) + sizeof(struct msm_ipc_server_info)];
++    } u;
++
++    memset(v, 0, sizeof(*v));
++    v->s = socket(AF_MSM_IPC, SOCK_DGRAM, 0);
++    if (v->s < 0) {
++        RLOGE("no message router: %s", strerror(errno));
++        return -1;
++    }
++    memset(&u, 0, sizeof(u));
++    u.a.port_name.service = id;
++    u.a.num_entries_in_array = 1;
++    if (ioctl(v->s, IPC_ROUTER_IOCTL_LOOKUP_SERVER, &u) < 0 || u.a.num_entries_found < 1) {
++        RLOGE("the modem has no service %#x", id);
++        close(v->s);
++        v->s = -1;
++        return -1;
++    }
++    v->to.family = AF_MSM_IPC;
++    v->to.address.addrtype = MSM_IPC_ADDR_ID;
++    v->to.address.addr.port_addr.node_id = u.a.srv_info[0].node_id;
++    v->to.address.addr.port_addr.port_id = u.a.srv_info[0].port_id;
++    return 0;
++}
++
++static void service_close(struct service *v)
++{
++    if (v->s >= 0)
++        close(v->s);
++    v->s = -1;
++}
++
++static void begin(struct msg *m)
++{
++    m->len = 7;
++}
++
++static int send_msg(struct service *v, unsigned id, struct msg *m)
++{
++    int len = m->len - 7;
++
++    v->transaction++;
++    m->data[0] = REQUEST;
++    m->data[1] = v->transaction; m->data[2] = v->transaction >> 8;
++    m->data[3] = id; m->data[4] = id >> 8;
++    m->data[5] = len; m->data[6] = len >> 8;
++    return sendto(v->s, m->data, m->len, 0, (struct sockaddr *)&v->to, sizeof(v->to)) < 0 ? -1 : 0;
++}
++
++/* 1: a message, 0: none in that time, -1: error */
++static int receive(struct service *v, struct msg *m, int ms)
++{
++    struct pollfd p = { v->s, POLLIN, 0 };
++    int n = poll(&p, 1, ms);
++
++    if (n < 0)
++        return errno == EINTR ? 0 : -1;
++    if (!n)
++        return 0;
++    if (!(p.revents & POLLIN))
++        return -1;
++    m->len = recv(v->s, m->data, sizeof(m->data), 0);
++    return m->len >= 7 ? 1 : -1;
++}
++
++static int seconds(void)
++{
++    struct timespec t;
++
++    clock_gettime(CLOCK_MONOTONIC, &t);
++    return t.tv_sec;
++}
++
++/* Sends a request and waits for its answer: 0, the error of the modem, or -1 */
++static int ask(struct service *v, unsigned id, struct msg *m, int timeout)
++{
++    int end = seconds() + timeout, n;
++    uint16_t transaction;
++    const uint8_t *r;
++
++    if (send_msg(v, id, m) < 0) {
++        RLOGE("message %#x: %s", id, strerror(errno));
++        return -1;
++    }
++    transaction = v->transaction;
++    while (seconds() <= end) {
++        n = receive(v, m, 500);
++        if (n < 0)
++            break;
++        if (!n || m->data[0] != RESPONSE || get(m->data + 1, 2) != transaction)
++            continue;
++        r = value(m, 0x02, 4);
++        if (!r)
++            break;
++        return get(r, 2) ? (int)get(r + 2, 2) : 0;
++    }
++    RLOGE("message %#x: no answer", id);
++    return -1;
++}
++
++/* ---- the data path ---- */
++
++static int device_ioctl(int s, struct rmnet_ioctl_extended_s *x, const char *what)
++{
++    struct ifreq r;
++    int rc;
++
++    memset(&r, 0, sizeof(r));
++    strlcpy(r.ifr_name, DEVICE, sizeof(r.ifr_name));
++    r.ifr_data = (void *)x;
++    rc = ioctl(s, RMNET_IOCTL_EXTENDED, &r);
++    if (rc < 0)
++        RLOGE("%s: %s", what, strerror(errno));
++    return rc;
++}
++
++static int set_up(int s, const char *ifname, int up)
++{
++    struct ifreq r;
++
++    memset(&r, 0, sizeof(r));
++    strlcpy(r.ifr_name, ifname, sizeof(r.ifr_name));
++    if (ioctl(s, SIOCGIFFLAGS, &r) < 0)
++        return -1;
++    if (up)
++        r.ifr_flags |= IFF_UP;
++    else
++        r.ifr_flags &= ~IFF_UP;
++    return ioctl(s, SIOCSIFFLAGS, &r);
++}
++
++/* One command for the rmnet_data driver; returns its code */
++static int driver(int nl, struct rmnet_nl_msg_s *c, int type, const char *what)
++{
++    struct {
++        struct nlmsghdr h;
++        struct rmnet_nl_msg_s c;
++    } m;
++    struct sockaddr_nl kernel;
++    static int seq;
++    int rc;
++
++    memset(&m, 0, sizeof(m));
++    m.c = *c;
++    m.c.message_type = type;
++    m.c.crd = RMNET_NETLINK_MSG_COMMAND;
++    m.c.arg_length = sizeof(m.c.data);
++    m.h.nlmsg_len = sizeof(m);
++    m.h.nlmsg_seq = ++seq;
++    m.h.nlmsg_flags = NLM_F_REQUEST;
++    {
++        struct sockaddr_nl me;
++        socklen_t l = sizeof(me);
++        getsockname(nl, (struct sockaddr *)&me, &l);
++        m.h.nlmsg_pid = me.nl_pid;
++    }
++    memset(&kernel, 0, sizeof(kernel));
++    kernel.nl_family = AF_NETLINK;
++    if (sendto(nl, &m, sizeof(m), 0, (struct sockaddr *)&kernel, sizeof(kernel)) < 0
++            || recv(nl, &m, sizeof(m), 0) < (int)sizeof(m)) {
++        RLOGE("%s: %s", what, strerror(errno));
++        return -1;
++    }
++    rc = m.c.crd == RMNET_NETLINK_MSG_RETURNCODE ? m.c.return_code : 0;
++    if (rc)
++        RLOGE("%s: code %d", what, rc);
++    return rc;
++}
++
++static int modem_format(uint32_t rx, uint32_t tx)
++{
++    uint32_t endpoint[2] = { ENDPOINT_EMBEDDED, ENDPOINT_ID };
++    struct service v;
++    struct msg m;
++    int rc;
++
++    if (!service_open(&v, DPM)) {
++        struct { uint8_t count; uint32_t type, id, rx, tx; } __attribute__((packed))
++            port = { 1, ENDPOINT_EMBEDDED, ENDPOINT_ID, rx, tx };
++        begin(&m);
++        tlv(&m, 0x11, &port, sizeof(port));
++        rc = ask(&v, DPM_OPEN_PORT, &m, 5);
++        RLOGI("data port: %d", rc);
++        service_close(&v);
++    }
++    if (service_open(&v, WDA))
++        return -1;
++    begin(&m);
++    tlv8(&m, 0x10, 0);              /* no QoS header */
++    tlv32(&m, 0x11, LINK_IP);
++    tlv32(&m, 0x12, QMAP);          /* to the modem */
++    tlv32(&m, 0x13, QMAP);          /* from the modem */
++    tlv32(&m, 0x15, 10);            /* at most 10 packets or 4 KB in one piece */
++    tlv32(&m, 0x16, 4096);
++    tlv(&m, 0x17, endpoint, sizeof(endpoint));
++    rc = ask(&v, WDA_SET_FORMAT, &m, 5);
++    if (!rc) {
++        const uint8_t *up = value(&m, 0x12, 4), *down = value(&m, 0x13, 4);
++        RLOGI("data format: up %d, down %d", up ? (int)get(up, 4) : -1, down ? (int)get(down, 4) : -1);
++        if (!up || !down || get(up, 4) != QMAP || get(down, 4) != QMAP)
++            rc = -1;
++    } else {
++        RLOGE("data format: error %d", rc);
++    }
++    service_close(&v);
++    return rc;
++}
++
++static int path_setup(void)
++{
++    struct rmnet_ioctl_extended_s x;
++    struct rmnet_nl_msg_s c;
++    struct sockaddr_nl me;
++    char name[IFNAMSIZ];
++    int s, nl, i, rc = -1;
++
++    snprintf(name, sizeof(name), "rmnet_data%d", CALLS - 1);
++    if (if_nametoindex(name))
++        return 0;               /* done by an earlier rild; it lasts until the phone restarts */
++    s = socket(AF_INET, SOCK_DGRAM, 0);
++    nl = socket(AF_NETLINK, SOCK_RAW, RMNET_NETLINK_PROTO);
++    memset(&me, 0, sizeof(me));
++    me.nl_family = AF_NETLINK;
++    if (s < 0 || nl < 0 || bind(nl, (struct sockaddr *)&me, sizeof(me)) < 0) {
++        RLOGE("sockets: %s", strerror(errno));
++        goto out;
++    }
++    memset(&x, 0, sizeof(x));
++    x.extended_ioctl = RMNET_IOCTL_GET_EP_PAIR;
++    if (device_ioctl(s, &x, "pipes") < 0)
++        goto out;
++    /* the kernel names them from the hardware's side: what it produces, the phone receives */
++    if (modem_format(x.u.ipa_ep_pair.producer_pipe_num, x.u.ipa_ep_pair.consumer_pipe_num))
++        goto out;
++
++    memset(&x, 0, sizeof(x));
++    x.extended_ioctl = RMNET_IOCTL_SET_INGRESS_DATA_FORMAT;
++    x.u.data = RMNET_IOCTL_INGRESS_FORMAT_MAP | RMNET_IOCTL_INGRESS_FORMAT_DEAGGREGATION
++            | RMNET_IOCTL_INGRESS_FORMAT_DEMUXING;
++    if (device_ioctl(s, &x, "receive format") < 0)
++        goto out;
++    memset(&x, 0, sizeof(x));
++    x.extended_ioctl = RMNET_IOCTL_SET_EGRESS_DATA_FORMAT;
++    x.u.data = RMNET_IOCTL_EGRESS_FORMAT_MAP | RMNET_IOCTL_EGRESS_FORMAT_MUXING;
++    if (device_ioctl(s, &x, "send format") < 0)
++        goto out;
++
++    memset(&c, 0, sizeof(c));
++    strlcpy((char *)c.data, DEVICE, RMNET_MAX_STR_LEN);
++    if (driver(nl, &c, RMNET_NETLINK_ASSOCIATE_NETWORK_DEVICE, "attach"))
++        goto out;
++    memset(&c, 0, sizeof(c));
++    strlcpy((char *)c.data_format.dev, DEVICE, RMNET_MAX_STR_LEN);
++    c.data_format.flags = RMNET_EGRESS_FORMAT_MAP | RMNET_EGRESS_FORMAT_MUXING;
++    if (driver(nl, &c, RMNET_NETLINK_SET_LINK_EGRESS_DATA_FORMAT, "driver send format"))
++        goto out;
++    c.data_format.flags = RMNET_INGRESS_FORMAT_MAP | RMNET_INGRESS_FORMAT_DEAGGREGATION
++            | RMNET_INGRESS_FORMAT_DEMUXING | RMNET_INGRESS_FORMAT_MAP_COMMANDS;
++    if (driver(nl, &c, RMNET_NETLINK_SET_LINK_INGRESS_DATA_FORMAT, "driver receive format"))
++        goto out;
++    for (i = 0; i < CALLS; i++) {
++        snprintf(name, sizeof(name), "rmnet_data%d", i);
++        memset(&c, 0, sizeof(c));
++        c.vnd.id = i;
++        if (driver(nl, &c, RMNET_NETLINK_NEW_VND, "new device"))
++            goto out;
++        memset(&c, 0, sizeof(c));
++        strlcpy((char *)c.local_ep_config.dev, DEVICE, RMNET_MAX_STR_LEN);
++        strlcpy((char *)c.local_ep_config.next_dev, name, RMNET_MAX_STR_LEN);
++        c.local_ep_config.ep_id = i + 1;
++        c.local_ep_config.operating_mode = RMNET_EPMODE_VND;
++        if (driver(nl, &c, RMNET_NETLINK_SET_LOGICAL_EP_CONFIG, "connect device"))
++            goto out;
++        memset(&x, 0, sizeof(x));
++        x.extended_ioctl = RMNET_IOCTL_ADD_MUX_CHANNEL;
++        x.u.rmnet_mux_val.mux_id = i + 1;
++        strlcpy((char *)x.u.rmnet_mux_val.vchannel_name, name, IFNAMSIZ);
++        if (device_ioctl(s, &x, "channel") < 0)
++            goto out;
++    }
++    if (set_up(s, DEVICE, 1) < 0) {
++        RLOGE("%s does not start: %s", DEVICE, strerror(errno));
++        goto out;
++    }
++    RLOGI("data path ready");
++    rc = 0;
++out:
++    if (s >= 0)
++        close(s);
++    if (nl >= 0)
++        close(nl);
++    return rc;
++}
++
++/* ---- connections ---- */
++
++static void dotted(char *to, int size, const uint8_t *p)
++{
++    snprintf(to, size, "%d.%d.%d.%d", p[3], p[2], p[1], p[0]);
++}
++
++static int interface_on(struct call *c, const uint8_t *ip, int prefix)
++{
++    struct sockaddr_in *a;
++    struct ifreq r;
++    int s = socket(AF_INET, SOCK_DGRAM, 0), rc = -1;
++
++    if (s < 0)
++        return -1;
++    memset(&r, 0, sizeof(r));
++    strlcpy(r.ifr_name, c->ifname, sizeof(r.ifr_name));
++    r.ifr_mtu = c->mtu;
++    if (ioctl(s, SIOCSIFMTU, &r) < 0)
++        RLOGE("packet size: %s", strerror(errno));
++    a = (struct sockaddr_in *)&r.ifr_addr;
++    memset(a, 0, sizeof(*a));
++    a->sin_family = AF_INET;
++    a->sin_addr.s_addr = htonl(get(ip, 4));
++    if (ioctl(s, SIOCSIFADDR, &r) < 0)
++        goto out;
++    a->sin_addr.s_addr = htonl(0xffffffffu << (32 - prefix));
++    if (ioctl(s, SIOCSIFNETMASK, &r) < 0)
++        goto out;
++    rc = set_up(s, c->ifname, 1);
++out:
++    if (rc < 0)
++        RLOGE("%s: %s", c->ifname, strerror(errno));
++    close(s);
++    return rc;
++}
++
++static void interface_off(struct call *c)
++{
++    int s = socket(AF_INET, SOCK_DGRAM, 0);
++    struct ifreq r;
++
++    if (s < 0)
++        return;
++    memset(&r, 0, sizeof(r));
++    strlcpy(r.ifr_name, c->ifname, sizeof(r.ifr_name));
++    r.ifr_addr.sa_family = AF_INET;
++    ioctl(s, SIOCSIFADDR, &r);
++    set_up(s, c->ifname, 0);
++    close(s);
++}
++
++static int settings(struct call *c)
++{
++    const uint8_t *ip, *mask, *p;
++    int prefix = 32, rc;
++    struct msg m;
++
++    begin(&m);
++    tlv32(&m, 0x10, 0x0010 | 0x0100 | 0x0200 | 0x2000 | 0x8000);
++    rc = ask(&c->wds, WDS_SETTINGS, &m, 10);
++    ip = value(&m, 0x1e, 4);
++    if (rc || !ip) {
++        RLOGE("no address: %d", rc);
++        return -1;
++    }
++    mask = value(&m, 0x21, 4);
++    if (mask && get(mask, 4))
++        prefix = 32 - __builtin_ctz(get(mask, 4));
++    dotted(c->address, sizeof(c->address), ip);
++    snprintf(c->address + strlen(c->address), 4, "/%d", prefix);
++    c->gateway[0] = c->dns[0] = 0;
++    if ((p = value(&m, 0x20, 4)))
++        dotted(c->gateway, sizeof(c->gateway), p);
++    if ((p = value(&m, 0x15, 4)) && get(p, 4))
++        dotted(c->dns, sizeof(c->dns), p);
++    if ((p = value(&m, 0x16, 4)) && get(p, 4)) {
++        int l = strlen(c->dns);
++        if (l)
++            c->dns[l++] = ' ';
++        dotted(c->dns + l, sizeof(c->dns) - l, p);
++    }
++    p = value(&m, 0x29, 4);
++    c->mtu = p && get(p, 4) >= 576 && get(p, 4) <= 1500 ? (int)get(p, 4) : 1500;
++    return interface_on(c, ip, prefix);
++}
++
++static void call_stop(struct call *c)
++{
++    struct msg m;
++
++    if (c->handle) {
++        begin(&m);
++        tlv32(&m, 0x01, c->handle);
++        ask(&c->wds, WDS_STOP, &m, 10);
++    }
++    interface_off(c);
++    service_close(&c->wds);
++    c->handle = 0;
++}
++
++/* Starts a connection: 0, or the cause of the failure as Android counts them */
++static int call_start(struct call *c, const char *apn, const char *user, const char *password, int auth)
++{
++    int i = c - calls, rc, cause = UNKNOWN_CAUSE;
++    uint32_t endpoint[2] = { ENDPOINT_EMBEDDED, ENDPOINT_ID };
++    const uint8_t *p;
++    struct msg m;
++
++    snprintf(c->ifname, sizeof(c->ifname), "rmnet_data%d", i);
++    c->handle = 0;
++    pthread_mutex_lock(&lock);
++    rc = path_setup();
++    pthread_mutex_unlock(&lock);
++    if (rc || service_open(&c->wds, WDS))
++        return cause;
++
++    begin(&m);
++    tlv(&m, 0x10, endpoint, sizeof(endpoint));
++    tlv8(&m, 0x11, i + 1);
++    rc = ask(&c->wds, WDS_BIND_MUX, &m, 5);
++    if (rc) {
++        RLOGE("channel %d: error %d", i + 1, rc);
++        goto fail;
++    }
++    begin(&m);
++    tlv8(&m, 0x01, 4);
++    rc = ask(&c->wds, WDS_SET_FAMILY, &m, 5);
++    if (rc)
++        RLOGE("IPv4: error %d", rc);
++
++    begin(&m);
++    if (apn && *apn)
++        tlv(&m, 0x14, apn, strlen(apn));
++    tlv8(&m, 0x16, auth & 3);
++    if (user && *user)
++        tlv(&m, 0x17, user, strlen(user));
++    if (password && *password)
++        tlv(&m, 0x18, password, strlen(password));
++    tlv8(&m, 0x19, 4);
++    rc = ask(&c->wds, WDS_START, &m, 60);
++    if (rc) {
++        p = rc > 0 ? value(&m, 0x11, 4) : NULL;
++        RLOGE("connection: error %d, reason %d/%d", rc, p ? (int)get(p, 2) : -1, p ? (int)get(p + 2, 2) : -1);
++        if (p && get(p, 2) == 6 && get(p + 2, 2))   /* the network's own cause numbers */
++            cause = get(p + 2, 2);
++        goto fail;
++    }
++    p = value(&m, 0x01, 4);
++    c->handle = p ? get(p, 4) : 0;
++    if (settings(c))
++        goto fail;
++    c->up = 1;
++    RLOGI("%s is connected", c->ifname);
++    return 0;
++fail:
++    call_stop(c);
++    return cause;
++}
++
++/* Waits until the connection ends. Returns 1 if the network or the modem ended it. */
++static int call_wait(struct call *c)
++{
++    struct msg m;
++    int n;
++
++    while (!c->closing) {
++        const uint8_t *p;
++
++        n = receive(&c->wds, &m, 1000);
++        if (n < 0)
++            return 1;
++        if (!n || m.data[0] != INDICATION || get(m.data + 3, 2) != WDS_STATUS)
++            continue;
++        p = value(&m, 0x01, 1);
++        if (p && p[0] == 1)
++            return 1;
++    }
++    return 0;
++}
++
++#ifdef TEST_TOOL
++int main(int argc, char **argv)
++{
++    int rc;
++
++    if (argc < 2) {
++        rc = path_setup();
++        printf("data path: %d\n", rc);
++        return rc;
++    }
++    rc = call_start(&calls[0], argv[1], NULL, NULL, 0);
++    printf("connection: %d\n", rc);
++    if (!rc) {
++        sleep(argc > 2 ? atoi(argv[2]) : 10);
++        call_stop(&calls[0]);
++    }
++    return rc;
++}
++#else
++
++/* ---- rild: Android's requests ---- */
++
++struct request {
++    int cid;
++    RIL_Token t;
++    char *apn, *user, *password;
++    int auth;
++};
++
++static RIL_RadioFunctions ours;
++static const RIL_RadioFunctions *library;
++static const struct RIL_Env *android;
++static int last_cause;
++
++static void describe(struct call *c, RIL_Data_Call_Response_v6 *r)
++{
++    memset(r, 0, sizeof(*r));
++    r->suggestedRetryTime = -1;
++    r->cid = c - calls + 1;
++    r->active = 2;
++    r->type = "IP";
++    r->ifname = c->ifname;
++    r->addresses = c->address;
++    r->dnses = c->dns;
++    r->gateways = c->gateway;
++}
++
++static int describe_all(RIL_Data_Call_Response_v6 *r)
++{
++    int i, n = 0;
++
++    for (i = 0; i < CALLS; i++)
++        if (calls[i].up)
++            describe(&calls[i], &r[n++]);
++    return n;
++}
++
++static void tell_android(void)
++{
++    RIL_Data_Call_Response_v6 r[CALLS];
++    int n = describe_all(r);
++
++    android->OnUnsolicitedResponse(RIL_UNSOL_DATA_CALL_LIST_CHANGED, r, n * sizeof(r[0]));
++}
++
++static void request_free(struct request *q)
++{
++    free(q->apn);
++    free(q->user);
++    free(q->password);
++    free(q);
++}
++
++static void *call_thread(void *arg)
++{
++    struct request *q = arg;
++    struct call *c = &calls[q->cid - 1];
++    RIL_Data_Call_Response_v6 r;
++    int cause, ended;
++
++    cause = call_start(c, q->apn, q->user, q->password, q->auth);
++    if (cause) {
++        memset(&r, 0, sizeof(r));
++        r.status = last_cause = cause;
++        r.suggestedRetryTime = -1;
++        r.type = r.ifname = r.addresses = r.dnses = r.gateways = "";
++        c->used = 0;
++        android->OnRequestComplete(q->t, RIL_E_SUCCESS, &r, sizeof(r));
++        request_free(q);
++        return NULL;
++    }
++    describe(c, &r);
++    android->OnRequestComplete(q->t, RIL_E_SUCCESS, &r, sizeof(r));
++    request_free(q);
++
++    ended = call_wait(c);
++    RLOGI("%s ends%s", c->ifname, ended ? ", by the network" : "");
++    c->up = 0;
++    call_stop(c);
++    c->used = 0;
++    if (ended)
++        tell_android();
++    return NULL;
++}
++
++static char *copy(const char *s)
++{
++    return s ? strdup(s) : NULL;
++}
++
++/* data: radio type, profile, APN, user, password, login type, "IP"... */
++static void setup_request(char **data, size_t len, RIL_Token t)
++{
++    int i, fields = len / sizeof(char *);
++    struct request *q;
++    pthread_t thread;
++
++    for (i = 0; i < CALLS && calls[i].used; i++)
++        ;
++    q = i < CALLS && data && fields >= 6 ? calloc(1, sizeof(*q)) : NULL;
++    if (!q) {
++        android->OnRequestComplete(t, RIL_E_GENERIC_FAILURE, NULL, 0);
++        return;
++    }
++    q->cid = i + 1;
++    q->t = t;
++    q->apn = copy(data[2]);
++    q->user = copy(data[3]);
++    q->password = copy(data[4]);
++    q->auth = data[5] ? atoi(data[5]) : 0;
++    calls[i].closing = calls[i].up = 0;
++    calls[i].used = 1;
++    if (pthread_create(&thread, NULL, call_thread, q)) {
++        calls[i].used = 0;
++        request_free(q);
++        android->OnRequestComplete(t, RIL_E_GENERIC_FAILURE, NULL, 0);
++        return;
++    }
++    pthread_detach(thread);
++}
++
++static void *end_thread(void *arg)
++{
++    struct request *q = arg;
++    struct call *c = &calls[q->cid - 1];
++    int i;
++
++    for (i = 0; i < 150 && c->used; i++)    /* the thread of the call cleans up */
++        usleep(100000);
++    android->OnRequestComplete(q->t, RIL_E_SUCCESS, NULL, 0);
++    request_free(q);
++    return NULL;
++}
++
++static void end_request(char **data, size_t len, RIL_Token t)
++{
++    int cid = data && len >= sizeof(char *) && data[0] ? atoi(data[0]) : 0;
++    struct request *q;
++    pthread_t thread;
++
++    if (cid < 1 || cid > CALLS || !calls[cid - 1].used) {
++        android->OnRequestComplete(t, RIL_E_SUCCESS, NULL, 0);  /* it has ended already */
++        return;
++    }
++    calls[cid - 1].closing = 1;
++    q = calloc(1, sizeof(*q));
++    if (q) {
++        q->cid = cid;
++        q->t = t;
++        if (!pthread_create(&thread, NULL, end_thread, q)) {
++            pthread_detach(thread);
++            return;
++        }
++        free(q);
++    }
++    android->OnRequestComplete(t, RIL_E_SUCCESS, NULL, 0);
++}
++
++static void on_request(int request, void *data, size_t len, RIL_Token t)
++{
++    RIL_Data_Call_Response_v6 r[CALLS];
++
++    switch (request) {
++    case RIL_REQUEST_SETUP_DATA_CALL:
++        setup_request(data, len, t);
++        break;
++    case RIL_REQUEST_DEACTIVATE_DATA_CALL:
++        end_request(data, len, t);
++        break;
++    case RIL_REQUEST_DATA_CALL_LIST:
++        len = describe_all(r) * sizeof(r[0]);
++        android->OnRequestComplete(t, RIL_E_SUCCESS, r, len);
++        break;
++    case RIL_REQUEST_LAST_DATA_CALL_FAIL_CAUSE:
++        android->OnRequestComplete(t, RIL_E_SUCCESS, &last_cause, sizeof(last_cause));
++        break;
++    default:
++        library->onRequest(request, data, len, t);
++    }
++}
++
++/* Called by rild with the functions of the radio library; returns the ones to use */
++const RIL_RadioFunctions *data_calls_init(const RIL_RadioFunctions *functions, const struct RIL_Env *env)
++{
++    if (!functions)
++        return functions;
++    library = functions;
++    android = env;
++    ours = *functions;
++    ours.onRequest = on_request;
++    return &ours;
++}
++#endif
 diff --git a/rild/log_lock.c b/rild/log_lock.c
 new file mode 100644
 index 0000000..6b6dc5d
@@ -162,3 +1002,29 @@ index 0000000..485365e
 +
 +    return f ? f(service, port(instance), info) : INTERNAL_ERROR;
 +}
+diff --git a/rild/rild.c b/rild/rild.c
+index 4496cdd..07a9618 100644
+--- a/rild/rild.c
++++ b/rild/rild.c
+@@ -53,6 +53,11 @@ extern char rild[MAX_SOCKET_NAME_LENGTH] __attribute__((weak));
+ 
+ extern void RIL_register (const RIL_RadioFunctions *callbacks);
+ 
++#ifdef OWN_DATA_CALLS
++extern const RIL_RadioFunctions *data_calls_init(const RIL_RadioFunctions *functions,
++                           const struct RIL_Env *env);
++#endif
++
+ extern void RIL_onRequestComplete(RIL_Token t, RIL_Errno e,
+                            void *response, size_t responselen);
+ 
+@@ -333,6 +338,9 @@ OpenLib:
+     }
+ #endif
+ 
++#ifdef OWN_DATA_CALLS
++    funcs = data_calls_init(funcs, &s_rilEnv);
++#endif
+     RIL_register(funcs);
+ 
+ done:
