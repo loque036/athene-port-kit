@@ -30,7 +30,7 @@ Status of build15 (2027-01-01), checked on an XT1622. What did not change since 
 
 | ✅ Working | ❌ Not working |
 |---|---|
-| **Start and restart**: in under 30 seconds from the phone's own storage (10, 11, 45), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: in the newest source the modem and the SIM card are found (58 to 61) and call sound is set up (62); calls and SMS are not tested yet, and there is no data |
+| **Start and restart**: in under 30 seconds from the phone's own storage (10, 11, 45), with the original CyanogenMod boot animation (17, 26) | **Mobile network**: in the newest source the phone registers on 4G and shows the operator (58 to 61, 63), and call sound is set up (62); calls and SMS are not tested yet, and there is no data |
 | **Display**: 1080p 60 Hz, screen off and on, brightness (12, 14, 20) | **USB OTG** failed in the ROM test app; set up in build12 (53), not tested yet |
 | **GPU**: Adreno 405, OpenGL ES 3.0, smooth scrolling, see-through status and navigation bars (20, 21, 22) | **Moto Actions** that need calls or Ambient display |
 | **Touch**: 10 points, ~172 Hz, whole screen (14), and the on-screen **navigation bar** (15) |  |
